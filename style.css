@@ -1,0 +1,4959 @@
+#WorldInfo.sloth-lm-active {
+    --sloth-lm-border: var(--SmartThemeBorderColor, rgba(127, 127, 127, 0.35));
+    --sloth-lm-surface: var(--SmartThemeBlurTintColor, rgba(127, 127, 127, 0.08));
+    --sloth-lm-text: var(--SmartThemeBodyColor, inherit);
+    --sloth-lm-accent: var(--SmartThemeQuoteColor, var(--SmartThemeEmColor, currentColor));
+}
+
+#sloth-lm-ai-tools .sloth-lm-data-body {
+    display: grid;
+    gap: 8px;
+    padding: 6px 0 2px;
+}
+
+#sloth-lm-ai-tools .sloth-lm-data-body > small {
+    opacity: 0.72;
+    font-weight: 400;
+}
+
+#sloth-lm-ai-tools .sloth-lm-data-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+#sloth-lm-ai-tools .sloth-lm-data-actions .menu_button {
+    min-height: 28px;
+    padding: 3px 7px;
+    white-space: nowrap;
+}
+
+#sloth-lm-ai-tools .sloth-lm-danger-button {
+    color: var(--error-color, #d35f5f);
+}
+
+#sloth-lm-ai-tools .sloth-lm-backup-toolbar,
+#sloth-lm-ai-tools .sloth-lm-backup-toolbar-actions {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    gap: 6px;
+}
+
+#sloth-lm-ai-tools .sloth-lm-backup-toolbar {
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+#sloth-lm-ai-tools .sloth-lm-backup-toolbar-actions {
+    width: 100%;
+    flex-wrap: wrap;
+}
+
+#sloth-lm-ai-tools .sloth-lm-backup-toolbar > label {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 26px;
+    line-height: 1.3;
+    white-space: nowrap;
+}
+
+#sloth-lm-ai-tools .sloth-lm-backup-note,
+#sloth-lm-ai-tools .sloth-lm-backup-meta,
+#sloth-lm-ai-tools .sloth-lm-backup-empty {
+    opacity: 0.72;
+    font-weight: 400;
+}
+
+/* Expand backups to their natural content height. An inner 50vh scroller
+   used to clip action buttons and stretch sparse backup records. */
+#sloth-lm-ai-tools .sloth-lm-backup-list {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    min-width: 0;
+    min-height: 0;
+    gap: 6px;
+    overflow: visible;
+}
+
+#sloth-lm-ai-tools .sloth-lm-backup-group {
+    box-sizing: border-box;
+    flex: 0 0 auto;
+    min-width: 0;
+    width: 100%;
+    border: 1px solid var(--SmartThemeBorderColor);
+    border-radius: 6px;
+    overflow: visible;
+}
+
+#sloth-lm-ai-tools .sloth-lm-backup-group > summary {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 28px;
+    align-items: center;
+    gap: 8px;
+    min-height: 34px;
+    padding: 6px 8px;
+    cursor: pointer;
+    list-style: none;
+    background: var(--SmartThemeBlurTintColor, rgba(127, 127, 127, 0.08));
+}
+
+#sloth-lm-ai-tools .sloth-lm-backup-group > summary::-webkit-details-marker {
+    display: none;
+}
+
+#sloth-lm-ai-tools .sloth-lm-backup-group > summary::marker {
+    content: '';
+}
+
+#sloth-lm-ai-tools .sloth-lm-backup-group-title {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+#sloth-lm-ai-tools .sloth-lm-backup-group-toggle {
+    display: inline-flex;
+    width: 28px;
+    height: 28px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+    background: var(--SmartThemeBlurTintColor, rgba(127, 127, 127, 0.12));
+    opacity: 0.8;
+    pointer-events: none;
+}
+
+#sloth-lm-ai-tools .sloth-lm-backup-group-toggle i {
+    transition: transform 120ms ease;
+}
+
+#sloth-lm-ai-tools .sloth-lm-backup-group[open] .sloth-lm-backup-group-toggle i {
+    transform: rotate(180deg);
+}
+
+#sloth-lm-ai-tools .sloth-lm-backup-group-body {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 5px;
+    padding: 6px;
+    border-top: 1px solid var(--SmartThemeBorderColor);
+}
+
+#sloth-lm-ai-tools .sloth-lm-backup-group:not([open]) > .sloth-lm-backup-group-body {
+    display: none;
+}
+
+#sloth-lm-ai-tools .sloth-lm-backup-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    box-sizing: border-box;
+    gap: 5px;
+    min-width: 0;
+    padding: 7px;
+    border: 1px solid var(--SmartThemeBorderColor);
+    border-radius: 6px;
+}
+
+#sloth-lm-ai-tools .sloth-lm-backup-info {
+    display: flex;
+    flex-flow: row wrap;
+    align-items: baseline;
+    min-width: 0;
+    gap: 2px 10px;
+}
+
+#sloth-lm-ai-tools .sloth-lm-backup-book,
+#sloth-lm-ai-tools .sloth-lm-backup-meta {
+    min-width: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+#sloth-lm-ai-tools .sloth-lm-backup-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+    min-width: 0;
+    width: 100%;
+    gap: 5px;
+}
+
+#sloth-lm-ai-tools .sloth-lm-backup-actions .menu_button,
+#sloth-lm-ai-tools .sloth-lm-backup-toolbar-actions .menu_button,
+#sloth-lm-ai-tools .sloth-lm-data-actions .menu_button,
+#sloth-lm-ai-tools .sloth-lm-backup-clear {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 32px;
+    min-width: 0;
+    padding: 5px 8px;
+    font: inherit;
+    word-break: keep-all;
+}
+#sloth-lm-ai-tools .sloth-lm-backup-actions .menu_button {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    min-height: 32px;
+    height: auto;
+    padding: 5px 7px;
+    white-space: normal;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+    text-align: center;
+}
+#sloth-lm-ai-tools .sloth-lm-backup-toolbar-actions .menu_button,
+#sloth-lm-ai-tools .sloth-lm-data-actions .menu_button,
+#sloth-lm-ai-tools .sloth-lm-backup-clear {
+    flex: 0 0 auto;
+    width: auto;
+    white-space: nowrap;
+}
+
+@media (max-width: 760px) {
+    #sloth-lm-ai-tools .sloth-lm-backup-group > summary {
+        grid-template-columns: minmax(0, 1fr) 28px;
+        gap: 6px;
+    }
+
+    #sloth-lm-ai-tools .sloth-lm-backup-actions {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+#WorldInfo.sloth-lm-active #wiTopBlock {
+    order: 0;
+}
+
+/* Keep ST's global selector and disclosure intact; change only the
+   integrated manager's visible labels. Native/Foldy views stay untouched. */
+#WorldInfo.sloth-lm-manager-standard-mode #wiTopBlock > .range-block > .range-block-title:has(
+    small:is([data-i18n="Active World(s) for all chats"], [data-i18n="Global World Info/Lorebook activation settings"])
+) {
+    display: none !important;
+}
+
+#WorldInfo.sloth-lm-manager-standard-mode #wiTopBlock > .range-block > .inline-drawer:has(> .inline-drawer-content > #wiActivationSettings)
+    > .inline-drawer-header > b > span[data-i18n="Click to expand"] {
+    display: none !important;
+}
+
+#WorldInfo.sloth-lm-manager-standard-mode #wiTopBlock > .range-block > .inline-drawer:has(> .inline-drawer-content > #wiActivationSettings)
+    > .inline-drawer-header > b:has(> span[data-i18n="Click to expand"])::after {
+    content: var(--sloth-lm-global-wi-heading, "Global activation settings");
+}
+
+#WorldInfo.sloth-lm-manager-standard-mode:lang(ko) { --sloth-lm-global-wi-heading: "글로벌 활성화 설정"; }
+#WorldInfo.sloth-lm-manager-standard-mode:lang(ja) { --sloth-lm-global-wi-heading: "グローバル有効化設定"; }
+#WorldInfo.sloth-lm-manager-standard-mode:lang(zh) { --sloth-lm-global-wi-heading: "全局激活设置"; }
+#WorldInfo.sloth-lm-manager-standard-mode:is(:lang(zh-tw), :lang(zh-hk), :lang(zh-mo), :lang(zh-hant)) { --sloth-lm-global-wi-heading: "全域啟用設定"; }
+#WorldInfo.sloth-lm-manager-standard-mode:lang(es) { --sloth-lm-global-wi-heading: "Ajustes de activación global"; }
+
+
+#sloth-lm-ai-tools > .inline-drawer > .inline-drawer-content {
+    font-size: max(13px, 0.95em);
+    line-height: 1.35;
+}
+#sloth-lm-ai-tools .sloth-lm-settings-card > summary,
+#sloth-lm-ai-tools .sloth-lm-settings-card > summary > span,
+#sloth-lm-ai-tools .sloth-lm-mobile-display-options > label,
+#sloth-lm-ai-tools .sloth-lm-manager-mode-choice,
+#sloth-lm-ai-tools .sloth-lm-backup-group > summary {
+    font-size: inherit;
+    line-height: 1.35;
+}
+#sloth-lm-ai-tools .sloth-lm-settings-card small,
+#sloth-lm-ai-tools .sloth-lm-backup-body small,
+#sloth-lm-ai-tools .sloth-lm-data-body small {
+    font-size: 0.92em;
+    line-height: 1.4;
+}
+#sloth-lm-ai-tools .sloth-lm-settings-card .menu_button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 32px;
+    min-width: 0;
+    padding: 5px 8px;
+    font: inherit;
+    line-height: 1.25;
+}
+/* Match Phrase Desk: preserve the settings typography and compact layout;
+   native .text_pole owns its font family and control height. */
+#sloth-lm-ai-tools .sloth-lm-settings-card .text_pole {
+    min-width: 0;
+    width: 100%;
+    box-sizing: border-box;
+    font-size: inherit;
+    line-height: 1.35;
+}
+#sloth-lm-ai-tools .sloth-lm-settings-card label {
+    line-height: 1.35;
+}
+
+#sloth-lm-ai-tools,
+#sloth-lm-ai-tools > .inline-drawer {
+    box-sizing: border-box;
+    flex: 0 0 auto;
+    width: 100%;
+    min-width: 0;
+}
+
+#sloth-lm-ai-tools .inline-drawer-content {
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    min-width: 0;
+    gap: 8px;
+    margin: 1px 0 2px;
+    padding: 2px 8px 8px;
+    color: var(--sloth-lm-text);
+}
+
+#sloth-lm-ai-tools .sloth-lm-ai-title,
+#sloth-lm-ai-tools .sloth-lm-ai-fields,
+#WorldInfo.sloth-lm-active .sloth-lm-token-strip,
+#WorldInfo.sloth-lm-active .sloth-lm-entry-editor-head,
+#WorldInfo.sloth-lm-active .sloth-lm-sync-row,
+#WorldInfo.sloth-lm-active .sloth-lm-entry-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+#sloth-lm-ai-tools .sloth-lm-ai-title {
+    justify-content: space-between;
+    font-weight: 600;
+}
+
+#sloth-lm-ai-tools .sloth-lm-ai-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--sloth-lm-accent) 16%, transparent);
+    color: var(--sloth-lm-text);
+    font-size: 0.82em;
+    white-space: nowrap;
+}
+
+/* EN/KO is a tiny language switch, not another large action button. */
+#WorldInfo.sloth-lm-active button.sloth-lm-lang-badge {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    min-width: 0;
+    min-height: 0;
+    padding: 1px 5px;
+    border-radius: 5px;
+    border: 1px solid var(--SmartThemeBorderColor, currentColor);
+    background: transparent;
+    color: var(--SmartThemeBodyColor, inherit);
+    font-family: inherit;
+    font-size: max(11px, 0.82em);
+    font-weight: 600;
+    line-height: 1.2;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+#WorldInfo.sloth-lm-active button.sloth-lm-lang-badge:hover,
+#WorldInfo.sloth-lm-active button.sloth-lm-lang-badge:focus-visible {
+    background: color-mix(in srgb, var(--SmartThemeQuoteColor, currentColor) 12%, transparent);
+    outline: 1px solid var(--SmartThemeQuoteColor, currentColor);
+}
+
+#sloth-lm-ai-tools .sloth-lm-field {
+    display: flex;
+    flex: 1 1 180px;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+#sloth-lm-ai-tools .sloth-lm-prompt-field {
+    flex: 0 0 auto;
+    min-width: 0;
+}
+
+#sloth-lm-ai-tools .sloth-lm-profile-field {
+    flex: 0 1 360px;
+    max-width: 360px;
+}
+
+#sloth-lm-ai-tools .sloth-lm-output-tokens-field {
+    flex: 0 1 150px;
+    max-width: 150px;
+}
+
+#sloth-lm-ai-tools .sloth-lm-output-tokens-field input {
+    box-sizing: border-box;
+    width: 100%;
+}
+
+#sloth-lm-ai-tools #sloth-lm-test-profile {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-self: flex-end;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    white-space: nowrap;
+}
+
+#sloth-lm-ai-tools .sloth-lm-field > small {
+    opacity: 0.75;
+}
+
+#WorldInfo.sloth-lm-active .sloth-lm-sync-row label {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+#sloth-lm-ai-tools #sloth-lm-ai-status {
+    flex: 1 1 240px;
+    opacity: 0.75;
+}
+
+/* No book selected: show SillyTavern's original empty editor, not the
+   extension's token, filter and bulk-edit controls (or their empty row).
+   The native <hr> and all original ST controls remain untouched. */
+#WorldInfo.sloth-lm-active #world_popup.sloth-lm-no-book-selected > #sloth-lm-entry-selection-toolbar,
+#WorldInfo.sloth-lm-active #world_popup:has(#world_editor_select > option[value=""]:checked) > #sloth-lm-entry-selection-toolbar {
+    display: none !important;
+}
+
+#WorldInfo.sloth-lm-active #world_popup > .flex-container {
+    gap: 5px;
+    flex-wrap: wrap;
+}
+
+/* One shrinking search field and the real native select over a compact icon. */
+#WorldInfo.sloth-lm-active #sloth-lm-search-sort {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex: 1 1 120px;
+    min-width: 0;
+}
+
+#WorldInfo.sloth-lm-active #sloth-lm-search-sort #world_info_search {
+    flex: 1 1 0;
+    min-width: 0;
+    width: 0;
+    margin: 0;
+}
+
+#WorldInfo.sloth-lm-active .sloth-lm-native-sort {
+    position: relative;
+    flex: 0 0 auto;
+}
+
+#WorldInfo.sloth-lm-active .sloth-lm-native-sort:has(select:focus-visible) {
+    outline: 1px solid currentColor;
+    outline-offset: 0;
+}
+
+#WorldInfo.sloth-lm-active #world_info_sort_order option[data-rule='custom'] {
+    display: none;
+}
+
+#WorldInfo.sloth-lm-active .sloth-lm-native-sort #world_info_sort_order {
+    position: absolute;
+    inset: 0;
+    display: block !important;
+    visibility: visible !important;
+    opacity: 0 !important;
+    width: 100% !important;
+    height: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    cursor: pointer;
+}
+
+#WorldInfo.sloth-lm-active .sloth-lm-header-toggles > .drag-handle {
+    touch-action: none;
+}
+
+#WorldInfo.sloth-lm-active #world_import_button,
+#WorldInfo.sloth-lm-active #world_popup_export {
+    flex: 0 0 auto;
+}
+
+#sloth-lm-ai-tools .sloth-lm-lorebook-export-tools .sloth-lm-export-busy,
+.sloth-lm-export-modal .sloth-lm-export-busy {
+    cursor: wait;
+    opacity: 0.58;
+    pointer-events: none;
+}
+
+.sloth-lm-export-modal-overlay {
+    position: fixed;
+    z-index: 100000;
+    inset: 0;
+    display: grid;
+    box-sizing: border-box;
+    place-items: center;
+    padding: 18px;
+    background: rgba(0, 0, 0, 0.55);
+}
+
+.sloth-lm-export-modal {
+    display: grid;
+    box-sizing: border-box;
+    width: min(620px, 100%);
+    max-height: min(760px, calc(100dvh - 36px));
+    grid-template-rows: auto auto minmax(120px, 1fr) auto auto;
+    gap: 10px;
+    padding: 14px;
+    border: 1px solid var(--SmartThemeBorderColor, rgba(127, 127, 127, 0.5));
+    border-radius: 10px;
+    background: var(--SmartThemeBlurTintColor, #f8f6ef);
+    color: var(--SmartThemeBodyColor, inherit);
+    box-shadow: 0 14px 42px rgba(0, 0, 0, 0.38);
+}
+
+.sloth-lm-export-modal-header,
+.sloth-lm-export-modal-controls,
+.sloth-lm-export-modal-footer {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    gap: 7px;
+}
+
+.sloth-lm-export-modal-header {
+    justify-content: space-between;
+}
+
+.sloth-lm-export-modal-controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    align-items: center;
+}
+
+.sloth-lm-export-modal-controls .menu_button {
+    display: inline-flex !important;
+    box-sizing: border-box !important;
+    width: max-content !important;
+    min-width: max-content !important;
+    max-width: none !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding-inline: 9px !important;
+    line-height: 1.2 !important;
+    white-space: nowrap !important;
+    word-break: keep-all !important;
+    overflow-wrap: normal !important;
+    writing-mode: horizontal-tb !important;
+    text-orientation: mixed !important;
+}
+
+.sloth-lm-export-modal-close {
+    flex: 0 0 auto;
+    min-width: 30px;
+}
+
+.sloth-lm-export-selected-count {
+    flex: 0 0 100%;
+    min-width: 0;
+    margin-left: 0;
+    opacity: 0.75;
+}
+
+.sloth-lm-export-book-list {
+    display: grid;
+    min-height: 0;
+    overflow: auto;
+    align-content: start;
+    gap: 4px;
+    padding: 6px;
+    border: 1px solid var(--SmartThemeBorderColor, rgba(127, 127, 127, 0.4));
+    border-radius: 7px;
+}
+
+.sloth-lm-export-book-option {
+    display: grid;
+    box-sizing: border-box;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 8px;
+    min-height: 34px;
+    padding: 5px 7px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.sloth-lm-export-book-option:hover,
+.sloth-lm-export-book-option:focus-within {
+    background: rgba(127, 127, 127, 0.12);
+}
+
+.sloth-lm-export-book-option > span {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.sloth-lm-export-modal-status {
+    min-height: 1.2em;
+    opacity: 0.78;
+}
+
+.sloth-lm-export-modal-footer {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    justify-content: flex-end;
+    width: 100%;
+}
+
+.sloth-lm-export-modal-footer > .menu_button {
+    display: inline-flex !important;
+    box-sizing: border-box !important;
+    flex: 0 0 auto;
+    width: auto !important;
+    min-width: max-content !important;
+    max-width: none !important;
+    height: auto !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 6px 9px !important;
+    line-height: 1.2 !important;
+    white-space: nowrap !important;
+    word-break: keep-all !important;
+    overflow-wrap: normal !important;
+    writing-mode: horizontal-tb !important;
+    text-orientation: mixed !important;
+}
+
+@media (max-width: 760px) {
+    .sloth-lm-export-modal-overlay {
+        padding: 8px;
+    }
+
+    .sloth-lm-export-modal {
+        width: 100%;
+        max-height: calc(100dvh - 16px);
+        padding: 10px;
+    }
+
+    .sloth-lm-export-modal-footer > .menu_button,
+    .sloth-lm-export-modal-controls > .menu_button {
+        flex: 1 1 auto;
+        min-width: 0 !important;
+        max-width: 100% !important;
+        white-space: normal !important;
+        overflow-wrap: anywhere !important;
+    }
+}
+
+#WorldInfo.sloth-lm-active .sloth-lm-workspace {
+    display: grid;
+    grid-template-columns: minmax(190px, 230px) minmax(0, 1fr);
+    gap: 10px;
+    align-items: start;
+}
+
+#WorldInfo.sloth-lm-active .sloth-lm-navigator {
+    min-width: 0;
+    border-right: 1px solid var(--sloth-lm-border);
+    padding-right: 10px;
+}
+
+#WorldInfo.sloth-lm-active .sloth-lm-nav-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+}
+
+#WorldInfo.sloth-lm-active .sloth-lm-nav-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+#WorldInfo.sloth-lm-active .sloth-lm-nav-item {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 7px;
+    align-items: center;
+    width: 100%;
+    padding: 7px 8px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--sloth-lm-text);
+    text-align: left;
+    cursor: pointer;
+}
+
+#WorldInfo.sloth-lm-active .sloth-lm-nav-item:hover {
+    background: var(--sloth-lm-surface);
+}
+
+#WorldInfo.sloth-lm-active .sloth-lm-nav-item.is-selected {
+    border-color: var(--sloth-lm-border);
+    background: var(--sloth-lm-surface);
+}
+
+#WorldInfo.sloth-lm-active .sloth-lm-nav-label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+#WorldInfo.sloth-lm-active .sloth-lm-nav-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--sloth-lm-accent);
+}
+
+#WorldInfo.sloth-lm-active .sloth-lm-nav-item.is-disabled .sloth-lm-nav-dot {
+    opacity: 0.3;
+}
+
+#WorldInfo.sloth-lm-active .sloth-lm-mobile-row {
+    display: none;
+    width: 100%;
+    margin-top: 5px;
+    gap: 6px;
+    align-items: center;
+}
+
+#WorldInfo.sloth-lm-active .sloth-lm-mobile-row .sloth-lm-mobile-select {
+    flex: 1 1 auto;
+    min-width: 0;
+    width: auto;
+    margin: 0;
+}
+
+#WorldInfo.sloth-lm-active .sloth-lm-mobile-sort {
+    flex: 0 0 auto;
+    margin: 0;
+}
+
+#WorldInfo.sloth-lm-active .sloth-lm-mobile-sort.sloth-lm-active-toggle {
+    background: var(--sloth-lm-accent);
+}
+
+#WorldInfo.sloth-lm-active .sloth-lm-nav-item {
+    touch-action: pan-y;
+}
+
+#WorldInfo.sloth-lm-active .sloth-lm-nav-item.sloth-lm-drag-active {
+    opacity: 0.9;
+    transform: scale(1.02);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+    background: var(--SmartThemeBlurTintColor, rgba(255, 255, 255, 0.08));
+    z-index: 5;
+}
+
+#WorldInfo.sloth-lm-active .sloth-lm-nav-list.sloth-lm-drag-list {
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+#WorldInfo.sloth-lm-active #world_popup_entries_list {
+    min-width: 0;
+}
+
+/* 로어북 전환 중 이전 책의 행은 숨긴다. 새 책의 제목·주입 방식·작업
+   버튼이 완성되면 해제하고 나머지 부가 UI는 이후 프레임에 붙인다. */
+#WorldInfo.sloth-lm-active.sloth-lm-book-switching #world_popup_entries_list {
+    position: relative;
+    box-sizing: border-box;
+    height: 64px !important;
+    min-height: 64px !important;
+    max-height: 64px !important;
+    overflow: hidden !important;
+    pointer-events: none;
+}
+
+#WorldInfo.sloth-lm-active.sloth-lm-book-switching #world_popup_entries_list > * {
+    display: none !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+}
+
+#WorldInfo.sloth-lm-active.sloth-lm-book-switching #world_popup_entries_list::before {
+    content: '로어북을 준비 중입니다.';
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    visibility: visible !important;
+    color: var(--SmartThemeBodyColor, inherit);
+    font-size: 0.9em;
+    opacity: 0.7;
+}
+
+/* Only an already-open native editor awaiting the existing hydration pass is
+   hidden. Its row, header and dimensions remain unchanged; failed conversion
+   clears the marker and leaves the native controls available. */
+#WorldInfo.sloth-lm-active #world_popup_entries_list
+    .world_entry[data-sloth-lm-editor-pending="true"]
+    .world_entry_edit:not([data-sloth-lm-enhanced]) {
+    visibility: hidden;
+}
+
+/* Prevent mixed native / manager rows during incremental enhancement.
+   The entry becomes visible as soon as its own complete header is ready. */
+#WorldInfo.sloth-lm-active #world_popup_entries_list > .world_entry:not([data-sloth-lm-display-ready="true"]):not([data-sloth-lm-render-failed="true"]),
+#WorldInfo.sloth-lm-active.sloth-lm-foldy-linked-mode #world_popup_entries_list
+    :is(.foldy-lore-items, .foldy-folder-items) > .world_entry:not([data-sloth-lm-display-ready="true"]):not([data-sloth-lm-render-failed="true"]) {
+    visibility: hidden;
+    pointer-events: none;
+}
+
+#WorldInfo.sloth-lm-active #world_popup_entries_list > .world_entry {
+    margin: 0 0 8px;
+}
+
+/* The native desktop header is a single fixed-width row, so it drifts away
+   from fields when the extension changes the editor width. Each field gets
+   its own label instead. */
+#WorldInfo.sloth-lm-active #WIEntryHeaderTitlesPC,
+#WorldInfo.sloth-lm-active #WIEntryHeaderTitlesPC.sloth-lm-native-column-header {
+    display: none !important;
+}
+
+#WorldInfo.sloth-lm-active .world_entry .sloth-lm-entry-header {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 4px 0;
+}
+
+#WorldInfo.sloth-lm-active .world_entry .sloth-lm-entry-header-shell {
+    display: grid !important;
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 3px;
+    align-items: center;
+}
+
+#WorldInfo.sloth-lm-active .world_entry .sloth-lm-header-toggles {
+    display: flex;
+    flex-flow: row nowrap;
+    align-items: center;
+    justify-content: flex-start;
+    min-width: 0;
+    padding: 0;
+}
+#WorldInfo.sloth-lm-active .world_entry .sloth-lm-header-actions {
+    display: flex;
+    flex-flow: row nowrap !important;
+    align-items: center;
+    gap: 4px;
+    min-width: 0;
+    padding-bottom: 1px;
+}
+
+#WorldInfo.sloth-lm-active .world_entry .sloth-lm-header-grid {
+    display: block;
+    min-width: 0;
+}
+
+/* 좁은 패널에서는 필드가 다음 줄로 감겨서 액션 버튼과 절대 겹치지 않는다. */
+#WorldInfo.sloth-lm-active .world_entry .sloth-lm-title-field {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+}
+
+#WorldInfo.sloth-lm-active .world_entry .sloth-lm-header-field {
+    display: grid !important;
+    min-width: 0;
+    grid-template-rows: 22px 32px;
+    align-items: stretch;
+}
+
+#WorldInfo.sloth-lm-active .world_entry .sloth-lm-header-label,
+#WorldInfo.sloth-lm-active .world_entry .WIEntryHeaderTitleMobile.sloth-lm-header-label {
+    display: flex !important;
+    box-sizing: border-box;
+    width: 100%;
+    height: 22px;
+    min-height: 22px;
+    margin: 0 !important;
+    align-items: center;
+    justify-content: center;
+    line-height: 1.05;
+    text-align: center !important;
+    white-space: nowrap !important;
+    word-break: keep-all !important;
+    overflow-wrap: normal !important;
+}
+
+#WorldInfo.sloth-lm-active .world_entry .sloth-lm-header-field > .text_pole,
+#WorldInfo.sloth-lm-active .world_entry .sloth-lm-header-field > textarea,
+#WorldInfo.sloth-lm-active .world_entry .sloth-lm-header-field > select,
+#WorldInfo.sloth-lm-active .world_entry .sloth-lm-header-field > input {
+    box-sizing: border-box;
+    width: 100% !important;
+    height: 32px !important;
+    min-height: 32px !important;
+    max-height: 32px !important;
+    min-width: 0 !important;
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+}
+
+#WorldInfo.sloth-lm-active .world_entry .sloth-lm-header-actions .menu_button {
+    flex: 0 0 auto;
+    display: inline-flex !important;
+    box-sizing: border-box;
+    height: 32px !important;
+    min-height: 32px !important;
+    align-items: center;
+    justify-content: center;
+}
+
+#WorldInfo.sloth-lm-active .world_entry.sloth-lm-selected > .world_entry_form {
+    border-color: var(--sloth-lm-border);
+}
+
+/* One equal-width row for all four existing native editor actions. */
+#WorldInfo.sloth-lm-active .sloth-lm-tabbar {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0;
+    width: 100%;
+    min-width: 0;
+    margin: 3px 0 7px;
+    padding: 0;
+    border-bottom: 1px solid var(--sloth-lm-border);
+}
+
+#WorldInfo.sloth-lm-active .sloth-lm-tab {
+    box-sizing: border-box;
+    min-width: 0;
+    min-height: 34px;
+    padding: 5px 2px;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    background: transparent;
+    color: var(--sloth-lm-text);
+    font: inherit;
+    font-size: clamp(12px, 0.95em, 15px);
+    line-height: 1.2;
+    text-align: center;
+    cursor: pointer;
+    white-space: normal;
+    word-break: keep-all;
+}
+
+#WorldInfo.sloth-lm-active .sloth-lm-tab.is-active {
+    border-bottom-color: var(--sloth-lm-accent);
+}
+
+#WorldInfo.sloth-lm-active .sloth-lm-panel {
+    display: none;
+    box-sizing: border-box;
+    flex: 1 1 100%;
+    width: 100%;
+    min-width: 0;
+}
+
+#WorldInfo.sloth-lm-active .sloth-lm-panel.is-active {
+    display: block;
+}
+
+#WorldInfo.sloth-lm-active .sloth-lm-panel[data-panel="filter"] > .sloth-lm-filter-grid {
+    flex: 0 0 auto !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    align-content: start !important;
+    margin-bottom: 0 !important;
+}
+
+#WorldInfo.sloth-lm-active .sloth-lm-panel[data-panel="filter"] > .sloth-lm-filter-grid + .inline-drawer {
+    margin-top: 0 !important;
+}
+
+#WorldInfo.sloth-lm-active .sloth-lm-panel[data-panel="filter"] > .sloth-lm-matching-sources {
+    box-sizing: border-box;
+    flex: 0 0 auto !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    align-self: start !important;
+    justify-content: flex-start !important;
+}
+
+#WorldInfo.sloth-lm-active .sloth-lm-matching-sources > .inline-drawer-toggle {
+    margin: 0 0 5px !important;
+}
+
+#WorldInfo.sloth-lm-active .sloth-lm-keyword-grid > .sloth-lm-keyword-core-field > small {
+    font-size: 1em;
+    line-height: 1.25;
+}
+
+/* Native override inputs retain their own save handlers; layout only. */
+#WorldInfo.sloth-lm-active .sloth-lm-overrides-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(136px, 100%), 1fr));
+    align-items: end;
+    gap: 5px 7px;
+    width: 100%;
+    min-width: 0;
+}
+#WorldInfo.sloth-lm-active .sloth-lm-overrides-grid > .sloth-lm-override-field {
+    display: grid;
+    grid-template-rows: minmax(20px, auto) minmax(32px, auto);
+    align-items: end;
+    min-width: 0;
+    gap: 2px;
+}
+#WorldInfo.sloth-lm-active .sloth-lm-overrides-grid > .sloth-lm-override-field > small {
+    min-width: 0;
+    min-height: 20px;
+    margin: 0;
+    overflow: visible;
+    font-size: 0.95em;
+    line-height: 1.2;
+    text-align: center;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+#WorldInfo.sloth-lm-active .sloth-lm-overrides-grid > .sloth-lm-override-field input,
+#WorldInfo.sloth-lm-active .sloth-lm-overrides-grid > .sloth-lm-override-field select {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    min-height: 32px;
+    margin: 0;
+    padding: 3px 5px;
+    font-size: 0.95em;
+}
+
+#WorldInfo.sloth-lm-active .sloth-lm-group-grid {
+    display: grid !important;
+    grid-template-columns: minmax(190px, 2fr) repeat(4, minmax(72px, 1fr));
+    gap: 5px !important;
+    align-items: stretch;
+}
+
+#WorldInfo.sloth-lm-active .sloth-lm-group-grid > .sloth-lm-group-field {
+    display: grid !important;
+    min-width: 0;
+    grid-template-rows: minmax(20px, auto) auto;
+    align-content: end;
+}
+
+#WorldInfo.sloth-lm-active .sloth-lm-group-grid > .sloth-lm-group-field > :first-child {
+    box-sizing: border-box;
+    min-height: 20px;
+    margin: 0 0 2px !important;
+    align-items: flex-end !important;
+    font-size: 1em;
+    line-height: 1.25;
+}
+
+#WorldInfo.sloth-lm-active .sloth-lm-group-grid > .sloth-lm-group-field:not(.sloth-lm-group-field-1) > :first-child {
+    justify-content: center !important;
+    text-align: center;
+}
+/* The native '?' documentation and our help 'i' stay beside the label.
+   Extra narrow columns may wrap the whole caption, not its icon alone. */
+#WorldInfo.sloth-lm-active .sloth-lm-group-grid .sloth-lm-lore-field-caption,
+#WorldInfo.sloth-lm-active .sloth-lm-overrides-grid .sloth-lm-lore-field-caption,
+#WorldInfo.sloth-lm-active .sloth-lm-keyword-grid .sloth-lm-lore-field-caption,
+#WorldInfo.sloth-lm-active .sloth-lm-filter-grid .sloth-lm-lore-field-caption {
+    display: inline-flex;
+    flex-flow: row nowrap;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    min-width: 0;
+    max-width: 100%;
+    font-size: 1em;
+    line-height: 1.3;
+    white-space: normal;
+    overflow: visible;
+    overflow-wrap: anywhere;
+    text-align: center;
+}
+/* Keep original ST caption text (including translated labels) intact. Long
+   native labels may wrap while the information icon stays beside them. */
+#WorldInfo.sloth-lm-active .sloth-lm-lore-field-caption > span:not(.sloth-lm-lore-info-icon) {
+    flex: 0 1 auto;
+    min-width: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+#WorldInfo.sloth-lm-active .sloth-lm-lore-field-caption > :is(a, i, svg),
+#WorldInfo.sloth-lm-active .sloth-lm-lore-field-caption .sloth-lm-lore-info-icon {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    margin: 0;
+    vertical-align: middle;
+}
+#WorldInfo.sloth-lm-active .sloth-lm-group-grid > .sloth-lm-group-field > :first-child,
+#WorldInfo.sloth-lm-active .sloth-lm-overrides-grid > .sloth-lm-override-field > small {
+    font-size: 1em;
+}
+
+#WorldInfo.sloth-lm-active .sloth-lm-group-grid .range-block-range,
+#WorldInfo.sloth-lm-active .sloth-lm-group-grid input[name="group"],
+#WorldInfo.sloth-lm-active .sloth-lm-group-grid input[name="groupWeight"],
+#WorldInfo.sloth-lm-active .sloth-lm-group-grid input[name="sticky"],
+#WorldInfo.sloth-lm-active .sloth-lm-group-grid input[name="cooldown"],
+#WorldInfo.sloth-lm-active .sloth-lm-group-grid input[name="delay"] {
+    box-sizing: border-box;
+    width: 100% !important;
+    min-width: 0 !important;
+}
+
+#WorldInfo.sloth-lm-active [name="contentAndCharFilterBlock"].sloth-lm-content-grid {
+    display: grid !important;
+    box-sizing: border-box;
+    flex: 1 1 100% !important;
+    width: 100% !important;
+    max-width: none !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    align-items: stretch;
+}
+
+#WorldInfo.sloth-lm-active .sloth-lm-source-pane,
+#WorldInfo.sloth-lm-active .sloth-lm-translation-pane {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+#WorldInfo.sloth-lm-active .sloth-lm-native-content-label {
+    display: none;
+}
+
+#WorldInfo.sloth-lm-active .sloth-lm-source-pane.sloth-lm-source-hidden {
+    display: none !important;
+}
+
+#WorldInfo.sloth-lm-active [name="contentAndCharFilterBlock"].sloth-lm-content-grid.sloth-lm-translation-only {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+#WorldInfo.sloth-lm-active .sloth-lm-entry-editor-head {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    min-height: 27px;
+    margin: 0 0 3px;
+}
+
+#WorldInfo.sloth-lm-active .sloth-lm-entry-editor-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    flex: 0 0 auto;
+    white-space: nowrap;
+    font-weight: 600;
+}
+
+#WorldInfo.sloth-lm-active .sloth-lm-entry-actions {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-end;
+    margin-inline-start: auto;
+    flex-wrap: wrap;
+    max-width: 100%;
+    min-width: 0;
+    gap: 3px;
+    flex: 0 1 auto;
+    white-space: nowrap;
+}
+
+#WorldInfo.sloth-lm-active .sloth-lm-entry-actions .menu_button {
+    width: auto;
+    min-width: 0;
+    padding-inline: 5px;
+    gap: 3px;
+}
+
+#WorldInfo.sloth-lm-active .sloth-lm-source-pane textarea[name="content"],
+#WorldInfo.sloth-lm-active .sloth-lm-translation-text {
+    box-sizing: border-box;
+    width: 100%;
+    height: 250px;
+    min-height: 250px;
+    margin: 0 !important;
+    resize: vertical;
+}
+
+#WorldInfo.sloth-lm-active .sloth-lm-sync-row {
+    display: flex;
+    flex-flow: row wrap;
+    align-items: center;
+    gap: 5px 8px;
+    margin-top: 5px;
+    padding-top: 5px;
+    border-top: 1px solid var(--sloth-lm-border);
+}
+
+/* 아래 번역 → 위 원문 버튼이 좁은 공간에서 세로로 쪼개지지 않게 가로 고정 */
+#WorldInfo.sloth-lm-active .sloth-lm-apply-translation {
+    display: inline-flex !important;
+    flex: 0 0 auto !important;
+    flex-flow: row nowrap !important;
+    align-items: center;
+    justify-content: center;
+    inline-size: max-content !important;
+    min-inline-size: max-content !important;
+    white-space: nowrap !important;
+    word-break: keep-all !important;
+    writing-mode: horizontal-tb !important;
+    padding-inline: 6px !important;
+    margin-inline-start: auto !important;
+}
+
+#WorldInfo.sloth-lm-active .sloth-lm-sync-status {
+    flex: 1 1 220px;
+    opacity: 0.75;
+}
+#WorldInfo.sloth-lm-active .sloth-lm-sync-status:empty,
+#sloth-lm-ai-tools #sloth-lm-manager-mode-status:empty {
+    display: none;
+}
+
+#WorldInfo.sloth-lm-active .sloth-lm-entry-meta {
+    margin-top: 4px;
+    padding: 4px 0;
+    border-top: 1px solid var(--sloth-lm-border);
+    font-size: inherit;
+    line-height: 1.3;
+}
+#WorldInfo.sloth-lm-active .sloth-lm-entry-meta :is(label, small, span, .checkbox, .checkbox_label) {
+    font-size: inherit;
+    line-height: 1.3;
+}
+/* SillyTavern's original four recursion controls are moved intact from
+   the native content caption. Only their compact presentation changes. */
+#WorldInfo.sloth-lm-active .sloth-lm-entry-meta > .flex-container {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 3px 10px;
+    width: 100%;
+    min-width: 0;
+}
+#WorldInfo.sloth-lm-active .sloth-lm-entry-meta > .flex-container > .flexFlowColumn {
+    display: grid;
+    align-content: start;
+    gap: 3px;
+    min-width: 0;
+}
+#WorldInfo.sloth-lm-active .sloth-lm-entry-meta .checkbox {
+    display: inline-flex;
+    flex-flow: row nowrap;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 0;
+    min-width: 0;
+    min-height: 26px;
+    margin: 0;
+    padding: 0;
+    font-size: inherit;
+    line-height: 1.25;
+    white-space: normal;
+    word-break: keep-all;
+}
+#WorldInfo.sloth-lm-active .sloth-lm-entry-meta .checkbox input[type="checkbox"] {
+    flex: 0 0 auto;
+    margin: 0 9px 0 0 !important;
+}
+
+#WorldInfo.sloth-lm-active .sloth-lm-content-entry-meta {
+    display: flex;
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    margin-top: 4px;
+    padding-top: 4px;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 6px;
+    flex-wrap: wrap;
+    border-top: 1px solid var(--sloth-lm-border);
+    font-size: inherit;
+}
+
+#WorldInfo.sloth-lm-active .sloth-lm-content-entry-meta > span {
+    display: flex !important;
+    flex: 1 1 100%;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+#WorldInfo.sloth-lm-active .sloth-lm-content-entry-meta .sloth_mb-regenerate-entry {
+    display: inline-flex !important;
+    box-sizing: border-box;
+    width: auto !important;
+    min-width: 0 !important;
+    min-height: 30px;
+    margin: 0 !important;
+    margin-inline-start: auto !important;
+    padding: 4px 8px !important;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    flex: 0 0 auto;
+    white-space: nowrap;
+}
+
+#WorldInfo.sloth-lm-active .sloth-lm-entry-meta > * {
+    max-width: 100%;
+}
+
+#WorldInfo.sloth-lm-active .sloth-lm-keyword-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+#WorldInfo.sloth-lm-active .sloth-lm-keyword-status {
+    display: block;
+    margin-top: 5px;
+    opacity: 0.75;
+}
+
+#WorldInfo.sloth-lm-active .sloth-lm-keyword-results[hidden] {
+    display: none !important;
+}
+
+#WorldInfo.sloth-lm-active .sloth-lm-keyword-textarea {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 96px;
+    margin-top: 8px;
+    resize: vertical;
+}
+
+#WorldInfo.sloth-lm-active .sloth-lm-keyword-actions .menu_button {
+    width: auto;
+    min-width: 0;
+    white-space: nowrap !important;
+    word-break: keep-all !important;
+    overflow-wrap: normal !important;
+    writing-mode: horizontal-tb !important;
+}
+
+#WorldInfo.sloth-lm-active .sloth-lm-busy {
+    opacity: 0.65;
+    pointer-events: none;
+}
+
+#WorldInfo.sloth-lm-active .sloth-lm-pane-busy {
+    opacity: 0.68;
+}
+
+@media (max-width: 760px) {
+    #WorldInfo.sloth-lm-active .sloth-lm-workspace {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    #WorldInfo.sloth-lm-active .sloth-lm-navigator {
+        position: sticky;
+        top: 0;
+        z-index: 2;
+        padding: 8px 0;
+        border-right: 0;
+        border-bottom: 1px solid var(--sloth-lm-border);
+        background: var(--SmartThemeBlurTintColor, inherit);
+    }
+
+    #WorldInfo.sloth-lm-active .sloth-lm-nav-list {
+        display: none;
+    }
+
+    #WorldInfo.sloth-lm-active .sloth-lm-workspace.sloth-lm-mobile-sorting .sloth-lm-nav-list {
+        display: flex;
+        max-height: 42vh;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+    }
+
+    #WorldInfo.sloth-lm-active .sloth-lm-mobile-row {
+        display: flex;
+    }
+
+    #sloth-lm-ai-tools .sloth-lm-ai-fields {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(132px, max-content);
+        grid-template-areas:
+            "provider provider"
+            "profile profile"
+            "tokens test";
+        gap: 8px;
+        align-items: end;
+    }
+
+    #sloth-lm-ai-tools .sloth-lm-provider-field {
+        grid-area: provider;
+        width: 100%;
+        min-width: 0;
+        max-width: none;
+    }
+
+    #sloth-lm-ai-tools .sloth-lm-profile-field {
+        grid-area: profile;
+        grid-column: 1 / -1;
+        width: 100%;
+        max-width: none;
+    }
+
+    #sloth-lm-ai-tools .sloth-lm-output-tokens-field {
+        grid-area: tokens;
+        grid-column: 1;
+        width: min(150px, 100%);
+        max-width: none;
+        justify-self: start;
+    }
+
+    #sloth-lm-ai-tools #sloth-lm-test-profile {
+        grid-area: test;
+        grid-column: 2;
+        display: inline-flex;
+        padding-inline: 10px;
+        white-space: nowrap;
+    }
+
+    #WorldInfo.sloth-lm-active .world_entry .sloth-lm-entry-header-shell {
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        align-items: start;
+    }
+
+    #WorldInfo.sloth-lm-active .world_entry .sloth-lm-header-toggles {
+        grid-column: 1;
+        grid-row: 1;
+        align-self: start;
+        padding-top: 2px;
+    }
+
+    #WorldInfo.sloth-lm-active .world_entry .sloth-lm-header-actions {
+        grid-column: 3;
+        grid-row: 1;
+        align-self: start;
+        padding: 0;
+    }
+
+    #WorldInfo.sloth-lm-active .world_entry .sloth-lm-header-grid {
+        display: grid !important;
+        grid-column: 1 / -1;
+        grid-row: 2;
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        width: 100%;
+        gap: 7px;
+    }
+
+    #WorldInfo.sloth-lm-active .world_entry .sloth-lm-title-field {
+        grid-column: 1 / -1;
+    }
+
+    #WorldInfo.sloth-lm-active .world_entry .sloth-lm-strategy-field {
+        grid-column: 1 / 3;
+    }
+
+    #WorldInfo.sloth-lm-active .world_entry .sloth-lm-position-field {
+        grid-column: 3 / 7;
+    }
+
+    #WorldInfo.sloth-lm-active .world_entry .sloth-lm-depth-field {
+        grid-column: 1 / 3;
+    }
+
+    #WorldInfo.sloth-lm-active .world_entry .sloth-lm-order-field {
+        grid-column: 3 / 5;
+    }
+
+    #WorldInfo.sloth-lm-active .world_entry .sloth-lm-trigger-field {
+        grid-column: 5 / 7;
+    }
+
+    #WorldInfo.sloth-lm-active .sloth-lm-group-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 5px !important;
+    }
+
+    #WorldInfo.sloth-lm-active .sloth-lm-group-grid > .sloth-lm-group-field-1 {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 620px) {
+    #WorldInfo.sloth-lm-active [name="contentAndCharFilterBlock"].sloth-lm-content-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    #WorldInfo.sloth-lm-active .sloth-lm-source-pane textarea[name="content"],
+    #WorldInfo.sloth-lm-active .sloth-lm-translation-text {
+        height: 220px;
+        min-height: 220px;
+    }
+}
+
+
+/* v1.3.0 */
+.sloth-lm-extension-settings {
+    margin-bottom: 0 !important;
+}
+
+#sloth-lm-ai-tools .sloth-lm-provider-field {
+    min-width: 180px;
+}
+
+#sloth-lm-ai-tools .sloth-lm-dimmed {
+    opacity: 0.45;
+}
+
+#sloth-lm-ai-tools .sloth-lm-ai-note {
+    display: block;
+    opacity: 0.7;
+}
+
+#WorldInfo.sloth-lm-active .sloth-lm-token-scope {
+    font-size: inherit;
+    padding: 0 2px;
+    border: none;
+    background: transparent;
+    color: inherit;
+    text-decoration: underline dotted;
+    cursor: pointer;
+}
+
+#WorldInfo.sloth-lm-active .world_entry.sloth-lm-selected {
+    scroll-margin-top: 8px;
+}
+
+/* v1.3.2 */
+#sloth-lm-ai-tools .sloth-lm-prompt-field {
+    display: block;
+    width: 100%;
+    max-width: none;
+    margin-top: 8px;
+}
+
+#sloth-lm-ai-tools .sloth-lm-prompt-field textarea {
+    width: 100%;
+    box-sizing: border-box;
+    resize: vertical;
+}
+
+/* v1.3.4 — native entry list, compact summary and activation layout */
+#sloth-lm-ai-tools .sloth-lm-prompt-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin-top: -4px;
+}
+
+#sloth-lm-ai-tools .sloth-lm-prompt-meta #sloth-lm-ai-status,
+#sloth-lm-ai-tools .sloth-lm-prompt-meta .sloth-lm-ai-note {
+    flex: none;
+    margin: 0;
+    opacity: 0.72;
+}
+
+#WorldInfo.sloth-lm-active .sloth-lm-deferred-header-fields {
+    display: none !important;
+}
+
+#WorldInfo.sloth-lm-active .world_entry .sloth-lm-header-title-only {
+    display: block !important;
+    width: 100%;
+}
+
+#WorldInfo.sloth-lm-active .world_entry .sloth-lm-header-title-only .sloth-lm-title-field {
+    display: grid !important;
+    grid-template-rows: 22px 32px;
+    width: 100%;
+}
+
+#WorldInfo.sloth-lm-active .world_entry .sloth-lm-header-title-only .sloth-lm-title-field > .sloth-lm-header-label,
+#WorldInfo.sloth-lm-active .world_entry .sloth-lm-header-title-only .sloth-lm-title-field > textarea {
+    grid-column: 1 !important;
+}
+
+#WorldInfo.sloth-lm-active .world_entry .sloth-lm-activation-overview {
+    display: grid;
+    grid-template-columns: minmax(90px, 0.8fr) minmax(170px, 1.7fr) minmax(70px, 0.7fr) minmax(70px, 0.7fr) minmax(90px, 0.9fr);
+    gap: 8px;
+    align-items: end;
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--sloth-lm-border);
+}
+
+#WorldInfo.sloth-lm-active .world_entry .sloth-lm-activation-overview[hidden] {
+    display: none !important;
+}
+
+#WorldInfo.sloth-lm-active .world_entry .sloth-lm-activation-overview:empty {
+    display: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+}
+
+#WorldInfo.sloth-lm-active .world_entry .sloth-lm-activation-overview .sloth-lm-header-field {
+    display: grid !important;
+    grid-template-rows: 22px 32px;
+    min-width: 0;
+}
+
+#WorldInfo.sloth-lm-active .world_entry .sloth-lm-activation-overview .sloth-lm-header-field > * {
+    grid-column: auto !important;
+    grid-row: auto !important;
+}
+
+@media (max-width: 760px) {
+    #WorldInfo.sloth-lm-active .world_entry .sloth-lm-activation-overview,
+    #WorldInfo.sloth-lm-active .world_entry.sloth-lm-compact-entry .sloth-lm-activation-overview {
+        grid-template-columns: 74px minmax(142px, 1fr) 68px;
+        grid-template-rows: repeat(2, 58px);
+        gap: 8px;
+        justify-content: start;
+        align-items: end;
+    }
+
+    #WorldInfo.sloth-lm-active .world_entry .sloth-lm-activation-overview .sloth-lm-header-field {
+        box-sizing: border-box;
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: none !important;
+        margin: 0 !important;
+        align-self: end;
+        justify-self: stretch;
+    }
+
+    #WorldInfo.sloth-lm-active .world_entry .sloth-lm-activation-overview .sloth-lm-strategy-field {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    #WorldInfo.sloth-lm-active .world_entry .sloth-lm-activation-overview .sloth-lm-position-field {
+        grid-column: 2;
+        grid-row: 1;
+    }
+
+    #WorldInfo.sloth-lm-active .world_entry .sloth-lm-activation-overview .sloth-lm-depth-field {
+        grid-column: 3;
+        grid-row: 1;
+    }
+
+    #WorldInfo.sloth-lm-active .world_entry .sloth-lm-activation-overview .sloth-lm-order-field {
+        grid-column: 1;
+        grid-row: 2;
+    }
+
+    #WorldInfo.sloth-lm-active .world_entry .sloth-lm-activation-overview .sloth-lm-trigger-field {
+        grid-column: 2;
+        grid-row: 2;
+        width: 104px !important;
+        justify-self: start;
+    }
+
+    #WorldInfo.sloth-lm-active .world_entry .sloth-lm-activation-overview .sloth-lm-header-label {
+        justify-content: center !important;
+        text-align: center !important;
+    }
+
+    #WorldInfo.sloth-lm-active .world_entry .sloth-lm-activation-overview select,
+    #WorldInfo.sloth-lm-active .world_entry .sloth-lm-activation-overview input {
+        box-sizing: border-box;
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+    }
+
+    #WorldInfo.sloth-lm-active .sloth-lm-filter-grid {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px !important;
+        width: 100% !important;
+        height: max-content !important;
+        min-height: 0 !important;
+        max-height: none !important;
+        align-content: start !important;
+        align-self: start !important;
+        align-items: stretch;
+    }
+
+    #WorldInfo.sloth-lm-active .sloth-lm-filter-grid .range-block-range,
+    #WorldInfo.sloth-lm-active .sloth-lm-filter-grid .select2-container {
+        box-sizing: border-box;
+        width: 100% !important;
+        min-width: 0 !important;
+        height: auto !important;
+        min-height: 0 !important;
+        max-height: none !important;
+        margin: 0 !important;
+    }
+
+    #WorldInfo.sloth-lm-active .sloth-lm-filter-grid .select2-selection--multiple {
+        box-sizing: border-box;
+        height: auto !important;
+        min-height: 32px !important;
+        max-height: none !important;
+    }
+
+    #WorldInfo.sloth-lm-active .sloth-lm-filter-grid select[name="characterFilter"],
+    #WorldInfo.sloth-lm-active .sloth-lm-filter-grid select[name="triggers"] {
+        box-sizing: border-box;
+        width: 100% !important;
+        min-width: 0 !important;
+        height: auto !important;
+        min-height: 0 !important;
+        max-height: none !important;
+        margin: 0 !important;
+    }
+}
+
+/* v1.3.5 — desktop column header / compact mobile title row */
+#sloth-lm-ai-tools .sloth-lm-prompt-field {
+    display: flex;
+    flex: 0 0 auto;
+    flex-direction: column;
+    gap: 3px;
+    margin: 2px 0 0;
+}
+
+#sloth-lm-ai-tools .sloth-lm-prompt-field > textarea {
+    display: block;
+    margin: 0;
+}
+
+#sloth-lm-ai-tools .sloth-lm-prompt-field > .sloth-lm-prompt-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    width: 100%;
+    margin: 2px 0 0;
+    padding: 0;
+    line-height: 1.3;
+}
+
+@media (max-width: 760px) {
+    #WorldInfo.sloth-lm-active .world_entry .sloth-lm-entry-header-shell {
+        display: grid !important;
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        gap: 6px;
+        align-items: center;
+    }
+
+    #WorldInfo.sloth-lm-active .world_entry .sloth-lm-header-toggles {
+        grid-column: 1;
+        grid-row: 1;
+        align-self: center;
+        padding: 0;
+    }
+
+    #WorldInfo.sloth-lm-active .world_entry .sloth-lm-header-title-only {
+        display: block !important;
+        grid-column: 2;
+        grid-row: 1;
+        width: 100%;
+        min-width: 0;
+    }
+
+    #WorldInfo.sloth-lm-active .world_entry .sloth-lm-header-title-only .sloth-lm-title-field {
+        display: block !important;
+        width: 100%;
+        min-width: 0;
+    }
+
+    #WorldInfo.sloth-lm-active .world_entry .sloth-lm-header-title-only .sloth-lm-title-field > .sloth-lm-header-label {
+        display: none !important;
+    }
+
+    #WorldInfo.sloth-lm-active .world_entry .sloth-lm-header-title-only .sloth-lm-title-field > textarea {
+        display: block !important;
+        width: 100% !important;
+        height: 32px !important;
+        min-height: 32px !important;
+        max-height: 32px !important;
+        margin: 0 !important;
+        overflow: hidden;
+    }
+
+    #WorldInfo.sloth-lm-active .world_entry .sloth-lm-header-actions {
+        grid-column: 3;
+        grid-row: 1;
+        align-self: center;
+        padding: 0;
+    }
+}
+
+/* v1.3.9 — switch by the entry row's real width, including extra action icons. */
+#WorldInfo.sloth-lm-active .world_entry.sloth-lm-compact-entry .sloth-lm-entry-header-shell {
+    display: grid !important;
+    grid-template-columns: max-content minmax(0, 1fr) max-content;
+    gap: 4px;
+    align-items: center;
+}
+
+#WorldInfo.sloth-lm-active .world_entry.sloth-lm-compact-entry .sloth-lm-header-toggles {
+    display: flex;
+    align-items: center;
+    grid-column: 1;
+    grid-row: 1;
+    align-self: center;
+    justify-content: flex-start;
+    width: max-content;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+}
+/* Use the native gap5px layout and intrinsic Font Awesome icon dimensions.
+   No per-control width, height, margin or font-size override is necessary. */
+
+#WorldInfo.sloth-lm-active .world_entry.sloth-lm-compact-entry .sloth-lm-header-title-only {
+    display: block !important;
+    grid-column: 2;
+    grid-row: 1;
+    width: 100%;
+    min-width: 0;
+}
+
+#WorldInfo.sloth-lm-active .world_entry.sloth-lm-compact-entry .sloth-lm-header-title-only .sloth-lm-title-field {
+    display: block !important;
+    width: 100%;
+    min-width: 0;
+}
+
+#WorldInfo.sloth-lm-active .world_entry.sloth-lm-compact-entry .sloth-lm-header-title-only .sloth-lm-title-field > .sloth-lm-header-label {
+    display: none !important;
+}
+
+#WorldInfo.sloth-lm-active .world_entry.sloth-lm-compact-entry .sloth-lm-header-title-only .sloth-lm-title-field > textarea {
+    display: block !important;
+    grid-column: auto !important;
+    grid-row: auto !important;
+    width: 100% !important;
+    height: 32px !important;
+    min-height: 32px !important;
+    max-height: 32px !important;
+    margin: 0 !important;
+    overflow: hidden;
+}
+
+#WorldInfo.sloth-lm-active .world_entry.sloth-lm-compact-entry .sloth-lm-header-actions {
+    grid-column: 3;
+    grid-row: 1;
+    align-self: center;
+    padding: 0;
+}
+
+#WorldInfo.sloth-lm-active .world_entry.sloth-lm-compact-entry .sloth-lm-activation-overview {
+    grid-template-columns: 74px minmax(142px, 1fr) 68px;
+    grid-template-rows: repeat(2, 58px);
+    gap: 8px;
+    justify-content: start;
+    align-items: end;
+}
+
+#WorldInfo.sloth-lm-active .world_entry.sloth-lm-compact-entry .sloth-lm-activation-overview .sloth-lm-header-field {
+    display: grid !important;
+    box-sizing: border-box;
+    grid-template-rows: 22px 32px;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    margin: 0 !important;
+    align-self: end;
+    justify-self: stretch;
+}
+
+#WorldInfo.sloth-lm-active .world_entry.sloth-lm-compact-entry .sloth-lm-activation-overview .sloth-lm-strategy-field {
+    grid-column: 1;
+    grid-row: 1;
+}
+
+#WorldInfo.sloth-lm-active .world_entry.sloth-lm-compact-entry .sloth-lm-activation-overview .sloth-lm-position-field {
+    grid-column: 2;
+    grid-row: 1;
+}
+
+#WorldInfo.sloth-lm-active .world_entry.sloth-lm-compact-entry .sloth-lm-activation-overview .sloth-lm-depth-field {
+    grid-column: 3;
+    grid-row: 1;
+}
+
+#WorldInfo.sloth-lm-active .world_entry.sloth-lm-compact-entry .sloth-lm-activation-overview .sloth-lm-order-field {
+    grid-column: 1;
+    grid-row: 2;
+}
+
+#WorldInfo.sloth-lm-active .world_entry.sloth-lm-compact-entry .sloth-lm-activation-overview .sloth-lm-trigger-field {
+    grid-column: 2;
+    grid-row: 2;
+    width: 104px !important;
+    justify-self: start;
+}
+
+#WorldInfo.sloth-lm-active .world_entry.sloth-lm-compact-entry .sloth-lm-activation-overview .sloth-lm-header-label {
+    justify-content: center !important;
+    text-align: center !important;
+}
+
+#WorldInfo.sloth-lm-active .world_entry.sloth-lm-compact-entry .sloth-lm-activation-overview select,
+#WorldInfo.sloth-lm-active .world_entry.sloth-lm-compact-entry .sloth-lm-activation-overview input {
+    box-sizing: border-box;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+}
+
+#sloth-lm-ai-tools #sloth-lm-quick-options-host:empty {
+    display: none !important;
+}
+
+#sloth-lm-ai-tools #sloth-lm-quick-options-host:not(:empty) {
+    margin-top: 0;
+}
+
+#sloth-lm-ai-tools .sloth-lm-quick-options {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    box-sizing: border-box;
+    min-width: 0;
+    width: 100%;
+    gap: 6px;
+    margin: 2px 0;
+    padding: 2px 0;
+    font-size: inherit;
+    line-height: 1.3;
+}
+#sloth-lm-ai-tools .sloth-lm-quick-options .sloth-lm-bulk-action {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3px;
+    min-width: 0;
+}
+#sloth-lm-ai-tools .sloth-lm-quick-options .sloth-lm-bulk-action-title {
+    font-size: inherit;
+    line-height: 1.3;
+    font-weight: 600;
+}
+#sloth-lm-ai-tools .sloth-lm-quick-options .sloth-lm-translate-book-help {
+    font-size: 0.92em;
+    line-height: 1.3;
+    opacity: 0.72;
+}
+#sloth-lm-ai-tools .sloth-lm-auto-options {
+    display: grid;
+    gap: 5px;
+    min-width: 0;
+    margin: 3px 0 0;
+    padding: 7px 0 0;
+    border-top: 1px solid var(--sloth-lm-border);
+}
+#sloth-lm-ai-tools .sloth-lm-auto-options-title {
+    font-size: inherit;
+    font-weight: 600;
+    line-height: 1.3;
+}
+#sloth-lm-ai-tools .sloth-lm-auto-option-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr));
+    gap: 5px 12px;
+    min-width: 0;
+}
+#sloth-lm-ai-tools .sloth-lm-auto-option-grid > label {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-width: 0;
+    min-height: 26px;
+    margin: 0;
+    line-height: 1.3;
+    font-size: inherit;
+    white-space: normal;
+    word-break: keep-all;
+}
+#sloth-lm-ai-tools .sloth-lm-auto-option-grid input[type="checkbox"] {
+    flex: 0 0 auto;
+    margin: 0;
+}
+
+/* Optional token stats share the line with filter and bulk edit. */
+#WorldInfo.sloth-lm-active #sloth-lm-entry-selection-toolbar > #sloth-lm-token-summary-section {
+    flex: 0 1 auto;
+    width: auto;
+    min-width: 0;
+    margin: 0;
+}
+
+/* A single token heading and compact control row. */
+#WorldInfo.sloth-lm-active .sloth-lm-summary-row {
+    display: flex;
+    flex-flow: row nowrap;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 6px;
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    margin: 2px 0 3px;
+    min-height: 29px;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: var(--sloth-lm-text);
+    font-size: max(12px, 0.92em);
+    line-height: 1.3;
+}
+#WorldInfo.sloth-lm-active .sloth-lm-summary-label {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    margin: 0;
+    padding: 0 7px 0 1px;
+    border-right: 1px solid var(--sloth-lm-border);
+    font: inherit;
+    font-weight: 400;
+    white-space: nowrap;
+}
+#WorldInfo.sloth-lm-active .sloth-lm-summary-row > .sloth-lm-summary-body {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    font: inherit;
+}
+#WorldInfo.sloth-lm-active .sloth-lm-summary-section .sloth-lm-token-strip {
+    display: flex;
+    flex: 0 1 auto;
+    flex-flow: row nowrap;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    width: auto;
+    max-width: max-content;
+    overflow-x: auto;
+    scrollbar-width: none;
+    font: inherit;
+}
+#WorldInfo.sloth-lm-active .sloth-lm-summary-section .sloth-lm-token-strip::-webkit-scrollbar {
+    display: none;
+}
+/* Labeled native details filter stays keyboard- and touch-operable. */
+#WorldInfo.sloth-lm-active .sloth-lm-summary-filter-select {
+    display: inline-flex;
+    position: relative;
+    flex: 0 0 auto;
+    align-items: center;
+    width: auto;
+    min-width: 0;
+    height: 24px;
+    min-height: 24px;
+    margin: 0;
+    padding: 0;
+    z-index: 6;
+}
+#WorldInfo.sloth-lm-active .sloth-lm-filter-details {
+    position: relative;
+    display: block;
+    width: auto;
+    height: 24px;
+    min-width: 0;
+}
+#WorldInfo.sloth-lm-active .sloth-lm-filter-trigger {
+    display: inline-flex;
+    box-sizing: border-box;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    width: auto;
+    min-width: 0;
+    height: 24px;
+    min-height: 24px;
+    margin: 0;
+    padding: 1px 6px;
+    font: inherit;
+    font-size: 0.88em;
+    line-height: 1.15;
+    cursor: pointer;
+    list-style: none;
+}
+#WorldInfo.sloth-lm-active .sloth-lm-filter-trigger::-webkit-details-marker {
+    display: none;
+}
+#WorldInfo.sloth-lm-active .sloth-lm-filter-trigger::marker {
+    content: '';
+}
+#WorldInfo.sloth-lm-active .sloth-lm-filter-trigger > i {
+    pointer-events: none;
+}
+#WorldInfo.sloth-lm-active .sloth-lm-filter-options {
+    position: absolute;
+    z-index: 10000;
+    top: calc(100% + 4px);
+    right: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    box-sizing: border-box;
+    width: max-content;
+    min-width: 176px;
+    max-width: min(250px, calc(100vw - 16px));
+    padding: 5px;
+    border: 1px solid var(--SmartThemeBorderColor, var(--sloth-lm-border));
+    border-radius: 7px;
+    background: var(--SmartThemeBlurTintColor, var(--SmartThemeChatTintColor));
+    box-shadow: 0 4px 12px var(--SmartThemeShadowColor, transparent);
+    color: var(--SmartThemeBodyColor, inherit);
+}
+#WorldInfo.sloth-lm-active .sloth-lm-filter-option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 32px;
+    margin: 0;
+    padding: 5px 8px;
+    border: 0;
+    border-radius: 4px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    line-height: 1.25;
+    text-align: left;
+    cursor: pointer;
+    white-space: nowrap;
+}
+#WorldInfo.sloth-lm-active .sloth-lm-filter-option::before {
+    display: inline-block;
+    flex: 0 0 12px;
+    content: '\f00c';
+    font: 900 11px/1 'Font Awesome 6 Free';
+    opacity: 0;
+}
+#WorldInfo.sloth-lm-active .sloth-lm-filter-option.is-active::before {
+    opacity: 1;
+}
+#WorldInfo.sloth-lm-active .sloth-lm-filter-option:is(:hover, :focus-visible) {
+    background: color-mix(in srgb, var(--SmartThemeQuoteColor, currentColor) 12%, transparent);
+}
+#WorldInfo.sloth-lm-active .sloth-lm-filter-option.is-active {
+    background: color-mix(in srgb, var(--SmartThemeQuoteColor, currentColor) 8%, transparent);
+}
+
+#WorldInfo.sloth-lm-active .sloth-lm-token-strip > span {
+    display: inline-flex;
+    gap: 5px;
+    align-items: center;
+    white-space: nowrap;
+    font: inherit;
+}
+#WorldInfo.sloth-lm-active .sloth-lm-token-strip strong {
+    margin: 0;
+    font-weight: 400;
+    font-variant-numeric: tabular-nums;
+}
+#WorldInfo.sloth-lm-active .sloth-lm-stat-icon {
+    font-size: 0.78em;
+    vertical-align: baseline;
+}
+#WorldInfo.sloth-lm-active .sloth-lm-stat-constant { color: #428bfa; }
+#WorldInfo.sloth-lm-active .sloth-lm-stat-normal { color: #29b765; }
+/* v1.3.18 — evenly distributed compact activation controls and readable exclude */
+@media (max-width: 760px) {
+    #WorldInfo.sloth-lm-active #world_popup_entries_list > .world_entry {
+        margin-bottom: 5px;
+    }
+
+    #WorldInfo.sloth-lm-active .world_entry .sloth-lm-entry-header {
+        padding: 2px 0;
+    }
+
+    #WorldInfo.sloth-lm-active .world_entry .sloth-lm-header-title-only .sloth-lm-title-field > textarea,
+    #WorldInfo.sloth-lm-active .world_entry.sloth-lm-compact-entry .sloth-lm-header-title-only .sloth-lm-title-field > textarea {
+        height: 29px !important;
+        min-height: 29px !important;
+        max-height: 29px !important;
+        font-size: 0.9em;
+    }
+
+    #WorldInfo.sloth-lm-active .world_entry .sloth-lm-header-actions .menu_button {
+        height: 29px !important;
+        min-height: 29px !important;
+    }
+
+    #WorldInfo.sloth-lm-active .sloth-lm-keyword-status {
+        margin-top: 3px;
+        font-size: 0.9em;
+        line-height: 1.25;
+    }
+
+    #WorldInfo.sloth-lm-active .sloth-lm-activation-native {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: 6px !important;
+        width: 100% !important;
+    }
+
+    #WorldInfo.sloth-lm-active .sloth-lm-keyword-grid {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) minmax(82px, 0.55fr) minmax(0, 1fr);
+        gap: 4px !important;
+        align-items: start !important;
+        width: 100% !important;
+    }
+
+    #WorldInfo.sloth-lm-active .sloth-lm-keyword-grid > .sloth-lm-keyword-core-field {
+        display: flex !important;
+        flex-direction: column !important;
+        min-width: 0 !important;
+        width: 100% !important;
+        margin: 0 !important;
+        align-self: start !important;
+    }
+
+    #WorldInfo.sloth-lm-active .sloth-lm-keyword-grid > .sloth-lm-keyword-core-field > small {
+        min-height: 19px;
+        margin: 0 !important;
+        text-align: center;
+        overflow-wrap: anywhere;
+    }
+
+    #WorldInfo.sloth-lm-active .sloth-lm-keyword-grid select[name="entryLogicType"] {
+        width: 100% !important;
+        height: 27px !important;
+        min-height: 27px !important;
+        max-height: 27px !important;
+        margin: 0 !important;
+        padding-block: 1px !important;
+        font-size: 0.95em;
+    }
+
+    #WorldInfo.sloth-lm-active .sloth-lm-keyword-grid textarea[name="key"],
+    #WorldInfo.sloth-lm-active .sloth-lm-keyword-grid textarea[name="keysecondary"] {
+        box-sizing: border-box;
+        width: 100% !important;
+        height: 58px !important;
+        min-height: 58px !important;
+        max-height: 58px !important;
+        margin: 0 !important;
+        padding: 4px !important;
+        font-size: 0.95em;
+        line-height: 1.3;
+    }
+
+    #WorldInfo.sloth-lm-active .sloth-lm-keyword-grid .select2-container,
+    #WorldInfo.sloth-lm-active .sloth-lm-keyword-grid .select2-selection--multiple {
+        box-sizing: border-box;
+        width: 100% !important;
+        min-width: 0 !important;
+        min-height: 42px !important;
+        margin: 0 !important;
+    }
+
+    #WorldInfo.sloth-lm-active .sloth-lm-group-grid {
+        gap: 4px !important;
+    }
+
+    #WorldInfo.sloth-lm-active .sloth-lm-group-grid > .sloth-lm-group-field {
+        grid-template-rows: minmax(20px, auto) 29px;
+    }
+
+    #WorldInfo.sloth-lm-active .sloth-lm-group-grid > .sloth-lm-group-field > :first-child {
+        min-height: 20px;
+        margin-bottom: 1px;
+        font-size: 1em;
+        line-height: 1.25;
+        white-space: normal;
+        overflow-wrap: break-word;
+    }
+
+    #WorldInfo.sloth-lm-active .sloth-lm-group-grid input[name="group"],
+    #WorldInfo.sloth-lm-active .sloth-lm-group-grid input[name="groupWeight"],
+    #WorldInfo.sloth-lm-active .sloth-lm-group-grid input[name="sticky"],
+    #WorldInfo.sloth-lm-active .sloth-lm-group-grid input[name="cooldown"],
+    #WorldInfo.sloth-lm-active .sloth-lm-group-grid input[name="delay"] {
+        height: 29px !important;
+        min-height: 29px !important;
+        max-height: 29px !important;
+        padding-block: 1px !important;
+        font-size: 0.95em;
+    }
+
+    #WorldInfo.sloth-lm-active .sloth-lm-filter-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        grid-template-rows: auto;
+        position: static;
+        column-gap: 12px !important;
+        row-gap: 0 !important;
+        align-items: start !important;
+    }
+
+    #WorldInfo.sloth-lm-active .sloth-lm-filter-grid .sloth-lm-filter-exclude {
+        display: inline-flex !important;
+        position: static !important;
+        z-index: auto;
+        top: auto;
+        left: auto;
+        transform: none;
+        box-sizing: border-box;
+        width: max-content !important;
+        min-width: 0 !important;
+        height: 18px !important;
+        min-height: 18px !important;
+        margin: 0 !important;
+        padding: 0 2px !important;
+        align-items: center !important;
+        gap: 2px !important;
+        background: var(--SmartThemeBlurTintColor, var(--sloth-lm-surface));
+        border-radius: 3px;
+        font-size: 0.95em !important;
+        line-height: 1 !important;
+        white-space: nowrap;
+    }
+
+    #WorldInfo.sloth-lm-active .sloth-lm-filter-grid .sloth-lm-filter-exclude input[type="checkbox"] {
+        width: 14px !important;
+        min-width: 14px !important;
+        max-width: 14px !important;
+        height: 14px !important;
+        min-height: 14px !important;
+        max-height: 14px !important;
+        margin: 0 !important;
+    }
+
+    #WorldInfo.sloth-lm-active .sloth-lm-filter-grid .sloth-lm-filter-exclude small,
+    #WorldInfo.sloth-lm-active .sloth-lm-filter-grid .sloth-lm-filter-exclude span {
+        margin: 0 !important;
+        padding: 0 !important;
+        font-size: inherit !important;
+        line-height: 1 !important;
+    }
+
+    #WorldInfo.sloth-lm-active .sloth-lm-filter-grid .sloth-lm-filter-placeholder {
+        display: none !important;
+        width: 0 !important;
+        min-width: 0 !important;
+        margin: 0 !important;
+        overflow: hidden !important;
+    }
+
+    #WorldInfo.sloth-lm-active .sloth-lm-filter-grid .sloth-lm-filter-control {
+        grid-row: 2;
+        box-sizing: border-box;
+        width: 100% !important;
+        min-width: 0 !important;
+        height: 78px !important;
+        min-height: 78px !important;
+        max-height: 78px !important;
+        margin: 0 !important;
+    }
+
+    #WorldInfo.sloth-lm-active .sloth-lm-filter-grid select[name="characterFilter"],
+    #WorldInfo.sloth-lm-active .sloth-lm-filter-grid select[name="character_filter"],
+    #WorldInfo.sloth-lm-active .sloth-lm-filter-grid select[name="triggers"],
+    #WorldInfo.sloth-lm-active .sloth-lm-filter-grid select[name="generationTriggers"] {
+        box-sizing: border-box;
+        width: 100% !important;
+        min-width: 0 !important;
+        height: 78px !important;
+        min-height: 78px !important;
+        max-height: 78px !important;
+        margin: 0 !important;
+        padding: 3px !important;
+        font-size: 0.95em;
+        line-height: 1.3;
+    }
+
+    #WorldInfo.sloth-lm-active .sloth-lm-filter-grid .select2-container,
+    #WorldInfo.sloth-lm-active .sloth-lm-filter-grid .select2-selection--multiple {
+        box-sizing: border-box;
+        width: 100% !important;
+        height: 78px !important;
+        min-height: 78px !important;
+        max-height: 78px !important;
+        margin: 0 !important;
+    }
+
+    #WorldInfo.sloth-lm-active .sloth-lm-filter-grid .select2-selection--multiple {
+        overflow-y: auto;
+        font-size: 0.95em;
+    }
+
+    #WorldInfo.sloth-lm-active .sloth-lm-panel[data-panel="filter"] > .sloth-lm-matching-sources {
+        clear: both;
+        margin-top: 5px !important;
+    }
+
+    #WorldInfo.sloth-lm-active .sloth-lm-entry-meta,
+    #WorldInfo.sloth-lm-active .sloth-lm-content-entry-meta,
+    #WorldInfo.sloth-lm-active .sloth-lm-panel[data-panel="activation"] .checkbox,
+    #WorldInfo.sloth-lm-active .sloth-lm-panel[data-panel="filter"] .checkbox {
+        font-size: inherit;
+        line-height: 1.3;
+    }
+
+    #WorldInfo.sloth-lm-active .sloth-lm-content-entry-meta {
+        justify-content: flex-start;
+    }
+}
+
+/* ============================================================
+   v1.3.20 — 통합 정렬 (모든 화면 폭 공통, 파일 마지막 = 최우선)
+   ============================================================ */
+
+/* ── 연결 필터: 두 창 동일 크기·박스 이탈 금지 ── */
+#WorldInfo.sloth-lm-active .sloth-lm-filter-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    grid-template-rows: none !important;
+    gap: 6px 12px !important;
+    width: 100% !important;
+    position: static !important;
+    align-items: start !important;
+    overflow: hidden !important;
+}
+
+/* 헤더: 제목·Exclude 같은 줄, 제목 크기는 다른 칸 제목과 동일(0.8em) */
+
+/* Exclude: 제목과 같은 줄 오른쪽에 고정 (부양 금지) */
+#WorldInfo.sloth-lm-active .sloth-lm-filter-grid .sloth-lm-filter-exclude {
+    display: inline-flex !important;
+    position: static !important;
+    top: auto !important;
+    left: auto !important;
+    transform: none !important;
+    z-index: auto !important;
+    flex: 0 0 auto !important;
+    width: max-content !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    align-items: center !important;
+    align-self: center !important;
+    gap: 4px !important;
+    background: transparent !important;
+    font-size: max(11px, 0.8em) !important;
+    line-height: 1.25 !important;
+    white-space: nowrap !important;
+}
+
+#WorldInfo.sloth-lm-active .sloth-lm-filter-grid .sloth-lm-filter-control,
+#WorldInfo.sloth-lm-active .sloth-lm-filter-grid .range-block-range {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    overflow: hidden !important;
+}
+
+/* 선택창: 어떤 이름/구조든 열 폭 100% + 높이 160px 고정 → 절대 박스 이탈 불가 */
+#WorldInfo.sloth-lm-active .sloth-lm-filter-grid select[multiple],
+#WorldInfo.sloth-lm-active .sloth-lm-filter-grid select[name="characterFilter"],
+#WorldInfo.sloth-lm-active .sloth-lm-filter-grid select[name="character_filter"],
+#WorldInfo.sloth-lm-active .sloth-lm-filter-grid select[name="triggers"],
+#WorldInfo.sloth-lm-active .sloth-lm-filter-grid select[name="generationTriggers"],
+#WorldInfo.sloth-lm-active .sloth-lm-filter-grid .sloth-lm-filter-control select,
+#WorldInfo.sloth-lm-active .sloth-lm-filter-grid .range-block-range select {
+    box-sizing: border-box;
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    height: 160px !important;
+    min-height: 160px !important;
+    max-height: 160px !important;
+    margin: 0 !important;
+    overflow-y: auto !important;
+}
+
+#WorldInfo.sloth-lm-active .sloth-lm-filter-grid .select2-container {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+}
+
+/* ============================================================
+   v1.3.21 — 호출 조건·연결 필터 재정렬
+   이전 모바일 고정폭보다 높은 우선순위로 실제 필드 폭을 초기화한다.
+   ============================================================ */
+
+/* ── 호출 조건: 한 줄 전체 사용 + 모든 제목/입력 시작선·끝선 통일 ── */
+#WorldInfo.sloth-lm-active .world_entry .sloth-lm-activation-overview,
+#WorldInfo.sloth-lm-active .world_entry.sloth-lm-compact-entry .sloth-lm-activation-overview {
+    display: grid !important;
+    box-sizing: border-box;
+    grid-template-columns:
+        minmax(0, 0.95fr)
+        minmax(0, 1.6fr)
+        minmax(0, 0.75fr)
+        minmax(0, 0.82fr)
+        minmax(0, 1.08fr) !important;
+    grid-template-rows: auto !important;
+    column-gap: clamp(4px, 1vw, 9px) !important;
+    row-gap: 0 !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 3px 0 6px !important;
+    align-items: stretch !important;
+    justify-items: stretch !important;
+    border: 0 !important;
+    overflow: visible !important;
+}
+
+#WorldInfo.sloth-lm-active .world_entry .sloth-lm-activation-overview[hidden],
+#WorldInfo.sloth-lm-active .world_entry .sloth-lm-activation-overview:empty {
+    display: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+#WorldInfo.sloth-lm-active .world_entry .sloth-lm-activation-overview > .sloth-lm-header-field,
+#WorldInfo.sloth-lm-active .world_entry.sloth-lm-compact-entry .sloth-lm-activation-overview > .sloth-lm-header-field {
+    display: grid !important;
+    box-sizing: border-box !important;
+    grid-area: auto !important;
+    grid-template-rows: minmax(22px, auto) 32px !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    row-gap: 3px !important;
+    flex: 0 1 auto !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    height: auto !important;
+    min-height: 54px !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    align-self: stretch !important;
+    justify-self: stretch !important;
+    align-items: stretch !important;
+    overflow: visible !important;
+}
+
+#WorldInfo.sloth-lm-active .world_entry .sloth-lm-activation-overview .sloth-lm-header-label,
+#WorldInfo.sloth-lm-active .world_entry .sloth-lm-activation-overview .sloth-lm-header-field > small,
+#WorldInfo.sloth-lm-active .world_entry .sloth-lm-activation-overview .sloth-lm-header-field > label {
+    display: flex !important;
+    box-sizing: border-box !important;
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    height: auto !important;
+    min-height: 22px !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-size: 0.95em !important;
+    line-height: 1.2 !important;
+    text-align: center !important;
+    white-space: normal !important;
+    word-break: keep-all !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+}
+
+#WorldInfo.sloth-lm-active .world_entry .sloth-lm-activation-overview .sloth-lm-header-field > select,
+#WorldInfo.sloth-lm-active .world_entry .sloth-lm-activation-overview .sloth-lm-header-field > input,
+#WorldInfo.sloth-lm-active .world_entry .sloth-lm-activation-overview .sloth-lm-header-field > textarea,
+#WorldInfo.sloth-lm-active .world_entry .sloth-lm-activation-overview .sloth-lm-header-field > .range-block-range {
+    box-sizing: border-box !important;
+    grid-column: 1 !important;
+    grid-row: 2 !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    height: 32px !important;
+    min-height: 32px !important;
+    max-height: 32px !important;
+    margin: 0 !important;
+    align-self: stretch !important;
+    justify-self: stretch !important;
+}
+
+#WorldInfo.sloth-lm-active .world_entry .sloth-lm-activation-overview .range-block-range > select,
+#WorldInfo.sloth-lm-active .world_entry .sloth-lm-activation-overview .range-block-range > input,
+#WorldInfo.sloth-lm-active .world_entry .sloth-lm-activation-overview .range-block-range > textarea {
+    box-sizing: border-box !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    height: 32px !important;
+    min-height: 32px !important;
+    max-height: 32px !important;
+    margin: 0 !important;
+}
+
+/* Narrow numeric controls do not reserve room for platform spinners. */
+#WorldInfo.sloth-lm-active .sloth-lm-activation-overview .sloth-lm-depth-field input,
+#WorldInfo.sloth-lm-active .sloth-lm-activation-overview .sloth-lm-order-field input,
+#WorldInfo.sloth-lm-active .sloth-lm-activation-overview .sloth-lm-trigger-field input {
+    appearance: textfield;
+    text-align: center;
+}
+#WorldInfo.sloth-lm-active .sloth-lm-activation-overview input[type="number"]::-webkit-inner-spin-button,
+#WorldInfo.sloth-lm-active .sloth-lm-activation-overview input[type="number"]::-webkit-outer-spin-button {
+    appearance: none;
+    margin: 0;
+}
+
+/* overview의 실제 아래 padding으로 키워드 카드와 마진 상쇄 없이 분리한다. */
+
+/* ── 연결 필터: 두 열이 하나의 제목 행·하나의 컨트롤 행을 공유 ── */
+#WorldInfo.sloth-lm-active .sloth-lm-filter-grid {
+    --sloth-lm-filter-box-height: 96px;
+    display: grid !important;
+    box-sizing: border-box !important;
+    grid-template-columns: minmax(0, 1fr) max-content minmax(0, 1fr) !important;
+    grid-template-rows: 22px var(--sloth-lm-filter-box-height) !important;
+    column-gap: clamp(6px, 1.5vw, 12px) !important;
+    row-gap: 5px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    align-items: stretch !important;
+    align-content: start !important;
+    overflow: visible !important;
+}
+
+#WorldInfo.sloth-lm-active .sloth-lm-filter-grid .sloth-lm-filter-exclude {
+    display: inline-flex !important;
+    box-sizing: border-box !important;
+    position: static !important;
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+    width: max-content !important;
+    min-width: 0 !important;
+    height: 22px !important;
+    min-height: 22px !important;
+    max-height: 22px !important;
+    margin: 0 !important;
+    padding: 0 2px !important;
+    align-self: stretch !important;
+    justify-self: center !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 3px !important;
+    background: transparent !important;
+    font-size: max(11px, 0.8em) !important;
+    line-height: 1 !important;
+    white-space: nowrap !important;
+    transform: none !important;
+    overflow: visible !important;
+}
+
+#WorldInfo.sloth-lm-active .sloth-lm-filter-grid .sloth-lm-filter-exclude input[type="checkbox"] {
+    box-sizing: border-box !important;
+    flex: 0 0 14px !important;
+    width: 14px !important;
+    min-width: 14px !important;
+    max-width: 14px !important;
+    height: 14px !important;
+    min-height: 14px !important;
+    max-height: 14px !important;
+    margin: 0 !important;
+}
+
+#WorldInfo.sloth-lm-active .sloth-lm-filter-grid .sloth-lm-filter-exclude small,
+#WorldInfo.sloth-lm-active .sloth-lm-filter-grid .sloth-lm-filter-exclude span {
+    margin: 0 !important;
+    padding: 0 !important;
+    font-size: inherit !important;
+    line-height: 1 !important;
+    white-space: nowrap !important;
+}
+
+#WorldInfo.sloth-lm-active .sloth-lm-filter-grid .sloth-lm-filter-placeholder {
+    display: none !important;
+}
+
+#WorldInfo.sloth-lm-active .sloth-lm-filter-grid .sloth-lm-filter-control,
+#WorldInfo.sloth-lm-active .sloth-lm-filter-grid .range-block-range {
+    display: block !important;
+    box-sizing: border-box !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    height: var(--sloth-lm-filter-box-height) !important;
+    min-height: var(--sloth-lm-filter-box-height) !important;
+    max-height: var(--sloth-lm-filter-box-height) !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    align-self: stretch !important;
+    justify-self: stretch !important;
+    overflow: hidden !important;
+}
+
+#WorldInfo.sloth-lm-active .sloth-lm-filter-grid select[multiple],
+#WorldInfo.sloth-lm-active .sloth-lm-filter-grid select[name="characterFilter"],
+#WorldInfo.sloth-lm-active .sloth-lm-filter-grid select[name="character_filter"],
+#WorldInfo.sloth-lm-active .sloth-lm-filter-grid select[name="triggers"],
+#WorldInfo.sloth-lm-active .sloth-lm-filter-grid select[name="generationTriggers"],
+#WorldInfo.sloth-lm-active .sloth-lm-filter-grid .sloth-lm-filter-control select,
+#WorldInfo.sloth-lm-active .sloth-lm-filter-grid .range-block-range select,
+#WorldInfo.sloth-lm-active .sloth-lm-filter-grid .select2-container,
+#WorldInfo.sloth-lm-active .sloth-lm-filter-grid .select2-selection--multiple {
+    display: block !important;
+    box-sizing: border-box !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    height: var(--sloth-lm-filter-box-height) !important;
+    min-height: var(--sloth-lm-filter-box-height) !important;
+    max-height: var(--sloth-lm-filter-box-height) !important;
+    margin: 0 !important;
+}
+
+#WorldInfo.sloth-lm-active .sloth-lm-filter-grid select[multiple],
+#WorldInfo.sloth-lm-active .sloth-lm-filter-grid .select2-selection--multiple,
+#WorldInfo.sloth-lm-active .sloth-lm-filter-grid .select2-selection__rendered {
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+}
+
+/* ============================================================
+   v1.3.22 — 모바일 연결 필터만 재배치
+   데스크톱 규칙은 건드리지 않는다.
+   ============================================================ */
+@media (max-width: 760px) {
+    #WorldInfo.sloth-lm-active .sloth-lm-filter-grid {
+        display: grid !important;
+        position: relative !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        grid-template-rows: 24px var(--sloth-lm-filter-box-height) !important;
+        column-gap: 12px !important;
+        row-gap: 5px !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        overflow: visible !important;
+    }
+
+    /* 이전 모바일 규칙의 .56em 상속을 끊어 다른 탭 제목과 같은 크기로 맞춘다. */
+
+    #WorldInfo.sloth-lm-active .sloth-lm-filter-grid .sloth-lm-filter-exclude {
+        display: inline-flex !important;
+        position: absolute !important;
+        z-index: 3 !important;
+        top: 0 !important;
+        left: 50% !important;
+        grid-column: auto !important;
+        grid-row: auto !important;
+        width: max-content !important;
+        height: 24px !important;
+        min-height: 24px !important;
+        max-height: 24px !important;
+        margin: 0 !important;
+        padding: 0 4px !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 3px !important;
+        background: var(--SmartThemeBlurTintColor, var(--sloth-lm-surface)) !important;
+        line-height: 1 !important;
+        white-space: nowrap !important;
+        transform: translateX(-50%) !important;
+    }
+}
+
+/* ============================================================
+   v1.3.23 — 연결 필터 최종 정렬
+   display:contents에 의존하지 않고 각 열을 실제 제목/입력 2행으로 복원한다.
+   ============================================================ */
+@media (min-width: 761px) {
+    #WorldInfo.sloth-lm-active .sloth-lm-panel[data-panel="filter"] > .sloth-lm-filter-grid {
+        --sloth-lm-filter-box-height: 96px;
+        display: grid !important;
+        box-sizing: border-box !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        grid-template-rows: auto !important;
+        column-gap: 24px !important;
+        row-gap: 0 !important;
+        position: relative !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        height: auto !important;
+        min-height: 0 !important;
+        max-height: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        align-items: start !important;
+        overflow: visible !important;
+    }
+
+    #WorldInfo.sloth-lm-active .sloth-lm-filter-grid .sloth-lm-filter-exclude {
+        display: inline-flex !important;
+        box-sizing: border-box !important;
+        position: absolute !important;
+        z-index: 4 !important;
+        top: 0 !important;
+        left: 50% !important;
+        grid-column: auto !important;
+        grid-row: auto !important;
+        width: max-content !important;
+        min-width: 0 !important;
+        height: 22px !important;
+        min-height: 22px !important;
+        max-height: 22px !important;
+        margin: 0 !important;
+        padding: 0 5px !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 3px !important;
+        background: var(--SmartThemeBlurTintColor, var(--sloth-lm-surface)) !important;
+        font-size: max(11px, 0.8em) !important;
+        line-height: 1 !important;
+        white-space: nowrap !important;
+        transform: translateX(-50%) !important;
+        overflow: visible !important;
+    }
+}
+
+/* ============================================================
+   v1.3.24 — 연결 필터 direct-slot 레이아웃
+   native header의 flex/grid 구현과 완전히 분리해 기기별 잘림을 막는다.
+   ============================================================ */
+#WorldInfo.sloth-lm-active .sloth-lm-panel[data-panel="filter"] > .sloth-lm-filter-grid[data-sloth-lm-filter-layout="slots-v1"] {
+    --sloth-lm-filter-slot-height: 96px;
+    display: grid !important;
+    box-sizing: border-box !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    grid-template-areas:
+        "title-left title-right"
+        "control-left control-right" !important;
+    grid-template-rows: auto var(--sloth-lm-filter-slot-height) !important;
+    column-gap: 24px !important;
+    row-gap: 5px !important;
+    position: relative !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    align-items: stretch !important;
+    align-content: start !important;
+    overflow: visible !important;
+}
+
+#WorldInfo.sloth-lm-active .sloth-lm-filter-grid[data-sloth-lm-filter-layout="slots-v1"] > .sloth-lm-filter-title-slot-1 {
+    grid-area: title-left !important;
+}
+
+#WorldInfo.sloth-lm-active .sloth-lm-filter-grid[data-sloth-lm-filter-layout="slots-v1"] > .sloth-lm-filter-title-slot-2 {
+    grid-area: title-right !important;
+}
+
+#WorldInfo.sloth-lm-active .sloth-lm-filter-grid[data-sloth-lm-filter-layout="slots-v1"] > .sloth-lm-filter-control-slot-1 {
+    grid-area: control-left !important;
+}
+
+#WorldInfo.sloth-lm-active .sloth-lm-filter-grid[data-sloth-lm-filter-layout="slots-v1"] > .sloth-lm-filter-control-slot-2 {
+    grid-area: control-right !important;
+}
+
+#WorldInfo.sloth-lm-active .sloth-lm-filter-grid[data-sloth-lm-filter-layout="slots-v1"] > .sloth-lm-filter-title-slot {
+    display: flex !important;
+    box-sizing: border-box !important;
+    position: static !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    height: auto !important;
+    min-height: 30px !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 2px 4px !important;
+    align-items: center !important;
+    justify-content: center !important;
+    overflow: visible !important;
+}
+
+#WorldInfo.sloth-lm-active .sloth-lm-filter-grid[data-sloth-lm-filter-layout="slots-v1"] > .sloth-lm-filter-title-slot > .sloth-lm-filter-title,
+#WorldInfo.sloth-lm-active .sloth-lm-filter-grid[data-sloth-lm-filter-layout="slots-v1"] > .sloth-lm-filter-title-slot > .sloth-lm-filter-title > span {
+    display: inline-flex !important;
+    box-sizing: border-box !important;
+    position: static !important;
+    width: auto !important;
+    min-width: 0 !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    font-size: 1em !important;
+    line-height: 1.25 !important;
+    letter-spacing: -0.01em !important;
+    text-align: center !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 4px !important;
+    white-space: normal !important;
+    word-break: keep-all !important;
+    overflow-wrap: anywhere !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+}
+
+#WorldInfo.sloth-lm-active .sloth-lm-filter-grid[data-sloth-lm-filter-layout="slots-v1"] > .sloth-lm-filter-control-slot {
+    display: block !important;
+    box-sizing: border-box !important;
+    position: static !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    height: var(--sloth-lm-filter-slot-height) !important;
+    min-height: var(--sloth-lm-filter-slot-height) !important;
+    max-height: var(--sloth-lm-filter-slot-height) !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    align-self: stretch !important;
+    overflow: hidden !important;
+}
+
+#WorldInfo.sloth-lm-active .sloth-lm-filter-grid[data-sloth-lm-filter-layout="slots-v1"] > .sloth-lm-filter-control-slot > .sloth-lm-filter-control,
+#WorldInfo.sloth-lm-active .sloth-lm-filter-grid[data-sloth-lm-filter-layout="slots-v1"] > .sloth-lm-filter-control-slot > .range-block-range,
+#WorldInfo.sloth-lm-active .sloth-lm-filter-grid[data-sloth-lm-filter-layout="slots-v1"] > .sloth-lm-filter-control-slot select,
+#WorldInfo.sloth-lm-active .sloth-lm-filter-grid[data-sloth-lm-filter-layout="slots-v1"] > .sloth-lm-filter-control-slot .select2-container,
+#WorldInfo.sloth-lm-active .sloth-lm-filter-grid[data-sloth-lm-filter-layout="slots-v1"] > .sloth-lm-filter-control-slot .select2-selection--multiple {
+    display: block !important;
+    box-sizing: border-box !important;
+    grid-column: auto !important;
+    grid-row: auto !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    height: 100% !important;
+    min-height: 100% !important;
+    max-height: 100% !important;
+    margin: 0 !important;
+}
+
+#WorldInfo.sloth-lm-active .sloth-lm-filter-grid[data-sloth-lm-filter-layout="slots-v1"] > .sloth-lm-filter-exclude-slot {
+    display: flex !important;
+    box-sizing: border-box !important;
+    position: absolute !important;
+    z-index: 5 !important;
+    top: 0 !important;
+    left: 50% !important;
+    width: max-content !important;
+    min-width: 0 !important;
+    height: 24px !important;
+    min-height: 24px !important;
+    max-height: 24px !important;
+    margin: 0 !important;
+    padding: 0 5px !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background: var(--SmartThemeBlurTintColor, var(--sloth-lm-surface)) !important;
+    transform: translateX(-50%) !important;
+    overflow: visible !important;
+}
+
+#WorldInfo.sloth-lm-active .sloth-lm-filter-grid[data-sloth-lm-filter-layout="slots-v1"] > .sloth-lm-filter-exclude-slot > .sloth-lm-filter-exclude {
+    display: inline-flex !important;
+    box-sizing: border-box !important;
+    position: static !important;
+    width: max-content !important;
+    min-width: 0 !important;
+    height: 24px !important;
+    min-height: 24px !important;
+    max-height: 24px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 4px !important;
+    background: transparent !important;
+    font-size: max(11px, 0.8em) !important;
+    line-height: 1 !important;
+    white-space: nowrap !important;
+    transform: none !important;
+    overflow: visible !important;
+}
+
+@media (max-width: 760px) {
+    #WorldInfo.sloth-lm-active .sloth-lm-panel[data-panel="filter"] > .sloth-lm-filter-grid[data-sloth-lm-filter-layout="slots-v1"] {
+        grid-template-areas:
+            "title-left title-right"
+            "control-left control-right"
+            "exclude exclude" !important;
+        grid-template-rows: auto var(--sloth-lm-filter-slot-height) 28px !important;
+        column-gap: 12px !important;
+        row-gap: 5px !important;
+        padding: 0 !important;
+    }
+
+    #WorldInfo.sloth-lm-active .sloth-lm-filter-grid[data-sloth-lm-filter-layout="slots-v1"] > .sloth-lm-filter-title-slot {
+        height: auto !important;
+        min-height: 30px !important;
+        max-height: none !important;
+        padding: 2px !important;
+    }
+
+    #WorldInfo.sloth-lm-active .sloth-lm-filter-grid[data-sloth-lm-filter-layout="slots-v1"] > .sloth-lm-filter-title-slot > .sloth-lm-filter-title,
+    #WorldInfo.sloth-lm-active .sloth-lm-filter-grid[data-sloth-lm-filter-layout="slots-v1"] > .sloth-lm-filter-title-slot > .sloth-lm-filter-title > span {
+        font-size: 1em !important;
+        line-height: 1.25 !important;
+        letter-spacing: normal !important;
+        white-space: normal !important;
+        overflow-wrap: anywhere !important;
+    }
+
+    #WorldInfo.sloth-lm-active .sloth-lm-filter-grid[data-sloth-lm-filter-layout="slots-v1"] > .sloth-lm-filter-exclude-slot {
+        grid-area: exclude !important;
+        position: static !important;
+        width: 100% !important;
+        height: 28px !important;
+        min-height: 28px !important;
+        max-height: 28px !important;
+        padding: 0 !important;
+        justify-self: stretch !important;
+        background: transparent !important;
+        transform: none !important;
+    }
+
+    #WorldInfo.sloth-lm-active .sloth-lm-filter-grid[data-sloth-lm-filter-layout="slots-v1"] > .sloth-lm-filter-exclude-slot > .sloth-lm-filter-exclude {
+        height: 28px !important;
+        min-height: 28px !important;
+        max-height: 28px !important;
+        margin-inline: auto !important;
+        font-size: 0.95em !important;
+    }
+}
+
+/* 확장 탭 자동 번역 옵션 — 각 문구를 한 줄로 유지한다. */
+#sloth-lm-ai-tools #sloth-lm-quick-options-host {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+}
+
+
+#sloth-lm-ai-tools .sloth-lm-quick-options .sloth-lm-bulk-status {
+    min-width: 0;
+    line-height: 1.3;
+}
+/* v1.3.27 — mobile-only visibility preferences. */
+#sloth-lm-ai-tools .sloth-lm-mobile-display-settings {
+    display: flex;
+    box-sizing: border-box;
+    flex-direction: column;
+    gap: 4px;
+    width: 100%;
+    min-width: 0;
+    margin-top: 2px;
+    padding-top: 6px;
+    border-top: 1px solid var(--sloth-lm-border);
+}
+
+#sloth-lm-ai-tools .sloth-lm-mobile-display-title {
+    display: block;
+    font-size: inherit;
+    font-weight: 600;
+    line-height: 1.35;
+}
+
+#sloth-lm-ai-tools .sloth-lm-mobile-display-options {
+    display: flex;
+    flex-flow: row wrap;
+    gap: 5px 16px;
+    align-items: center;
+}
+
+#sloth-lm-ai-tools .sloth-lm-mobile-display-options > label {
+    display: inline-flex;
+    min-width: 0;
+    margin: 0;
+    align-items: center;
+    gap: 6px;
+    line-height: 1.35;
+    white-space: normal;
+    word-break: keep-all;
+}
+
+#sloth-lm-ai-tools .sloth-lm-mobile-display-settings > .sloth-lm-mobile-display-options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+    gap: 3px 12px;
+}
+#sloth-lm-ai-tools .sloth-lm-mobile-display-settings > .sloth-lm-mobile-display-options > label {
+    display: inline-flex;
+    align-items: center;
+    min-width: 0;
+    min-height: 26px;
+    gap: 7px;
+    padding: 0;
+    font-size: inherit;
+    line-height: 1.3;
+    white-space: normal;
+}
+#sloth-lm-ai-tools .sloth-lm-mobile-display-options input[type="checkbox"],
+#sloth-lm-ai-tools .sloth-lm-linked-world-setting input[type="checkbox"],
+#sloth-lm-ai-tools .sloth-lm-backup-toolbar input[type="checkbox"],
+#sloth-lm-ai-tools .sloth-lm-auto-option-grid input[type="checkbox"] {
+    flex: 0 0 auto;
+    margin: 0;
+}
+
+#sloth-lm-ai-tools .sloth-lm-mobile-display-note {
+    font-size: 0.92em;
+    opacity: 0.75;
+}
+
+/* The legacy mobile-pref setting keys remain compatible. Visibility now
+   applies to the whole lorebook interface, on both desktop and mobile. */
+#WorldInfo.sloth-lm-active.sloth-lm-mobile-token-summary-hidden #sloth-lm-token-summary-section,
+#WorldInfo.sloth-lm-active.sloth-lm-mobile-entry-filters-hidden #sloth-lm-entry-filters-section {
+    display: none !important;
+}
+
+@media (max-width: 760px) {
+    #WorldInfo.sloth-lm-active.sloth-lm-mobile-entry-state-enabled
+        .world_entry.sloth-lm-compact-entry
+        .sloth-lm-header-title-only {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) auto !important;
+        grid-template-rows: auto !important;
+        gap: 5px !important;
+        align-items: stretch !important;
+    }
+
+    #WorldInfo.sloth-lm-active.sloth-lm-mobile-entry-state-enabled
+        .world_entry.sloth-lm-compact-entry
+        .sloth-lm-header-title-only
+        .sloth-lm-title-field {
+        grid-column: 1 !important;
+        grid-row: 1 !important;
+        min-width: 0 !important;
+    }
+}
+
+/* v1.3.25 — 모바일 호출 조건 최상단 네이티브 필드 생명주기 보호.
+   JS가 실제 필드를 호출 조건 패널에 붙였다고 표시한 경우 hidden 잔여값이나
+   구버전 테마 규칙이 행 전체를 감추지 못하도록 마지막 방어선을 둔다. */
+#WorldInfo.sloth-lm-active .world_entry.sloth-lm-compact-entry
+    .sloth-lm-panel[data-panel="activation"].is-active
+    > .sloth-lm-activation-overview[data-sloth-lm-visible="true"]:not(:empty) {
+    display: grid !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+@media (max-width: 760px) {
+    #WorldInfo.sloth-lm-active .sloth-lm-panel[data-panel="filter"] > .sloth-lm-filter-grid {
+        --sloth-lm-filter-box-height: 96px;
+        display: grid !important;
+        box-sizing: border-box !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        grid-template-rows: auto !important;
+        column-gap: 12px !important;
+        row-gap: 0 !important;
+        position: relative !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        height: auto !important;
+        min-height: 0 !important;
+        max-height: none !important;
+        margin: 0 !important;
+        padding: 0 0 30px !important;
+        align-items: start !important;
+        overflow: visible !important;
+    }
+
+    #WorldInfo.sloth-lm-active .sloth-lm-filter-grid .sloth-lm-filter-exclude {
+        display: inline-flex !important;
+        box-sizing: border-box !important;
+        position: absolute !important;
+        z-index: 4 !important;
+        top: auto !important;
+        bottom: 0 !important;
+        left: 50% !important;
+        grid-column: auto !important;
+        grid-row: auto !important;
+        width: max-content !important;
+        min-width: 0 !important;
+        height: 24px !important;
+        min-height: 24px !important;
+        max-height: 24px !important;
+        margin: 0 !important;
+        padding: 0 5px !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 4px !important;
+        background: transparent !important;
+        line-height: 1 !important;
+        white-space: nowrap !important;
+        transform: translateX(-50%) !important;
+        overflow: visible !important;
+    }
+}
+
+
+/* v1.4.12 — Strategy 배지를 뷰포트가 아닌 컴팩트 헤더 상태에 연동
+   (데스크톱 모드 브라우저에서도 제목만 보이는 행이면 표시) */
+
+/* v1.4.21 — 아래 공간 부족 시 피커를 배지 위로 */
+
+
+/* v1.4.53 — two isolated manager engines with a CSS-only standard boundary. */
+.sloth-lm-manager-mode-settings {
+    display: grid;
+    container-type: inline-size;
+    gap: 5px;
+    margin-top: 6px;
+    padding: 7px 9px;
+    border: 1px solid color-mix(in srgb, var(--SmartThemeBorderColor, currentColor) 70%, transparent);
+    border-radius: 8px;
+    background: color-mix(in srgb, var(--SmartThemeBlurTintColor, transparent) 82%, transparent);
+}
+
+.sloth-lm-manager-mode-settings > legend {
+    padding: 0 5px;
+    font-weight: 650;
+}
+
+.sloth-lm-manager-mode-options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    width: 100%;
+}
+
+.sloth-lm-manager-mode-choice {
+    display: grid;
+    grid-template-columns: 22px minmax(0, 1fr);
+    align-items: center;
+    gap: 7px;
+    box-sizing: border-box;
+    min-width: 0;
+    min-height: 40px;
+    padding: 5px 8px;
+    border: 1px solid color-mix(in srgb, var(--SmartThemeBorderColor, currentColor) 70%, transparent);
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.sloth-lm-manager-mode-choice.is-selected {
+    border-color: var(--SmartThemeQuoteColor, currentColor);
+    background: color-mix(in srgb, var(--SmartThemeQuoteColor, currentColor) 13%, transparent);
+}
+
+.sloth-lm-manager-mode-choice.is-disabled {
+    cursor: not-allowed;
+    opacity: 0.46;
+}
+
+.sloth-lm-manager-mode-choice > input[type='radio'] {
+    appearance: none;
+    display: grid;
+    place-content: center;
+    box-sizing: border-box;
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    border: 1.5px solid var(--SmartThemeBorderColor, currentColor);
+    border-radius: 5px;
+    background: transparent;
+}
+
+.sloth-lm-manager-mode-choice > input[type='radio']::before {
+    content: '✓';
+    color: var(--SmartThemeQuoteColor, currentColor);
+    font-size: 15px;
+    font-weight: 800;
+    line-height: 1;
+    opacity: 0;
+    transform: scale(0.65);
+}
+
+.sloth-lm-manager-mode-choice > input[type='radio']:checked::before {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.sloth-lm-manager-mode-choice > span {
+    min-width: 0;
+    font-size: inherit;
+    line-height: 1.3;
+    white-space: normal;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+}
+
+@container (max-width: 420px) {
+    .sloth-lm-manager-mode-choice {
+        grid-template-columns: 18px minmax(0, 1fr);
+        gap: 5px;
+        padding-inline: 6px;
+    }
+
+    .sloth-lm-manager-mode-choice > input[type='radio'] {
+        width: 18px;
+        height: 18px;
+    }
+}
+
+.sloth-lm-manager-mode-settings > small {
+    line-height: 1.4;
+    opacity: 0.78;
+}
+
+/* 기존 모드에는 Foldy 로어북 도구가 단 하나도 나타나지 않는다. DOM이
+   비동기로 늦게 추가돼도 이 클래스가 첫 프레임부터 가린다. */
+#WorldInfo.sloth-lm-manager-standard-mode :is(
+    #foldy_lore_create,
+    #foldy_lore_import,
+    #foldy_lore_export,
+    #foldy_lore_expand_all,
+    #foldy_lore_collapse_all,
+    #foldy_lore_root_bulk_move
+) {
+    display: none !important;
+}
+
+#WorldInfo.sloth-lm-manager-standard-mode #world_info_sort_order option[value='foldy-order'],
+#WorldInfo.sloth-lm-manager-standard-mode #world_info_sort_order option[value='foldy'] {
+    display: none !important;
+}
+
+/* Foldy 원본이 비동기로 만든 폴더/행에 매니저 제목 UI가 모두 연결되기
+   전까지 중간 상태를 숨긴다. 폴더 팝업과 폴더 스타일은 Foldy 원본 소유다. */
+#WorldInfo.sloth-lm-foldy-linked-mode #world_popup_entries_list.sloth-lm-foldy-linked-preparing {
+    position: relative !important;
+    box-sizing: border-box !important;
+    display: block !important;
+    height: 64px !important;
+    min-height: 64px !important;
+    max-height: 64px !important;
+    overflow: hidden !important;
+    pointer-events: none !important;
+}
+
+#WorldInfo.sloth-lm-foldy-linked-mode #world_popup_entries_list.sloth-lm-foldy-linked-preparing > * {
+    display: none !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+}
+
+#WorldInfo.sloth-lm-foldy-linked-mode #world_popup_entries_list.sloth-lm-foldy-linked-preparing::before {
+    content: '로어북을 준비 중입니다.';
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--SmartThemeBodyColor, inherit);
+    font-size: 0.9em;
+    opacity: 0.7;
+}
+
+/* Connection filters use the same native scrolling lists on PC and mobile. */
+#WorldInfo.sloth-lm-active .sloth-lm-panel[data-panel="filter"] > .sloth-lm-filter-grid[data-sloth-lm-filter-layout="slots-v1"] {
+    grid-template-areas:
+        "title-left title-right"
+        "control-left control-right"
+        "exclude exclude" !important;
+    grid-template-rows: auto var(--sloth-lm-filter-slot-height) 28px !important;
+}
+
+#WorldInfo.sloth-lm-active .sloth-lm-filter-grid[data-sloth-lm-filter-layout="slots-v1"] > .sloth-lm-filter-exclude-slot {
+    grid-area: exclude !important;
+    position: static !important;
+    top: auto !important;
+    left: auto !important;
+    z-index: auto !important;
+    width: 100% !important;
+    height: 28px !important;
+    min-height: 28px !important;
+    max-height: 28px !important;
+    padding: 0 !important;
+    background: transparent !important;
+    transform: none !important;
+}
+
+#WorldInfo.sloth-lm-active .sloth-lm-filter-grid[data-sloth-lm-filter-layout="slots-v1"] select.sloth-lm-native-filter-list {
+    position: static !important;
+    clip: auto !important;
+    clip-path: none !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    overflow: auto !important;
+    padding: 3px 5px !important;
+    font: inherit;
+    line-height: 1.35 !important;
+}
+
+@media (max-width: 760px) {
+    #WorldInfo.sloth-lm-active .sloth-lm-panel[data-panel="filter"] > .sloth-lm-filter-grid[data-sloth-lm-filter-layout="slots-v1"] {
+        grid-template-rows: auto var(--sloth-lm-filter-slot-height) 28px !important;
+    }
+}
+
+/* Theme-based selection stays visible independently of native focus styling. */
+#WorldInfo.sloth-lm-active {
+    --sloth-lm-selection-bg: color-mix(in srgb, var(--SmartThemeQuoteColor, var(--SmartThemeBodyColor, #888)) 22%, transparent);
+}
+
+#WorldInfo.sloth-lm-active .sloth-lm-filter-grid[data-sloth-lm-filter-layout="slots-v1"] > .sloth-lm-filter-control-slot select.sloth-lm-themed-filter-source {
+    display: none !important;
+}
+
+#WorldInfo.sloth-lm-active .sloth-lm-themed-filter-list {
+    display: flex !important;
+    flex-direction: column;
+    gap: 0;
+    width: 100%;
+    overflow-y: auto;
+    box-sizing: border-box;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    overflow-x: hidden !important;
+    padding: 2px 4px !important;
+    border: 1px solid var(--SmartThemeBorderColor, #8888);
+    border-radius: 8px;
+    background: var(--SmartThemeBlurTintColor, transparent);
+    color: var(--SmartThemeBodyColor, inherit);
+    font: inherit;
+    text-align: left;
+}
+
+#WorldInfo.sloth-lm-active .sloth-lm-filter-control-slot > .sloth-lm-themed-filter-list,
+#WorldInfo.sloth-lm-active .sloth-lm-filter-control-slot .sloth-lm-themed-filter-list {
+    height: 100% !important;
+    min-height: 100% !important;
+    max-height: 100% !important;
+}
+
+/* Each filter row is exactly one text line. Retain real checkboxes and
+   native scrolling while letting supported browsers skip offscreen layout. */
+#WorldInfo.sloth-lm-active .sloth-lm-themed-filter-chunk {
+    display: flex;
+    flex-direction: column;
+    flex: 0 0 auto;
+    min-width: 0;
+    width: 100%;
+    line-height: 1.2;
+    content-visibility: auto;
+    contain-intrinsic-block-size: calc(var(--sloth-lm-filter-chunk-rows) * 1lh);
+}
+
+#WorldInfo.sloth-lm-active .sloth-lm-themed-filter-row {
+    position: relative;
+    display: flex !important;
+    align-items: center;
+    flex: 0 0 auto;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 4px !important;
+    border: 0 !important;
+    border-radius: 3px;
+    cursor: pointer;
+    box-sizing: border-box;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    line-height: 1.2 !important;
+    text-align: left;
+}
+
+/* Keep accessible toggle semantics while showing only the selected-row tint. */
+#WorldInfo.sloth-lm-active .sloth-lm-themed-filter-row input[type="checkbox"] {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    margin: -1px !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    clip: rect(0, 0, 0, 0) !important;
+    clip-path: inset(50%) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+}
+
+#WorldInfo.sloth-lm-active .sloth-lm-themed-filter-row:has(input:checked) {
+    background: var(--sloth-lm-selection-bg) !important;
+    color: var(--SmartThemeBodyColor, inherit) !important;
+}
+
+#WorldInfo.sloth-lm-active .sloth-lm-themed-filter-row:has(input:focus-visible) {
+    outline: 1px solid var(--SmartThemeQuoteColor, currentColor);
+    outline-offset: -1px;
+}
+
+#WorldInfo.sloth-lm-active .sloth-lm-themed-filter-row span {
+    display: block;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+#WorldInfo.sloth-lm-active #sloth-lm-entry-selection-toolbar {
+    display: flex;
+    flex-flow: row wrap;
+    align-items: center;
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    min-height: 24px;
+    gap: 4px;
+    margin: 1px 0 3px;
+    color: var(--SmartThemeBodyColor);
+    overflow: visible;
+}
+/* Item filter immediately precedes bulk edit, after optional token stats. */
+#WorldInfo.sloth-lm-active #sloth-lm-entry-selection-toolbar > #sloth-lm-entry-filters-section {
+    flex: 0 0 auto;
+    width: auto;
+    min-width: 0;
+    min-height: 24px;
+    height: 24px;
+    margin: 0 0 0 auto;
+    align-self: center;
+}
+
+/* Three independent visibility settings never reserve empty space. */
+#WorldInfo.sloth-lm-active.sloth-lm-bulk-edit-hidden #sloth-lm-entry-selection-toolbar > .sloth-lm-bulk-mode-label,
+#WorldInfo.sloth-lm-active.sloth-lm-bulk-edit-hidden #sloth-lm-entry-selection-toolbar > .sloth-lm-bulk-selection-tools {
+    display: none;
+}
+#WorldInfo.sloth-lm-active.sloth-lm-mobile-entry-filters-hidden #sloth-lm-entry-selection-toolbar > .sloth-lm-bulk-mode-label {
+    margin-left: auto;
+}
+#WorldInfo.sloth-lm-active.sloth-lm-bulk-edit-hidden.sloth-lm-mobile-entry-filters-hidden.sloth-lm-mobile-token-summary-hidden #sloth-lm-entry-selection-toolbar {
+    display: none !important;
+}
+
+#WorldInfo.sloth-lm-active #sloth-lm-entry-selection-toolbar .sloth-lm-bulk-mode-label {
+    display: inline-flex;
+    align-items: center;
+    flex: 0 0 auto;
+    gap: 4px;
+    box-sizing: border-box;
+    min-height: 24px;
+    height: 24px;
+    margin: 0;
+    padding: 1px 6px;
+    border: 1px solid var(--SmartThemeBorderColor, currentColor);
+    border-radius: 5px;
+    background: transparent;
+    color: var(--SmartThemeBodyColor, inherit);
+    font: inherit;
+    font-size: 0.88em;
+    font-weight: 400;
+    line-height: 1.15;
+    cursor: pointer;
+    white-space: nowrap;
+}
+#WorldInfo.sloth-lm-active #sloth-lm-entry-selection-toolbar .sloth-lm-bulk-mode-label > i {
+    font-size: 0.9em;
+}
+#WorldInfo.sloth-lm-active #sloth-lm-entry-selection-toolbar .sloth-lm-bulk-mode-label:has(input:checked) {
+    border-color: var(--sloth-lm-accent);
+    background: color-mix(in srgb, var(--sloth-lm-accent) 10%, transparent);
+}
+#WorldInfo.sloth-lm-active #sloth-lm-entry-selection-toolbar .sloth-lm-bulk-mode-label:focus-within {
+    outline: 2px solid var(--sloth-lm-accent);
+    outline-offset: 1px;
+}
+#WorldInfo.sloth-lm-active #sloth-lm-entry-selection-toolbar .sloth-lm-bulk-mode {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    margin: -1px;
+}
+#WorldInfo.sloth-lm-active .sloth-lm-bulk-selection-count {
+    font-size: 0.86em;
+    font-weight: 400;
+    white-space: nowrap;
+}
+
+#WorldInfo.sloth-lm-active .sloth-lm-bulk-selection-tools {
+    display: inline-flex;
+    flex: 0 1 auto;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 5px;
+    min-width: 0;
+}
+
+#WorldInfo.sloth-lm-active .sloth-lm-bulk-selection-tools[hidden] {
+    display: none !important;
+}
+
+#WorldInfo.sloth-lm-active .sloth-lm-bulk-selection-tools .menu_button {
+    box-sizing: border-box;
+    width: auto;
+    min-height: 24px;
+    height: 24px;
+    margin: 0;
+    padding: 1px 6px;
+    font: inherit;
+    font-size: 0.88em;
+    font-weight: 400;
+    line-height: 1.15;
+    white-space: nowrap;
+}
+
+/* Accessibility-only status; no permanent instructional block or count takes
+   up space in the lorebook editor. */
+#WorldInfo.sloth-lm-active .sloth-lm-screen-reader-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    border: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+#WorldInfo.sloth-lm-active .world_entry .sloth-lm-header-toggles > .sloth-lm-entry-selection {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 24px;
+    width: 24px !important;
+    min-width: 24px !important;
+    margin: 0;
+    padding: 0;
+    cursor: pointer;
+    touch-action: manipulation;
+}
+
+#WorldInfo.sloth-lm-active .sloth-lm-entry-selection-checkbox {
+    accent-color: var(--SmartThemeQuoteColor, var(--SmartThemeBodyColor));
+    width: var(--mainFontSize, 14px) !important;
+    height: var(--mainFontSize, 14px) !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    cursor: pointer;
+}
+
+#WorldInfo.sloth-lm-active .world_entry.sloth-lm-bulk-selected {
+    outline: 1px solid var(--SmartThemeQuoteColor, var(--SmartThemeBorderColor));
+    outline-offset: -1px;
+}
+
+#WorldInfo.sloth-lm-active .world_entry.sloth-lm-bulk-selected > .sloth-lm-entry-header,
+#WorldInfo.sloth-lm-active .world_entry.sloth-lm-bulk-selected .sloth-lm-entry-header-shell {
+    background-color: color-mix(in srgb, var(--SmartThemeQuoteColor, currentColor) 8%, transparent);
+}
+
+
+/* Optional read-only title / keyword translations, v1.4.82. */
+.sloth-lm-translation-targets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    margin: 10px 0;
+    padding: 10px;
+    border: 1px solid var(--SmartThemeBorderColor);
+    border-radius: 8px;
+}
+.sloth-lm-translation-targets label { display: flex; align-items: center; gap: 5px; }
+.sloth-lm-translation-targets small { flex-basis: 100%; opacity: .75; }
+#WorldInfo.sloth-lm-active .world_entry .sloth-lm-field-translation {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    margin: 4px 0 0;
+    padding: 3px 5px;
+    border: 1px solid var(--SmartThemeBorderColor);
+    border-radius: 5px;
+    background: var(--black30a, var(--SmartThemeBlurTintColor));
+    color: var(--SmartThemeBodyColor, currentColor) !important;
+    -webkit-text-fill-color: currentColor !important;
+    font: inherit;
+    font-size: inherit;
+    line-height: normal;
+    text-align: left;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    overflow-y: auto;
+    resize: none;
+    cursor: text;
+}
+/* A translated title occupies its own vertical stack. Native mobile headers
+   reserve a single 29px grid row; desktop fields otherwise use display:contents.
+   Override both only for entries with a visible title translation. */
+#WorldInfo.sloth-lm-active .world_entry.sloth-lm-has-title-translation .sloth-lm-entry-header-shell > .sloth-lm-header-grid {
+    grid-template-rows: 22px minmax(32px, auto) !important;
+    height: auto !important;
+    max-height: none !important;
+}
+#WorldInfo.sloth-lm-active .world_entry.sloth-lm-has-title-translation .sloth-lm-header-grid > .sloth-lm-title-field.sloth-lm-has-field-translation {
+    display: flex !important;
+    flex-direction: column;
+    grid-column: 1 !important;
+    grid-row: 1 / span 2 !important;
+    width: 100%;
+    min-width: 0;
+    height: auto !important;
+    max-height: none !important;
+}
+#WorldInfo.sloth-lm-active .world_entry.sloth-lm-has-title-translation.sloth-lm-compact-entry .sloth-lm-entry-header-shell > .sloth-lm-header-grid {
+    grid-template-rows: auto !important;
+}
+#WorldInfo.sloth-lm-active .world_entry.sloth-lm-has-title-translation.sloth-lm-compact-entry .sloth-lm-header-grid > .sloth-lm-title-field.sloth-lm-has-field-translation {
+    grid-row: 1 !important;
+}
+#WorldInfo.sloth-lm-active .world_entry .sloth-lm-title-field.sloth-lm-field-original-hidden > .sloth-lm-field-translation {
+    margin-top: 0;
+}
+@media (max-width: 760px) {
+    #WorldInfo.sloth-lm-active .world_entry.sloth-lm-has-title-translation .sloth-lm-entry-header-shell > .sloth-lm-header-grid {
+        grid-template-rows: auto !important;
+    }
+    #WorldInfo.sloth-lm-active .world_entry.sloth-lm-has-title-translation .sloth-lm-header-grid > .sloth-lm-title-field.sloth-lm-has-field-translation {
+        grid-row: 1 !important;
+    }
+}
+#WorldInfo.sloth-lm-active .world_entry .sloth-lm-field-translation[hidden] { display: none !important; }
+#WorldInfo.sloth-lm-active .world_entry .sloth-lm-field-translation:focus-visible {
+    outline: 1px solid var(--SmartThemeBodyColor);
+}
+/* Specificity also overrides the existing critical mobile header rules. Keep
+   native controls and their event handlers intact; hiding is presentation only. */
+#WorldInfo.sloth-lm-active .world_entry .sloth-lm-header-grid .sloth-lm-title-field.sloth-lm-field-original-hidden > textarea:not(.sloth-lm-field-translation),
+#WorldInfo.sloth-lm-active .world_entry .sloth-lm-field-original-hidden textarea[name="comment"],
+#WorldInfo.sloth-lm-active .world_entry .sloth-lm-field-original-hidden input[name="comment"],
+#WorldInfo.sloth-lm-active .world_entry .sloth-lm-field-original-hidden textarea[name="key"],
+#WorldInfo.sloth-lm-active .world_entry .sloth-lm-field-original-hidden textarea[name="keysecondary"],
+#WorldInfo.sloth-lm-active .world_entry .sloth-lm-field-original-hidden select[name="key"],
+#WorldInfo.sloth-lm-active .world_entry .sloth-lm-field-original-hidden select[name="keysecondary"],
+#WorldInfo.sloth-lm-active .world_entry .sloth-lm-field-original-hidden .select2-container,
+#WorldInfo.sloth-lm-active .world_entry .sloth-lm-field-original-hidden .switch_input_type_icon {
+    display: none !important;
+}
+
+#sloth-lm-ai-tools .sloth-lm-translation-display-options { margin: 0 0 8px; }
+#sloth-lm-ai-tools .sloth-lm-translation-targets > .sloth-lm-mobile-display-options { width: 100%; }
+/* Mobile header: preserve the existing clickable state-picker listener, but
+   replace the large checkbox-like badge with a small Font Awesome symbol. */
+
+/* Filtered native picker for iOS/Android and other native selects. The
+   original ST select retains every option and its authoritative value. */
+#world_editor_select.sloth-lm-native-world-source:not(.select2-hidden-accessible) {
+    display: none !important;
+}
+#world_editor_select.select2-hidden-accessible ~ .sloth-lm-native-world-picker {
+    display: none !important;
+}
+#world_popup .sloth-lm-native-world-picker {
+    flex: 1;
+    min-width: 0;
+    max-width: 100%;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+/* Keep the desktop Select2 instance and existing results filter. */
+.select2-results__option.sloth-lm-unlinked-world-option {
+    display: none !important;
+}
+
+
+/* AmbasaS2 settings panel. Native controls, IDs and saved-setting keys stay intact.
+   Only the extension settings panel is restyled; the lorebook editor is unchanged. */
+#sloth-lm-ai-tools .sloth-lm-settings-card {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 1px solid var(--SmartThemeBorderColor, rgba(127, 127, 127, 0.3));
+    border-radius: 9px;
+    background: transparent;
+    color: var(--SmartThemeBodyColor, inherit);
+    overflow: clip;
+}
+
+#sloth-lm-ai-tools .sloth-lm-settings-card > summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    min-height: 34px;
+    margin: 0;
+    padding: 6px 9px;
+    border: 0;
+    cursor: pointer;
+    list-style: none;
+    font-weight: 600;
+    line-height: 1.25;
+}
+
+#sloth-lm-ai-tools .sloth-lm-settings-card > summary::marker {
+    content: '';
+}
+
+#sloth-lm-ai-tools .sloth-lm-settings-card > summary::-webkit-details-marker {
+    display: none;
+}
+
+#sloth-lm-ai-tools .sloth-lm-settings-card > summary > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+}
+
+#sloth-lm-ai-tools .sloth-lm-settings-card > summary > small {
+    margin-left: auto;
+    font-size: 0.92em;
+    font-weight: 400;
+    opacity: 0.72;
+    white-space: nowrap;
+}
+
+#sloth-lm-ai-tools .sloth-lm-settings-card > summary::after {
+    content: "\f078";
+    display: inline-block;
+    flex: none;
+    font: 900 11px/1 "Font Awesome 6 Free";
+    opacity: 0.65;
+    transition: transform 150ms ease;
+}
+
+#sloth-lm-ai-tools .sloth-lm-settings-card[open] > summary::after {
+    transform: rotate(180deg);
+}
+
+#sloth-lm-ai-tools .sloth-lm-settings-card[open] > summary {
+    border-bottom: 1px solid var(--SmartThemeBorderColor, rgba(127, 127, 127, 0.2));
+}
+
+#sloth-lm-ai-tools .sloth-lm-settings-card-body,
+#sloth-lm-ai-tools .sloth-lm-backup-body,
+#sloth-lm-ai-tools .sloth-lm-data-body {
+    display: grid;
+    min-width: 0;
+    gap: 6px;
+    padding: 8px;
+}
+
+#sloth-lm-ai-tools .sloth-lm-settings-card-body {
+    container: sloth-lm-settings-body / inline-size;
+}
+
+#sloth-lm-ai-tools .sloth-lm-translation-settings .sloth-lm-ai-fields {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) max-content;
+    grid-template-areas:
+        "provider provider"
+        "profile profile"
+        "tokens test";
+    align-items: end;
+    gap: 6px;
+    width: 100%;
+}
+
+#sloth-lm-ai-tools .sloth-lm-translation-settings .sloth-lm-provider-field {
+    grid-area: provider;
+}
+
+#sloth-lm-ai-tools .sloth-lm-translation-settings .sloth-lm-profile-field {
+    grid-area: profile;
+}
+
+#sloth-lm-ai-tools .sloth-lm-translation-settings .sloth-lm-output-tokens-field {
+    grid-area: tokens;
+}
+
+#sloth-lm-ai-tools .sloth-lm-translation-settings #sloth-lm-test-profile {
+    grid-area: test;
+    justify-self: start;
+}
+
+#sloth-lm-ai-tools .sloth-lm-translation-settings .sloth-lm-field {
+    min-width: 0;
+}
+
+#sloth-lm-ai-tools .sloth-lm-translation-settings .sloth-lm-provider-field,
+#sloth-lm-ai-tools .sloth-lm-translation-settings .sloth-lm-profile-field,
+#sloth-lm-ai-tools .sloth-lm-translation-settings .sloth-lm-output-tokens-field {
+    width: 100%;
+    max-width: none;
+}
+
+#sloth-lm-ai-tools .sloth-lm-translation-targets {
+    margin: 0;
+    padding: 6px 0;
+    border: 0;
+    border-block: 1px solid var(--SmartThemeBorderColor, rgba(127, 127, 127, 0.2));
+    border-radius: 0;
+}
+
+#sloth-lm-ai-tools .sloth-lm-translation-display-options {
+    margin: -2px 0 0;
+}
+
+#sloth-lm-ai-tools .sloth-lm-prompt-field {
+    margin-top: 0;
+}
+
+#sloth-lm-ai-tools .sloth-lm-advanced-settings .sloth-lm-mobile-display-settings,
+#sloth-lm-ai-tools .sloth-lm-advanced-settings .sloth-lm-manager-mode-settings {
+    margin-top: 0;
+}
+
+#sloth-lm-ai-tools .sloth-lm-settings-card > summary:focus-visible {
+    outline: 2px solid var(--SmartThemeQuoteColor, currentColor);
+    outline-offset: -2px;
+}
+
+@container sloth-lm-settings-body (min-width: 690px) {
+    #sloth-lm-ai-tools .sloth-lm-translation-settings .sloth-lm-ai-fields {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) minmax(100px, 0.55fr) auto;
+        grid-template-areas: "provider profile tokens test";
+    }
+}
+
+@container sloth-lm-settings-body (max-width: 400px) {
+    #sloth-lm-ai-tools .sloth-lm-translation-settings .sloth-lm-ai-fields {
+        grid-template-columns: minmax(0, 1fr) minmax(0, auto);
+        gap: 7px;
+    }
+}
+
+@media (max-width: 600px) {
+    #sloth-lm-ai-tools .sloth-lm-settings-card > summary {
+        padding: 8px;
+    }
+
+    #sloth-lm-ai-tools .sloth-lm-settings-card > summary > small {
+        display: none;
+    }
+}
+
+
+/* Character-book selection preference belongs to the extension settings panel,
+   never beside the native lorebook select. */
+#sloth-lm-ai-tools .sloth-lm-linked-world-setting {
+    display: grid;
+    gap: 4px;
+    min-width: 0;
+    padding: 2px 0 6px;
+    border-bottom: 1px solid var(--SmartThemeBorderColor, rgba(127, 127, 127, 0.2));
+}
+
+#sloth-lm-ai-tools .sloth-lm-linked-world-setting label {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    cursor: pointer;
+}
+
+#sloth-lm-ai-tools .sloth-lm-linked-world-setting input[type="checkbox"] {
+    flex: 0 0 auto;
+    margin: 0;
+}
+
+#sloth-lm-ai-tools .sloth-lm-linked-world-setting small {
+    font-size: 0.92em;
+    line-height: 1.4;
+    opacity: 0.75;
+}
+
+
+/* AmbasaS2: native browser content-sizing for long lorebook titles.
+   This applies only to the title, not other fields or Foldy layout.
+   The title's original textarea remains SillyTavern's native save control. */
+#WorldInfo.sloth-lm-active #world_popup_entries_list .world_entry .sloth-lm-title-field > textarea[name="comment"],
+#WorldInfo.sloth-lm-active #world_popup_entries_list .world_entry .sloth-lm-title-field > textarea.sloth-lm-field-translation[data-field="comment"] {
+    box-sizing: border-box;
+    width: 100% !important;
+    field-sizing: content;
+    height: auto !important;
+    min-height: 28px !important;
+    max-height: 152px !important;
+    overflow-y: auto !important;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    resize: none;
+}
+
+#WorldInfo.sloth-lm-active #world_popup_entries_list .world_entry.sloth-lm-compact-entry .sloth-lm-header-title-only .sloth-lm-title-field {
+    grid-template-rows: auto !important;
+}
+
+/* AmbasaS2: theme-native controls, not per-entry JS color snapshots. */
+#sloth-lm-ai-tools .sloth-lm-settings-card > summary:hover {
+    background: color-mix(in srgb, var(--SmartThemeQuoteColor, currentColor) 8%, transparent);
+}
+
+/* The full header row follows the content height of the title. */
+#WorldInfo.sloth-lm-active #world_popup_entries_list .world_entry .sloth-lm-entry-header-shell {
+    align-items: center;
+    grid-auto-rows: minmax(28px, auto);
+}
+#WorldInfo.sloth-lm-active #world_popup_entries_list .world_entry .sloth-lm-header-toggles,
+#WorldInfo.sloth-lm-active #world_popup_entries_list .world_entry .sloth-lm-header-actions {
+    align-self: center !important;
+    margin-top: 0 !important;
+    padding-bottom: 0;
+}
+#WorldInfo.sloth-lm-active #world_popup_entries_list .world_entry .sloth-lm-header-grid.sloth-lm-header-title-only {
+    grid-template-rows: auto !important;
+}
+#WorldInfo.sloth-lm-active #world_popup_entries_list .world_entry .sloth-lm-header-title-only .sloth-lm-title-field {
+    grid-template-rows: auto !important;
+}
+
+/* Reuse original ST action nodes and click handlers; icon buttons receive
+   their foreground and hover colors from active theme variables. */
+#WorldInfo.sloth-lm-active #world_popup_entries_list .world_entry .sloth-lm-header-actions > .menu_button {
+    color: var(--SmartThemeBodyColor, inherit);
+    background: transparent;
+    border-color: transparent;
+    box-shadow: none;
+    border-radius: 5px;
+    padding-inline: 3px;
+    align-self: center;
+}
+#WorldInfo.sloth-lm-active #world_popup_entries_list .world_entry .sloth-lm-header-actions > .menu_button:hover,
+#WorldInfo.sloth-lm-active #world_popup_entries_list .world_entry .sloth-lm-header-actions > .menu_button:focus-visible {
+    background: color-mix(in srgb, var(--SmartThemeQuoteColor, currentColor) 13%, transparent);
+}
+#WorldInfo.sloth-lm-active #world_popup_entries_list .world_entry .sloth-lm-header-actions > .menu_button:focus-visible {
+    outline: 2px solid var(--SmartThemeQuoteColor, currentColor);
+    outline-offset: -2px;
+}
+
+/* One state glyph; no gradients, white chips or inline CSS. */
+#WorldInfo.sloth-lm-active .sloth-lm-mobile-entry-state-badge {
+    display: none;
+    position: relative;
+    appearance: none;
+    overflow: visible;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    color: var(--SmartThemeBodyColor, inherit);
+    cursor: pointer;
+}
+#WorldInfo.sloth-lm-active.sloth-lm-mobile-entry-state-enabled #world_popup_entries_list .world_entry .sloth-lm-entry-header-shell {
+    grid-template-columns: max-content minmax(0, 1fr) 18px max-content !important;
+    column-gap: 4px;
+    align-items: center;
+}
+#WorldInfo.sloth-lm-active.sloth-lm-mobile-entry-state-enabled #world_popup_entries_list .world_entry .sloth-lm-entry-header-shell > .sloth-lm-mobile-entry-state-badge {
+    display: inline-flex;
+    grid-column: 3;
+    grid-row: 1;
+    width: 18px;
+    min-width: 18px;
+    max-width: 18px;
+    height: 30px;
+    align-items: center;
+    justify-content: center;
+    justify-self: center;
+    align-self: center;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    border-radius: 0;
+}
+#WorldInfo.sloth-lm-active.sloth-lm-mobile-entry-state-enabled #world_popup_entries_list .world_entry .sloth-lm-entry-header-shell > .sloth-lm-header-actions {
+    grid-column: 4 !important;
+    grid-row: 1;
+    align-self: center;
+}
+#WorldInfo.sloth-lm-active .sloth-lm-mobile-entry-state-badge .sloth-lm-state-symbol {
+    font-size: 13px;
+    line-height: 1;
+    pointer-events: none;
+}
+#WorldInfo.sloth-lm-active .sloth-lm-mobile-entry-state-badge[data-state="normal"] .sloth-lm-state-symbol,
+#sloth-lm-strategy-picker .sloth-lm-strategy-picker-option[data-strategy="normal"] .sloth-lm-picker-glyph {
+    color: #29b765;
+}
+#WorldInfo.sloth-lm-active .sloth-lm-mobile-entry-state-badge[data-state="constant"] .sloth-lm-state-symbol,
+#sloth-lm-strategy-picker .sloth-lm-strategy-picker-option[data-strategy="constant"] .sloth-lm-picker-glyph {
+    color: #428bfa;
+}
+#WorldInfo.sloth-lm-active .sloth-lm-mobile-entry-state-badge[data-state="vectorized"] .sloth-lm-state-symbol,
+#sloth-lm-strategy-picker .sloth-lm-strategy-picker-option[data-strategy="vectorized"] .sloth-lm-picker-glyph {
+    color: var(--SmartThemeBodyColor, inherit);
+}
+#WorldInfo.sloth-lm-active .sloth-lm-mobile-entry-state-badge:focus-visible {
+    outline: 2px solid var(--SmartThemeQuoteColor, currentColor);
+    outline-offset: 0;
+}
+#WorldInfo.sloth-lm-active .sloth-lm-mobile-entry-state-badge.sloth-lm-picker-open {
+    z-index: 10000;
+}
+
+/* Native-themed menu buttons with Font Awesome glyphs. */
+#sloth-lm-strategy-picker {
+    display: flex;
+    position: absolute;
+    top: calc(100% + 4px);
+    right: 0;
+    left: auto;
+    gap: 4px;
+    padding: 5px;
+    z-index: 9999;
+    border: 1px solid var(--SmartThemeBorderColor, currentColor);
+    border-radius: 7px;
+    background: var(--SmartThemeBlurTintColor, var(--SmartThemeChatTintColor));
+    color: var(--SmartThemeBodyColor, inherit);
+}
+#sloth-lm-strategy-picker.sloth-lm-picker-up {
+    top: auto;
+    bottom: calc(100% + 4px);
+}
+#sloth-lm-strategy-picker .sloth-lm-strategy-picker-option {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    width: 28px;
+    height: 28px;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    font-size: 14px;
+    color: var(--SmartThemeBodyColor, inherit);
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 5px;
+    box-shadow: none;
+    cursor: pointer;
+}
+#sloth-lm-strategy-picker .sloth-lm-strategy-picker-option:hover,
+#sloth-lm-strategy-picker .sloth-lm-strategy-picker-option:focus-visible {
+    background: color-mix(in srgb, var(--SmartThemeQuoteColor, currentColor) 12%, transparent);
+}
+#sloth-lm-strategy-picker .sloth-lm-strategy-picker-option.is-current {
+    border-color: var(--SmartThemeQuoteColor, currentColor);
+}
+#sloth-lm-strategy-picker .sloth-lm-strategy-picker-option .sloth-lm-picker-glyph {
+    pointer-events: none;
+}
+
+
+/* Distinguish actual ZIP export of lorebooks from the local-backup export.
+   Use the same native theme variables as the existing extension settings. */
+#sloth-lm-ai-tools .sloth-lm-lorebook-export-section {
+    display: grid;
+    gap: 7px;
+    min-width: 0;
+    padding-top: 10px;
+    border-top: 1px solid var(--SmartThemeBorderColor, currentColor);
+}
+
+#sloth-lm-ai-tools .sloth-lm-lorebook-export-section > strong {
+    font-size: inherit;
+    font-weight: 600;
+}
+
+#sloth-lm-ai-tools .sloth-lm-lorebook-export-section > small {
+    opacity: 0.75;
+    line-height: 1.35;
+}
+
+#sloth-lm-ai-tools .sloth-lm-lorebook-export-tools {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+#sloth-lm-ai-tools .sloth-lm-lorebook-export-tools .menu_button {
+    display: inline-flex;
+    flex: 0 0 auto;
+    width: auto;
+    min-width: 0;
+    margin: 0;
+    padding: 5px 8px;
+    gap: 6px;
+    font: inherit;
+    line-height: 1.3;
+    white-space: nowrap;
+}
+
+
+/* Fluid search: expand into unused toolbar space but never forcibly fill
+   an entire new line. Reserve the longest typical range-label width so
+   changing between page 1 and page 2 does not shift the pagination. */
+@media (max-width: 600px) {
+    #WorldInfo.sloth-lm-active #world_popup > .flex-container:has(#world_info_pagination) {
+        column-gap: 5px;
+    }
+    #WorldInfo.sloth-lm-active #sloth-lm-search-sort {
+        flex: 1 1 170px;
+        width: auto;
+        max-width: none;
+        min-width: min(140px, 100%);
+        gap: 5px;
+    }
+    #WorldInfo.sloth-lm-active #world_info_pagination {
+        flex: 0 0 auto;
+        min-width: 0;
+        max-width: 100%;
+    }
+    #WorldInfo.sloth-lm-active #world_info_pagination .paginationjs-nav {
+        min-width: 11ch;
+    }
+}
+
+
+/* AmbasaS2 on-demand, plain-language examples. Collapsed by default. */
+
+/* Less unused vertical space before translation actions in settings. */
+#sloth-lm-ai-tools .sloth-lm-translation-settings .sloth-lm-prompt-meta,
+#sloth-lm-ai-tools .sloth-lm-translation-settings .sloth-lm-prompt-meta > small {
+    margin-block: 0;
+}
+
+
+
+/* One toggle replaces the two visible native expand/collapse buttons.
+   Their actual nodes and SillyTavern handlers remain mounted and callable. */
+#WorldInfo.sloth-lm-active.sloth-lm-combined-entry-toggle #OpenAllWIEntries,
+#WorldInfo.sloth-lm-active.sloth-lm-combined-entry-toggle #CloseAllWIEntries {
+    display: none !important;
+}
+#WorldInfo.sloth-lm-active #sloth-lm-toggle-all-entries {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    margin: 0;
+    color: var(--SmartThemeBodyColor, inherit);
+}
+#WorldInfo.sloth-lm-active #sloth-lm-toggle-all-entries:hover,
+#WorldInfo.sloth-lm-active #sloth-lm-toggle-all-entries:focus-visible {
+    color: var(--SmartThemeQuoteColor, currentColor);
+}
+
+/* Lightweight controls; the native WI form and theme own outer card shapes. */
+#WorldInfo.sloth-lm-active .sloth-lm-keyword-assistant {
+  display: block;
+  margin: 2px 0 4px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+#WorldInfo.sloth-lm-active .sloth-lm-keyword-head {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  margin: 0;
+  padding: 0;
+}
+#WorldInfo.sloth-lm-active .sloth-lm-keyword-head > .sloth-lm-keyword-recommend-button {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 6px;
+  width: auto;
+  min-width: 0;
+  margin: 0;
+  padding: 4px 8px;
+  font: inherit;
+  white-space: nowrap;
+}
+#WorldInfo.sloth-lm-active .sloth-lm-keyword-results:not([hidden]) {
+  margin-top: 7px;
+  padding: 5px 0;
+  background: transparent;
+}
+#WorldInfo.sloth-lm-active .sloth-lm-lore-info-icon {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  margin-inline-start: 2px;
+  font-size: 0.9em;
+  line-height: 1;
+  opacity: 0.75;
+  cursor: help;
+  vertical-align: middle;
+}
+#WorldInfo.sloth-lm-active .sloth-lm-lore-info-icon:hover,
+#WorldInfo.sloth-lm-active .sloth-lm-lore-info-icon:focus-visible {
+  opacity: 1;
+  color: var(--SmartThemeQuoteColor, currentColor);
+}
+#WorldInfo.sloth-lm-active .sloth-lm-lore-info-icon:focus-visible { outline: 1px solid currentColor; outline-offset: 2px; }
+#WorldInfo.sloth-lm-active .sloth-lm-panel { font-size: max(14px, 0.95em); line-height: 1.3; }
+#WorldInfo.sloth-lm-active .sloth-lm-panel :is(label, .checkbox, .checkbox_label) {
+    font-size: inherit;
+    line-height: 1.3;
+}
+#WorldInfo.sloth-lm-active .sloth-lm-source-pane textarea[name="content"],
+#WorldInfo.sloth-lm-active .sloth-lm-translation-text { height: auto; min-height: 145px; resize: vertical; }
+#WorldInfo.sloth-lm-active [name="contentAndCharFilterBlock"].sloth-lm-content-grid { gap: 8px; }
+@media (max-width: 620px) {
+  #WorldInfo.sloth-lm-active .sloth-lm-source-pane textarea[name="content"],
+  #WorldInfo.sloth-lm-active .sloth-lm-translation-text { height: auto; min-height: 140px; }
+}
+/* Native style supplies the rounded outer entry; extension-built inner cards
+   should not add square borders or tinted panels inside the same entry. */
+
+
+/* Native ST popup picker. Keep themed buttons, do not create another
+   custom fixed-width overlay or constrain the desktop panel. */
+.popup:has(.sloth-lm-translation-picker) {
+    box-sizing: border-box;
+    width: min(380px, calc(100dvw - 24px));
+    max-width: calc(100dvw - 24px);
+    min-width: 0;
+    font-size: max(13px, 0.95em);
+    line-height: 1.35;
+}
+.sloth-lm-translation-picker {
+    display: grid;
+    box-sizing: border-box;
+    min-width: 0;
+    width: 100%;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+    color: var(--SmartThemeBodyColor, inherit);
+    font: inherit;
+    line-height: 1.35;
+}
+.sloth-lm-translation-picker-label {
+    font: inherit;
+    font-weight: 600;
+    line-height: 1.35;
+}
+.sloth-lm-translation-picker-tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+}
+.sloth-lm-translation-picker-tools > .sloth-lm-translation-picker-select-all {
+    display: inline-flex !important;
+    flex: 0 0 auto;
+    box-sizing: border-box;
+    width: auto !important;
+    min-width: 86px;
+    max-width: 100%;
+    min-height: 29px;
+    padding: 4px 11px;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap !important;
+    word-break: keep-all !important;
+    font: inherit;
+}
+.sloth-lm-translation-picker-selected {
+    white-space: nowrap;
+    opacity: 0.72;
+}
+.sloth-lm-translation-picker > select {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    min-height: 34px;
+    font: inherit;
+    line-height: 1.35;
+}
+.sloth-lm-translation-picker-all {
+    display: inline-flex;
+    min-height: 28px;
+    align-items: center;
+    gap: 7px;
+    margin: 0;
+    font: inherit;
+    line-height: 1.35;
+    cursor: pointer;
+}
+.sloth-lm-translation-picker-status {
+    min-height: 0;
+    color: var(--SmartThemeBodyColor, inherit);
+    opacity: 0.72;
+}
+.sloth-lm-translation-picker-status:empty { display: none; }
+.popup:has(.sloth-lm-translation-picker) .popup-controls {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 380px;
+    margin-inline: auto;
+    gap: 7px;
+}
+.popup:has(.sloth-lm-translation-picker) .popup-controls > .menu_button {
+    display: inline-flex;
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    min-height: 36px;
+    margin: 0;
+    padding: 7px 9px;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: inherit;
+    line-height: 1.3;
+    text-align: center;
+    white-space: normal;
+    word-break: keep-all;
+}
+#sloth-lm-ai-tools .sloth-lm-quick-options .sloth-lm-translate-book {
+    display: inline-flex;
+    flex: 0 0 auto;
+    width: max-content;
+    max-width: 100%;
+    min-width: min(180px, 100%);
+    min-height: 32px;
+    padding: 5px 12px;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font: inherit;
+    line-height: 1.3;
+    white-space: nowrap;
+}
+
+/* A single on-demand tooltip is positioned outside clipped editor rows.
+   It is created only for the active hint, never on every row or at render. */
+.sloth-lm-lore-tooltip {
+    position: fixed;
+    z-index: 30000;
+    box-sizing: border-box;
+    max-width: min(320px, calc(100vw - 16px));
+    padding: 8px 10px;
+    border: 1px solid var(--SmartThemeBorderColor, currentColor);
+    border-radius: 7px;
+    background: var(--SmartThemeBlurTintColor, var(--SmartThemeChatTintColor));
+    color: var(--SmartThemeBodyColor, inherit);
+    font-size: clamp(12px, 0.92rem, 14px);
+    line-height: 1.45;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    pointer-events: none;
+    box-shadow: 0 2px 8px var(--SmartThemeShadowColor, transparent);
+}
+
+/* The native card already has .wi-card-entry styling. Avoid layering
+   additional rectangular surfaces inside its four content panels. */
+#WorldInfo.sloth-lm-active .sloth-lm-panel[data-panel="activation"],
+#WorldInfo.sloth-lm-active .sloth-lm-panel[data-panel="group"],
+#WorldInfo.sloth-lm-active .sloth-lm-panel[data-panel="filter"] {
+    background: transparent;
+    border: 0;
+}
+
+/* Keep the 28px short-title action height restored in ambasa.22. */
+#WorldInfo.sloth-lm-active #world_popup_entries_list .world_entry
+    .sloth-lm-header-actions > .menu_button {
+    height: 28px !important;
+    min-height: 28px !important;
+}
+
+/* Native ST is a real display mode, not another manager layout. Only
+   custom toolbar controls are hidden; the original WorldInfo UI stays live. */
+#WorldInfo.sloth-lm-native-view #sloth-lm-entry-selection-toolbar,
+#WorldInfo.sloth-lm-native-view #sloth-lm-token-summary-section,
+#WorldInfo.sloth-lm-native-view #sloth-lm-entry-filters-section,
+#WorldInfo.sloth-lm-native-view #sloth-lm-toggle-all-entries {
+    display: none !important;
+}
+
+/* Extension-only library preferences, not native WorldInfo overrides. */
+#sloth-lm-ai-tools .sloth-lm-library-settings {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 9px;
+    min-width: 0;
+    margin: 0;
+    padding: 9px;
+    border: 1px solid var(--SmartThemeBorderColor, rgba(128,128,128,.28));
+    border-radius: 7px;
+}
+#sloth-lm-ai-tools .sloth-lm-library-settings > legend {
+    padding: 0 6px;
+    font-weight: 700;
+}
+#sloth-lm-ai-tools .sloth-lm-library-settings #sloth-lm-open-library {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100% !important;
+    max-width: 100%;
+    min-width: 0;
+    min-height: 36px;
+    white-space: nowrap !important;
+    word-break: keep-all;
+    writing-mode: horizontal-tb;
+}
+#sloth-lm-ai-tools .sloth-lm-library-settings > small {
+    opacity: .78;
+}
+
+/* Language controls only: two compact columns, native form appearance. */
+#sloth-lm-ai-tools .sloth-lm-language-settings { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; min-width:0; }
+#sloth-lm-ai-tools .sloth-lm-language-settings .sloth-lm-field { min-width:0; width:100%; max-width:none; }
+#sloth-lm-ai-tools .sloth-lm-language-custom { display:grid; grid-column:1/-1; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:6px; }
+#sloth-lm-ai-tools .sloth-lm-language-custom[hidden] { display:none; }
+#sloth-lm-ai-tools .sloth-lm-language-help { grid-column:1/-1; opacity:.72; }
+#WorldInfo.sloth-lm-active .sloth-lm-change-language { flex:0 0 auto; }
+
+/* On-demand native ST dialogs. No changes to the independent library or
+   native editor's ordinary rendering path. */
+.popup.sloth-lm-action-popup {
+    box-sizing: border-box;
+    width: min(420px, calc(100dvw - 24px));
+    max-width: calc(100dvw - 24px);
+    min-width: 0;
+}
+.sloth-lm-action-dialog {
+    display: grid;
+    width: 100%;
+    min-width: 0;
+    gap: 12px;
+    text-align: start;
+    font: inherit;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+.sloth-lm-action-dialog-heading {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin: 0;
+    font-size: 1.08em;
+    font-weight: 600;
+}
+.sloth-lm-action-dialog-heading i { flex: 0 0 auto; }
+.sloth-lm-action-dialog-copy {
+    display: grid;
+    min-width: 0;
+    gap: 9px;
+}
+.sloth-lm-action-dialog-copy p { margin: 0; }
+.sloth-lm-action-dialog-field {
+    box-sizing: border-box;
+    display: block;
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 8px 10px;
+    font: inherit;
+    line-height: 1.5;
+}
+textarea.sloth-lm-action-dialog-field { min-height: 92px; resize: vertical; }
+.popup.sloth-lm-action-popup .popup-controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    min-width: 0;
+}
+.popup.sloth-lm-action-popup .popup-controls > .menu_button {
+    display: inline-flex;
+    box-sizing: border-box;
+    width: auto;
+    min-width: 0;
+    max-width: 100%;
+    min-height: 34px;
+    padding: 6px 12px;
+    margin: 0;
+    justify-content: center;
+    align-items: center;
+    font: inherit;
+    line-height: 1.3;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    writing-mode: horizontal-tb;
+}
+.popup.sloth-lm-action-danger .sloth-lm-action-dialog-heading i { color: #c46a62; }
+
+
+/* Sloth settings: one existing panel visible at a time, no DOM rebuilding. */
+#sloth-lm-ai-tools .sloth-lm-settings-tabs {
+    display: flex;
+    flex-flow: row nowrap;
+    gap: 2px;
+    width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    border-bottom: 1px solid var(--SmartThemeBorderColor, currentColor);
+}
+#sloth-lm-ai-tools .sloth-lm-settings-tab {
+    appearance: none;
+    flex: 1 0 auto;
+    min-width: 0;
+    min-height: 34px;
+    margin: 0;
+    padding: 6px 8px;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    border-radius: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    line-height: 1.2;
+    white-space: nowrap;
+    cursor: pointer;
+    opacity: .72;
+}
+#sloth-lm-ai-tools .sloth-lm-settings-tab[aria-selected="true"] {
+    border-bottom-color: var(--SmartThemeQuoteColor, currentColor);
+    font-weight: 650;
+    opacity: 1;
+}
+#sloth-lm-ai-tools .sloth-lm-settings-tab:hover { opacity: 1; }
+#sloth-lm-ai-tools .sloth-lm-settings-tab:focus-visible {
+    outline: 2px solid var(--SmartThemeQuoteColor, currentColor);
+    outline-offset: -2px;
+}
+#sloth-lm-ai-tools .sloth-lm-settings-tabbed .sloth-lm-settings-card {
+    border: 0;
+    border-radius: 0;
+    overflow: visible;
+}
+#sloth-lm-ai-tools .sloth-lm-settings-tabbed .sloth-lm-settings-card[hidden],
+#sloth-lm-ai-tools .sloth-lm-settings-tabbed .sloth-lm-settings-card > summary {
+    display: none !important;
+}
+#sloth-lm-ai-tools .sloth-lm-settings-tabbed #sloth-lm-backup-count { opacity: .72; }
+
+/* Selective upstream toolbar styling. Preserve native button handlers,
+   translation direction controls and the already compact bulk toolbar. */
+#WorldInfo.sloth-lm-active .sloth-lm-entry-actions :is(.sloth-lm-action, .editor_maximize) {
+    display: inline-flex;
+    box-sizing: border-box;
+    align-items: center;
+    justify-content: center;
+    min-height: 28px;
+    height: auto;
+    margin: 0;
+    padding: 3px 6px;
+    font-size: .9em;
+    line-height: 1.3;
+    gap: 3px;
+    color: var(--SmartThemeBodyColor, inherit);
+    background: transparent;
+    border: 1px solid var(--SmartThemeBorderColor, var(--sloth-lm-border));
+    border-radius: 5px;
+    box-shadow: none;
+}
+#WorldInfo.sloth-lm-active .sloth-lm-entry-actions :is(.sloth-lm-action, .editor_maximize):is(:hover, :focus-visible) {
+    background: color-mix(in srgb, var(--SmartThemeQuoteColor, currentColor) 12%, transparent);
+}
+#WorldInfo.sloth-lm-active .sloth-lm-entry-actions .editor_maximize {
+    flex: 0 0 28px;
+    width: 28px;
+    padding: 0;
+    cursor: pointer;
+}
+#WorldInfo.sloth-lm-active .sloth-lm-entry-actions :is(.sloth-lm-action, .editor_maximize) > :is(i, span) {
+    font-size: 1em;
+    line-height: inherit;
+}
+#WorldInfo.sloth-lm-active .sloth-lm-keyword-head > .sloth-lm-keyword-recommend-button {
+    padding: 3px 6px;
+    gap: 3px;
+    max-width: 100%;
+    font-size: .9em;
+}
+
+/* Phrase Desk-style theme callouts. Only extension settings are affected. */
+#sloth-lm-ai-tools .sloth-lm-settings-card-body,
+#sloth-lm-ai-tools .sloth-lm-backup-body,
+#sloth-lm-ai-tools .sloth-lm-data-body {
+    gap: 7px;
+    padding: 3px 0;
+}
+#sloth-lm-ai-tools .sloth-lm-settings-group {
+    position: relative;
+    box-sizing: border-box;
+    display: grid;
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 1px solid var(--SmartThemeBorderColor, rgba(127, 127, 127, .3));
+    border-radius: 9px;
+    background: rgba(127, 127, 127, .03);
+    background: color-mix(in srgb, var(--SmartThemeBodyColor, currentColor) 3%, transparent);
+}
+#sloth-lm-ai-tools .sloth-lm-settings-group-heading {
+    display: flex;
+    box-sizing: border-box;
+    align-items: center;
+    gap: 7px;
+    min-width: 0;
+    min-height: 34px;
+    padding: 6px 9px;
+    font: inherit;
+    line-height: 1.25;
+    border-bottom: 1px solid var(--SmartThemeBorderColor, rgba(127, 127, 127, .2));
+}
+#sloth-lm-ai-tools .sloth-lm-settings-group-help > .sloth-lm-settings-group-heading {
+    padding-inline-end: 39px;
+}
+#sloth-lm-ai-tools .sloth-lm-settings-group-heading > i { flex: 0 0 auto; }
+#sloth-lm-ai-tools .sloth-lm-settings-group-heading > strong {
+    flex: 1 1 auto;
+    min-width: 0;
+    font-size: inherit;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+#sloth-lm-ai-tools .sloth-lm-settings-group-heading > small { flex: 0 0 auto; opacity: .72; }
+#sloth-lm-ai-tools .sloth-lm-settings-group-body {
+    display: grid;
+    box-sizing: border-box;
+    gap: 7px;
+    width: 100%;
+    min-width: 0;
+    padding: 8px 9px;
+}
+#sloth-lm-ai-tools .sloth-lm-settings-info {
+    position: absolute;
+    inset-inline-end: 3px;
+    top: 2px;
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    width: 30px;
+    height: 30px;
+    min-width: 0;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    box-shadow: none;
+    cursor: pointer;
+    color: inherit;
+    font: inherit;
+    opacity: .65;
+}
+#sloth-lm-ai-tools .sloth-lm-settings-info:hover,
+#sloth-lm-ai-tools .sloth-lm-settings-info[aria-describedby] { opacity: 1; }
+#sloth-lm-ai-tools .sloth-lm-settings-info:focus-visible {
+    outline: 2px solid var(--SmartThemeQuoteColor, currentColor);
+    outline-offset: -2px;
+}
+.sloth-lm-lore-tooltip.sloth-lm-settings-help-tooltip {
+    white-space: pre-line;
+}
+#sloth-lm-ai-tools .sloth-lm-settings-group :is(.sloth-lm-translation-targets,.sloth-lm-manager-mode-settings,.sloth-lm-library-settings,.sloth-lm-linked-world-setting,.sloth-lm-mobile-display-settings,.sloth-lm-lorebook-export-section,.sloth-lm-auto-options) {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    min-width: 0;
+}
+#sloth-lm-ai-tools .sloth-lm-settings-group :is(.sloth-lm-translation-targets,.sloth-lm-manager-mode-settings) > legend {
+    padding: 0;
+    margin: 0 0 4px;
+    font: inherit;
+    font-weight: 500;
+}
+#sloth-lm-ai-tools .sloth-lm-settings-group .sloth-lm-translation-display-options { margin: 0; }
+#sloth-lm-ai-tools .sloth-lm-settings-group .sloth-lm-field > small { opacity: .9; }
+#sloth-lm-ai-tools .sloth-lm-settings-group #sloth-lm-ai-status,
+#sloth-lm-ai-tools .sloth-lm-settings-group #sloth-lm-bulk-status { opacity: .8; overflow-wrap: anywhere; }
+#sloth-lm-ai-tools .sloth-lm-settings-group #sloth-lm-ai-status:empty,
+#sloth-lm-ai-tools .sloth-lm-settings-group #sloth-lm-bulk-status:empty { display: none; }
+#sloth-lm-ai-tools .sloth-lm-quick-options { gap: 7px; margin: 0; padding: 0; }
+#sloth-lm-ai-tools .sloth-lm-settings-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* Keep native popup action labels readable in both light and dark themes. */
+.popup.sloth-lm-action-popup .popup-controls :is(.popup-button-ok,.popup-button-cancel,.popup-button-close) {
+    color: var(--SmartThemeBodyColor, inherit) !important;
+    background: color-mix(in srgb, var(--SmartThemeBodyColor,currentColor) 9%, var(--SmartThemeBlurTintColor,transparent)) !important;
+    border-color: color-mix(in srgb, var(--SmartThemeBodyColor,currentColor) 40%, var(--SmartThemeBorderColor,transparent)) !important;
+    text-shadow: none !important;
+}
+.popup.sloth-lm-action-popup .popup-controls :is(.popup-button-ok,.popup-button-cancel,.popup-button-close):not(:disabled) { opacity: 1; filter: none; }
+.popup.sloth-lm-action-popup .popup-controls :is(.popup-button-ok,.popup-button-cancel,.popup-button-close):is(:hover,:focus-visible):not(:disabled) {
+    background: color-mix(in srgb, var(--SmartThemeBodyColor,currentColor) 17%, var(--SmartThemeBlurTintColor,transparent)) !important;
+}
+.popup.sloth-lm-action-popup .popup-controls :is(.popup-button-ok,.popup-button-cancel,.popup-button-close) :is(i,span) { color: inherit !important; }
+
+/* The export dialog follows the active ST theme, not the library skin. */
+.sloth-lm-export-modal .sloth-lm-export-modal-close {
+    color: var(--SmartThemeBodyColor, inherit) !important;
+    border-color: color-mix(in srgb, var(--SmartThemeBodyColor,currentColor) 40%, var(--SmartThemeBorderColor,transparent)) !important;
+    background: color-mix(in srgb, var(--SmartThemeBodyColor,currentColor) 9%, var(--SmartThemeBlurTintColor,transparent)) !important;
+    text-shadow: none !important;
+}
+.sloth-lm-export-modal .sloth-lm-export-modal-close:not(:disabled) { opacity:1; filter:none; }
+.sloth-lm-export-modal .sloth-lm-export-modal-close i { color:inherit !important; }
+.sloth-lm-export-modal .sloth-lm-export-modal-close:is(:hover,:focus-visible):not(:disabled) {
+    background: color-mix(in srgb, var(--SmartThemeBodyColor,currentColor) 17%, var(--SmartThemeBlurTintColor,transparent)) !important;
+}
+
+/* An empty native result list must not collapse the editor or trap the user
+   in a persisted entry filter. The reset is outside the replaceable rows. */
+#WorldInfo.sloth-lm-active #world_popup:not(.sloth-lm-no-book-selected):not(:has(> #world_popup_entries_list .world_entry)) {
+    box-sizing: border-box;
+    align-self: stretch;
+    width: 100%;
+    min-width: min(320px, 100%);
+    max-width: 100%;
+}
+#WorldInfo.sloth-lm-active #sloth-lm-entry-selection-toolbar > .sloth-lm-entry-filter-empty {
+    display: none;
+    box-sizing: border-box;
+    flex: 1 0 100%;
+    min-width: 0;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 8px;
+    border: 1px solid var(--sloth-lm-border);
+    border-radius: 6px;
+    background: var(--sloth-lm-surface);
+}
+#WorldInfo.sloth-lm-active .sloth-lm-entry-filter-empty > span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+#WorldInfo.sloth-lm-active .sloth-lm-entry-filter-reset {
+    flex: 0 0 auto;
+    min-height: 28px;
+    width: auto;
+    margin: 0;
+    padding: 3px 8px;
+    white-space: normal;
+}
+#WorldInfo.sloth-lm-active:not(.sloth-lm-native-view):not(.sloth-lm-book-switching)
+    #world_popup[data-sloth-lm-entry-filter-active]:not(.sloth-lm-no-book-selected):not(:has(> #world_popup_entries_list .world_entry)):has(> #world_popup_entries_list)
+    > #sloth-lm-entry-selection-toolbar {
+    display: flex !important;
+}
+#WorldInfo.sloth-lm-active:not(.sloth-lm-native-view):not(.sloth-lm-book-switching)
+    #world_popup[data-sloth-lm-entry-filter-active]:not(.sloth-lm-no-book-selected):not(:has(> #world_popup_entries_list .world_entry)):has(> #world_popup_entries_list)
+    > #sloth-lm-entry-selection-toolbar > .sloth-lm-entry-filter-empty {
+    display: flex;
+}
+/* On an empty page, open the existing details menu in normal flow so an
+   overflow-clipped or short native drawer cannot hide the options. */
+#WorldInfo.sloth-lm-active #world_popup:not(:has(> #world_popup_entries_list .world_entry))
+    #sloth-lm-entry-selection-toolbar > #sloth-lm-entry-filters-section:has(details[open]) {
+    flex: 1 0 100%;
+    height: auto;
+    margin: 0;
+    align-items: stretch;
+}
+#WorldInfo.sloth-lm-active #world_popup:not(:has(> #world_popup_entries_list .world_entry))
+    #sloth-lm-entry-filters[open] {
+    width: 100%;
+    height: auto;
+}
+#WorldInfo.sloth-lm-active #world_popup:not(:has(> #world_popup_entries_list .world_entry))
+    #sloth-lm-entry-filters[open] > .sloth-lm-filter-options {
+    position: static;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    margin-top: 4px;
+}
+#WorldInfo.sloth-lm-active #world_popup:not(:has(> #world_popup_entries_list .world_entry))
+    #sloth-lm-entry-filters[open] .sloth-lm-filter-option {
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+#WorldInfo.sloth-lm-active .sloth-lm-themed-filter-row select[data-option-index] {
+    flex: 0 0 5em;
+    width: 5em;
+    min-width: 0;
+    height: auto;
+}
+
+#WorldInfo.sloth-lm-active .sloth-lm-themed-filter-row select[data-option-index] + span {
+    white-space: normal;
+    overflow-wrap: anywhere;
+}

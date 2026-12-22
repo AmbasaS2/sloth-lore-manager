@@ -1,0 +1,79 @@
+name: Three Sloth extensions on isolated SillyTavern
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '*.js'
+      - '*.mjs'
+      - '*.css'
+      - 'manifest.json'
+      - 'ci/sloth-memory-host-regression.mjs'
+      - '.github/workflows/sloth-memory-host-regression.yml'
+  schedule:
+    - cron: '17 1 * * 1'
+  workflow_dispatch:
+jobs:
+  host:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - suite: editing
+            cases: 'desktop mobile'
+          - suite: isolation
+            cases: 'group au'
+          - suite: lifecycle
+            cases: 'lifecycle vector'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/checkout@v4
+        with:
+          repository: SillyTavern/SillyTavern
+          ref: 'refs/tags/1.19.1'
+          path: .host-fixture
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: AmbasaS2/sloth-lorebook-ordering
+          ref: main
+          path: .stlo-fixture
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: AmbasaS2/sloth-worldinfo-info
+          ref: main
+          path: .wii-fixture
+          persist-credentials: false
+      - name: Record tested revisions
+        run: |
+          git rev-parse HEAD
+          git -C .host-fixture rev-parse HEAD
+          git -C .stlo-fixture rev-parse HEAD
+          git -C .wii-fixture rev-parse HEAD
+      - name: Prepare isolated host and browser
+        run: |
+          cd .host-fixture
+          npm ci --omit=dev --no-audit --no-fund
+          npm install --prefix "$RUNNER_TEMP/stlo-browser" --no-audit --no-fund playwright@1.56.1
+          "$RUNNER_TEMP/stlo-browser/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Verify ${{ matrix.suite }} on isolated host
+        env:
+          STLO_HOST_DIR: ${{ github.workspace }}/.host-fixture
+          STLO_REPO_DIR: ${{ github.workspace }}/.stlo-fixture
+          WII_REPO_DIR: ${{ github.workspace }}/.wii-fixture
+          STLO_PLAYWRIGHT_MODULE: ${{ runner.temp }}/stlo-browser/node_modules/playwright/index.mjs
+          STLO_HOST_EVIDENCE: ${{ runner.temp }}/sloth-memory-evidence
+        run: node ci/sloth-memory-host-regression.mjs ${{ matrix.cases }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sloth-memory-host-evidence-${{ matrix.suite }}
+          path: ${{ runner.temp }}/sloth-memory-evidence
+          retention-days: 7
