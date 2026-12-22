@@ -237,4 +237,4 @@ export function mountSlothDebugPanel(host,log,{getPopup,getLocale,beforeOpen}={}
     return button;
 }
 
-export const slothDebug = createSlothDebugLog("Lorebook Manager", "1.4.85-ambasa.154");
+export const slothDebug = createSlothDebugLog("Lorebook Manager", "1.4.85-ambasa.155");

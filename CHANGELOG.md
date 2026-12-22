@@ -2,6 +2,10 @@
 
 Fork maintained by AmbasaS2, based on Lorebook Manager by foreverharibo-boop. See [NOTICE](NOTICE), [LICENSE](LICENSE), and [upstream README](docs/UPSTREAM_README.md).
 
+## 1.4.85-ambasa.155
+
+- Skip duplicate-settings discovery when the loaded extension inventory already identifies the upstream extension.
+
 ## 1.4.85-ambasa.154
 
 - Remove only legacy extension settings whose live and saved copies match exactly; leave differing or unverified values intact. Keep the legacy key whenever the upstream extension is installed or its absence cannot be verified.
