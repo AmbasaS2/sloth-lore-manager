@@ -40,7 +40,7 @@ https://github.com/AmbasaS2/sloth-lore-manager
 Reload SillyTavern.
 
 > [!IMPORTANT]
-> Do not run this fork and the original together. Back up settings and translations, then replace only the extension code when migrating. Uninstalling the original can delete its settings and translations. Do not reset data to update.
+> Lorebook Manager (Sloth) uses a separate internal identifier and can be installed alongside the original. Avoid editing the same lorebook through both extensions at once. If replacing an older installation of this extension, back up settings and translations before removing only that installation and reinstalling using the URL above. Older versions may delete settings and translations when uninstalled. Do not reset data to update.
 
 ## Quick start
 
@@ -101,7 +101,7 @@ https://github.com/AmbasaS2/sloth-lore-manager
 ```
 
 > [!IMPORTANT]
-> 원본 로어북 매니저와 동시에 실행하지 마세요. 기존 설정과 번역 기록을 백업한 뒤 확장 코드만 교체하세요. 기존 확장을 삭제하면 설정과 번역 기록이 삭제될 수 있습니다. 업데이트를 위해 데이터를 초기화하지 마세요.
+> 로어북 매니저 (Sloth)는 별도의 내부 식별자를 사용하므로 원작 확장과 함께 설치할 수 있습니다. 두 확장에서 같은 로어북을 동시에 편집하지 마세요. 이 확장의 이전 설치본을 교체할 때는 설정과 번역 기록을 백업하고 해당 설치본만 삭제한 뒤 위 주소로 재설치하세요. 이전 버전 삭제 시 설정과 번역 기록이 삭제될 수 있습니다. 업데이트를 위해 데이터를 초기화하지 마세요.
 
 ## 간단 사용 설명
 
