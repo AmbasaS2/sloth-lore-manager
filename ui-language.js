@@ -1178,7 +1178,114 @@ const NOTIFICATION_UI = Object.freeze({
     "La traducción cambió en otra vista durante la solicitud; no se guardó el nuevo resultado."
   ]
 });
-const MESSAGES = Object.freeze({ ...SETTINGS_UI, ...LIBRARY_UI, ...EDITOR_UI, ...EXTRA_UI, ...LANGUAGE_UI, ...STATUS_UI, ...TRANSLATION_STATUS_UI, ...NOTIFICATION_UI });
+const REMAINING_UI = Object.freeze({
+  "일부 로컬 데이터 정리에 실패했습니다.": [
+    "Some local data could not be cleaned up.",
+    "一部のローカルデータを整理できませんでした。",
+    "部分本地数据清理失败。",
+    "部分本機資料清理失敗。",
+    "No se pudieron limpiar algunos datos locales."
+  ],
+  "적용": [
+    "Apply",
+    "適用",
+    "应用",
+    "套用",
+    "Aplicar"
+  ],
+  "AI 수정": [
+    "AI edit",
+    "AI編集",
+    "AI 修改",
+    "AI 修改",
+    "Editar con IA"
+  ],
+  "삭제 실패: {0}": [
+    "Deletion failed: {0}",
+    "削除に失敗しました: {0}",
+    "删除失败：{0}",
+    "刪除失敗：{0}",
+    "Error de eliminación: {0}"
+  ],
+  "항목 표시: {0}": [
+    "Show entries: {0}",
+    "項目表示: {0}",
+    "显示条目：{0}",
+    "顯示項目：{0}",
+    "Mostrar entradas: {0}"
+  ],
+  "{0}개 추천됨 · 직접 수정하거나 기본 키워드에 추가하세요.": [
+    "{0} suggested · edit manually or add to primary keywords.",
+    "{0}件の候補・手動で編集するか基本キーワードに追加してください。",
+    "已推荐 {0} 个，可手动修改或添加到主要关键词。",
+    "已推薦 {0} 個，可手動修改或新增到主要關鍵字。",
+    "{0} sugeridos · edita manualmente o añade a las palabras clave principales."
+  ],
+  "(전체 {0}개 항목)": [
+    "({0} entries total)",
+    "（全{0}件）",
+    "（共 {0} 个条目）",
+    "（共 {0} 個項目）",
+    "({0} entradas en total)"
+  ],
+  "현재 정렬된 순서에 따라 로어북의 모든 항목에 순서(Order) 값을 지정해 저장합니다.": [
+    "Assign and save Order values for all entries in the lorebook, following the current sort order.",
+    "現在の並び順に従ってロアブックの全項目に順序値（Order）を設定して保存します。",
+    "按照当前排序为世界书所有条目设置并保存顺序（Order）值。",
+    "依照目前排序為世界書所有項目設定並儲存順序（Order）值。",
+    "Asigna y guarda valores de orden para todas las entradas del lorebook según la ordenación actual."
+  ],
+  "기본값은 내림차순으로, 첫 항목에 가장 큰 숫자가 지정됩니다. 실제 주입 순서는 다른 우선순위 설정의 영향을 받을 수도 있습니다.": [
+    "Descending by default: the first entry gets the largest value. Other priority settings may affect actual injection order.",
+    "デフォルトは降順で最初の項目に最大値が設定されます。実際の挿入順は他の優先度設定の影響を受ける場合があります。",
+    "默认降序，首个条目获得最大值。实际注入顺序也可能受其他优先级设置影响。",
+    "預設遞減，首個項目獲得最大值。實際注入順序也可能受其他優先順序設定影響。",
+    "Orden descendente por defecto: la primera entrada recibe el valor mayor. Otros ajustes de prioridad pueden afectar el orden de inserción."
+  ],
+  "시작 순서값": [
+    "Starting order value",
+    "開始順序値",
+    "起始顺序值",
+    "起始順序值",
+    "Valor de orden inicial"
+  ],
+  "맨 위 항목에 부여할 순서값입니다.": [
+    "Order value assigned to the first entry.",
+    "先頭項目に設定する順序値です。",
+    "分配给首个条目的顺序值。",
+    "分配給首個項目的順序值。",
+    "Valor de orden asignado a la primera entrada."
+  ],
+  "순서값 간격": [
+    "Order step",
+    "順序値の間隔",
+    "顺序值步长",
+    "順序值間隔",
+    "Paso de orden"
+  ],
+  "항목마다 차례대로 더하거나 뺄 숫자입니다.": [
+    "Value added or subtracted for each successive entry.",
+    "項目ごとに加算または減算する数値です。",
+    "每个后续条目依次增加或减少的数值。",
+    "每個後續項目依次增加或減少的數值。",
+    "Valor que se suma o resta por cada entrada sucesiva."
+  ],
+  "오름차순으로 값 지정": [
+    "Assign values in ascending order",
+    "昇順で値を設定",
+    "按升序分配数值",
+    "按遞增順序分配數值",
+    "Asignar valores en orden ascendente"
+  ],
+  "켜면 위에서부터 순서값이 증가합니다.": [
+    "When enabled, order values increase from the top.",
+    "有効にすると先頭から順序値が増加します。",
+    "启用后，顺序值自上而下增加。",
+    "啟用後，順序值自上而下增加。",
+    "Si se activa, los valores aumentan desde arriba."
+  ]
+});
+const MESSAGES = Object.freeze({ ...SETTINGS_UI, ...LIBRARY_UI, ...EDITOR_UI, ...EXTRA_UI, ...LANGUAGE_UI, ...STATUS_UI, ...TRANSLATION_STATUS_UI, ...NOTIFICATION_UI, ...REMAINING_UI });
 let localeProvider = () => 'ko'; // isolated library tests retain the original Korean UI
 export function configureUiLocale(provider) { if (typeof provider === 'function') localeProvider = provider; }
 export function resolveUiLocale(locale) {

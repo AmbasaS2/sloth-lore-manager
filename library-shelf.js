@@ -5163,7 +5163,7 @@ export function createStandaloneLibrary({
         } catch (error) {
             if (currentReaderOperation(book, version)) {
                 renderBook({ remember: false });
-                notifyStatus(uiText("삭제 실패: ") + uiText(String(error?.message || error)), 'error');
+                notifyStatus(uiText("삭제 실패: {0}", uiText(String(error?.message || error))), 'error');
             }
         } finally {
             if (currentReaderOperation(book, version)) {

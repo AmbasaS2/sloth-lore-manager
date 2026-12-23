@@ -6313,7 +6313,7 @@ function syncFilterButtons() {
     const selected = Array.from(choices).find(choice => choice.dataset.filter === value);
     const trigger = filter.querySelector('.sloth-lm-filter-trigger');
     if (trigger) {
-        const title = '항목 표시: ' + (selected?.textContent.trim() || '전체 보기');
+        const title = uiText("항목 표시: {0}", selected?.textContent.trim() || uiText("전체 보기"));
         trigger.title = title;
         trigger.setAttribute('aria-label', title);
     }
@@ -9126,7 +9126,7 @@ function enhanceEntry(entry) {
             keywordResults.hidden = false;
             refineKeywordsButton.disabled = false;
             insertKeywordsButton.disabled = false;
-            keywordStatus.textContent = `${keywords.length}개 추천됨 · 직접 수정하거나 기본 키워드에 추가하세요.`;
+            keywordStatus.textContent = uiText("{0}개 추천됨 · 직접 수정하거나 기본 키워드에 추가하세요.", keywords.length);
         } catch (error) {
             keywordResults.hidden = false;
             keywordStatus.textContent = error.message ? uiText("오류 상세: {0}", uiText(error.message)) : uiText("키워드 추천에 실패했습니다.");
@@ -10846,13 +10846,13 @@ function localizeNativeSortingPopup() {
     if (heading) heading.textContent = uiText("현재 정렬을 순서값에 적용");
     const paragraphs = content?.querySelectorAll('p') || [];
     if (paragraphs[0]) paragraphs[0].textContent =
-        '현재 정렬된 순서에 따라 로어북의 모든 항목에 순서(Order) 값을 지정해 저장합니다.';
+        uiText("현재 정렬된 순서에 따라 로어북의 모든 항목에 순서(Order) 값을 지정해 저장합니다.");
     if (paragraphs[1]) paragraphs[1].textContent =
-        '기본값은 내림차순으로, 첫 항목에 가장 큰 숫자가 지정됩니다. 실제 주입 순서는 다른 우선순위 설정의 영향을 받을 수도 있습니다.';
+        uiText("기본값은 내림차순으로, 첫 항목에 가장 큰 숫자가 지정됩니다. 실제 주입 순서는 다른 우선순위 설정의 영향을 받을 수도 있습니다.");
     const count = content?.querySelector('small');
     if (count) {
         const matches = count.textContent.match(/[\d,]+/);
-        if (matches) count.textContent = '(전체 ' + matches[0] + '개 항목)';
+        if (matches) count.textContent = uiText("(전체 {0}개 항목)", matches[0]);
     }
 
     const definitions = [
@@ -10864,14 +10864,14 @@ function localizeNativeSortingPopup() {
         const label = popup.querySelector('label[for="' + id + '"]');
         const textNode = label?.querySelector('span');
         if (textNode) {
-            textNode.textContent = labelText;
+            textNode.textContent = uiText(labelText);
             if (textNode.hasAttribute('data-i18n')) textNode.setAttribute('data-i18n', '');
         }
         const field = popup.querySelector('#' + id);
-        if (field && field.type !== 'checkbox') field.title = helpText;
+        if (field && field.type !== 'checkbox') field.title = uiText(helpText);
         const helpIcon = label?.querySelector('.fa-circle-info');
         if (helpIcon) {
-            helpIcon.title = helpText;
+            helpIcon.title = uiText(helpText);
             if (helpIcon.hasAttribute('data-i18n')) helpIcon.setAttribute('data-i18n', '');
         }
     }
@@ -10881,7 +10881,7 @@ function localizeNativeSortingPopup() {
     ]) {
         const button = popup.querySelector(selector);
         if (!button) continue;
-        button.textContent = caption;
+        button.textContent = uiText(caption);
         if (button.hasAttribute('data-i18n')) button.setAttribute('data-i18n', '');
     }
     return true;
