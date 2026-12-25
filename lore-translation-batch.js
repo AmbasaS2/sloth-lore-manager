@@ -1,3 +1,4 @@
+import { wireJson, clipRequest } from './request-text.mjs';
 import { loreLanguageName } from './lore-language.js';
 import { prepareLoreTranslation, finalizeLoreTranslation, LORE_ANCHOR_RULE, loreReadingIssues, needsLoreBatchRecovery, readLoreResponseObject } from './lore-translation.js';
 
@@ -17,7 +18,7 @@ export function buildLoreFieldBatchPrompt({sources,fields,targetLanguage='ko',in
     for(const field of included)source[field]=plans?.[field]?.promptSource??sources[field];
     // Match the single-field path's bounded read-only reference. It must
     // never become an extra output field or replace the original body.
-    const bodyContext = included.includes('content') ? '' : String(sources?.content ?? '').slice(0,850);
+    const bodyContext = included.includes('content') ? '' : clipRequest(String(sources?.content ?? ''),850);
     const rules=included.map(field=>'- '+field+': '+FIELD_GUIDANCE[field]);
     const target=loreLanguageName(targetLanguage);
     return [
@@ -34,9 +35,9 @@ export function buildLoreFieldBatchPrompt({sources,fields,targetLanguage='ko',in
         'Escape line breaks and quotation marks per JSON. Do not output fenced Markdown, comments, headers, or other text.',
         'Fields to return: '+included.join(', '),
         ...(instructions?.trim()?['Additional terminology/style preferences (source facts and exact markers take priority):',instructions.trim()]:[]),
-        ...(bodyContext.trim()?['=== READ-ONLY BODY REFERENCE (not an output field) ===',JSON.stringify(bodyContext)]:[]),
+        ...(bodyContext.trim()?['=== READ-ONLY BODY REFERENCE (not an output field) ===',wireJson(bodyContext)]:[]),
         '=== SOURCE JSON ===',
-        JSON.stringify(source),
+        wireJson(source),
     ].join('\n');
 }
 

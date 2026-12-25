@@ -1,3 +1,4 @@
+import { clipRequest } from './request-text.mjs';
 import { slothDebug } from './slothDebug.mjs';
 // AmbasaS2 lorebook AI translation. Pure helpers; no settings or data writes.
 const KINDS = new Set(['content','comment','key','keysecondary']);
@@ -43,7 +44,7 @@ export function buildLoreTranslationPrompt({
     if(protectedRules?.trim())rules.push('', 'Additional machine-format protections:',protectedRules.trim());
     if(additionalInstructions?.trim())rules.push('','Optional style and terminology preferences (never override source meaning):',additionalInstructions.trim());
     if(kind!=='content' && reference?.trim())rules.push(
-        '', 'READ-ONLY REFERENCE, NOT OUTPUT:', '<reference>',String(reference).slice(0,850),'</reference>',
+        '', 'READ-ONLY REFERENCE, NOT OUTPUT:', '<reference>',clipRequest(String(reference),850),'</reference>',
     );
     rules.push('','=== SOURCE TEXT ===',String(source));
     return rules.join('\n');

@@ -42,7 +42,7 @@ test('profile transport rejects explicit token-limit finish reasons without furt
  const request=src.match(/^async function requestWithProfile\([^]*?^}/m)[0];
  let calls=0;
  const ctx=vm.createContext({getSettings:()=>({profileId:'test',aiOutputTokens:512}),
-  throwIfTranslationCancelled:()=>{},getResponseText:v=>v.content,console,
+  wireText:text=>text,throwIfTranslationCancelled:()=>{},getResponseText:v=>v.content,console,
   ConnectionManagerRequestService:{sendRequest:async()=>{calls++;return {content:'unfinished',finish_reason:'length'}}}});
  vm.runInContext(request,ctx);
  await assert.rejects(ctx.requestWithProfile('prompt'),/토큰 한도/);

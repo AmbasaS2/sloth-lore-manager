@@ -68,7 +68,7 @@ test('profile transport receives AbortSignal and its pending request rejects on 
             });
         }},
         getResponseText:value=>value?.text,
-        getAIRequestErrorMessage:error=>error.message,
+        wireText:text=>text, getAIRequestErrorMessage:error=>error.message,
         console,
     });
     vm.runInContext(getFunction('throwIfTranslationCancelled')+'\n'+getFunction('requestWithProfile')
@@ -87,7 +87,7 @@ test('Google fetch transport receives AbortSignal and does not retry after cance
     let requests=0,sentSignal;
     const ac=new AbortController();
     const ctx=vm.createContext({
-        GOOGLE_TRANSLATE_RETRY_DELAYS:[10,20],
+        wireText:text=>text, GOOGLE_TRANSLATE_RETRY_DELAYS:[10,20],
         getRequestHeaders:()=>({'Content-Type':'application/json'}),
         maskLineBreaks:text=>({masked:text,lineBreaks:[]}),
         unmaskLineBreaks:text=>text,
