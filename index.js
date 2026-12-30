@@ -25,6 +25,7 @@ const hasTargetRules = nativeWorldInfo.newWorldInfoEntryDefinition?.characterFil
 import { getTextGenModel } from '../../../textgen-settings.js';
 import { loadWorldInfo, splitKeywordsAndRegexes, saveWorldInfo, setWIOriginalDataValue, deleteWIOriginalDataValue, updateWorldInfoList, worldInfoFilter, sortWorldInfoEntries, world_names, world_info, world_info_position, worldInfoCache, showWorldEditor, deleteWorldInfo, selected_world_info, setWorldInfoButtonClass, METADATA_KEY } from '../../../world-info.js';
 import { Popup, POPUP_TYPE, POPUP_RESULT } from '../../../popup.js';
+import * as toastPopupHost from '../../../popup.js';
 import { showdown, DOMPurify } from '../../../../lib.js';
 import { isMobile } from '../../../RossAscends-mods.js';
 import { getCharaFilename, select2ModifyOptions, toggleDrawer } from '../../../utils.js';
@@ -910,6 +911,88 @@ function applyMobileDisplaySettings(syncEntries = true) {
     // 색상 계산은 항목마다 강제로 하지 않고 같은 테마끼리 한 번만 읽는다.
     const entries = renderedEntries();
     entries.forEach(entry => syncMobileEntryStateBadge(entry, false));
+}
+
+// Keep one native toast per operation. Names are untrusted plain text.
+const loreProgressViews = new Set();
+function loreProgress(active = () => true) {
+    const start = Date.now();
+    const ko = /^ko/i.test(getCurrentLocale());
+    let handle, timer, closed = false, current;
+    function close() {
+        if (closed) return;
+        closed = true;
+        clearInterval(timer);
+        loreProgressViews.delete(close);
+        const node = handle?.[0] ?? handle;
+        try { if (handle) toastr.clear(handle, { force: true }); } catch {}
+        if (node?.isConnected) node.remove?.();
+    }
+    function render() {
+        if (closed || !current) return;
+        try {
+            if (!active() || state.translationBlocked || state.extensionStopping) return close();
+            const { book, entries, done, total, position, count, memory, saving } = current;
+            const seconds = Math.floor((Date.now() - start) / 1000);
+            const time = ko ? (seconds >= 60 ? Math.floor(seconds / 60) + '분 ' : '') + seconds % 60 + '초 경과'
+                : Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0') + ' elapsed';
+            const order = count > 1 ? (ko ? count + '권 중 ' + position + '번째 · ' : 'Book ' + position + ' of ' + count + ' · ') : '';
+            const phase = saving ? (ko ? '저장 중…' : 'Saving…') : memory ? (ko ? '기억 번역 중…' : 'Translating memories…') : uiText("번역 중…");
+            const units = total > 1 ? (ko ? total + '개 중 ' + done + '개 처리' : done + ' of ' + total + ' processed') : '';
+            const labels = (entries || []).map(e => {
+                const title = String(e.comment || e.sources?.comment || '').replace(/\s+/g, ' ').trim();
+                return title.length > 32 ? title.slice(0, 31) + '…' : title || '#' + (e.uid ?? e.id);
+            });
+            // Collapse consecutive numbered titles without turning counts into unlabeled suffixes.
+            const compact = [];
+            for (const label of labels) {
+                const match = label.match(/^(.+?)(\d+)$/);
+                const last = compact.at(-1);
+                if (match && last?.prefix === match[1] && last.end + 1 === Number(match[2])) {
+                    last.end++;
+                    last.label = last.first + '–' + match[2];
+                } else compact.push({ label, first:label, prefix:match?.[1], end:Number(match?.[2]) });
+            }
+            const titles = compact.map(item => item.label).join(', ');
+            const value = [order + book + ' · ' + phase, [units,time].filter(Boolean).join(' · '), titles].filter(Boolean).join('\n');
+            const node = handle?.[0] ?? handle;
+            if (!node || node.isConnected === false) {
+                handle = toastr.info(value, slothToastTitle(), { escapeHtml:true, timeOut:0, extendedTimeOut:0,
+                    preventDuplicates:false, tapToDismiss:false, closeButton:false, progressBar:false, hideDuration:0 });
+                toastPopupHost.fixToastrForDialogs?.();
+            }
+            const body = (handle?.[0] ?? handle)?.querySelector?.('.toast-message');
+            if (body && body.textContent !== value) body.textContent = value;
+            if (body && body.style.whiteSpace !== 'pre-line') body.style.whiteSpace = 'pre-line';
+        } catch { /* A missing host notification must not interrupt translation. */ }
+    }
+    function update(next) {
+        if (closed) return;
+        current = next;
+        if (!timer) { loreProgressViews.add(close); timer = setInterval(render, 1000); }
+        render();
+    }
+    return { update, close };
+}
+function entryProgress(book, entry) {
+    const toast = loreProgress();
+    const update = (done, total) => toast.update({ book, entries: [entry], done, total });
+    update();
+    return { update, close: toast.close };
+}
+
+// Wait for in-flight work before releasing the job's snapshots or ownership locks.
+async function translationPool(items, limit, run, active = () => true) {
+    let cursor = 0, failure;
+    async function worker() {
+        while (!failure && cursor < items.length && active()) {
+            const index = cursor++;
+            try { await run(items[index], index); }
+            catch (error) { failure = { error }; }
+        }
+    }
+    await Promise.all(Array.from({ length: Math.min(limit, items.length) }, worker));
+    if (failure) throw failure.error;
 }
 
 function notify(message, type = 'info', skipInlineStatus = true) {
@@ -2162,31 +2245,36 @@ async function translateGoogleChunkWithFallback(text, lang, depth = 0, signal = 
     }
 }
 
-async function runQueuedGoogleTranslation(text, lang, onProgress, signal = null) {
+async function runQueuedGoogleTranslation(text, lang, onProgress, signal = null, onRequest = null) {
     const { masked, macros } = maskMacros(text);
     const chunks = splitGoogleTranslationChunks(masked);
-    let translated = '';
-
-    for (let index = 0; index < chunks.length; index += 1) {
+    const translated = [];
+    let nextStart = 0;
+    let completed = 0;
+    await translationPool(chunks, 2, async (chunk, index) => {
         throwIfTranslationCancelled(signal);
-        if (typeof onProgress === 'function') onProgress(index + 1, chunks.length);
-        translated += await translateGoogleChunkWithFallback(chunks[index].text, lang, 0, signal);
-        translated += chunks[index].separator;
-        if (index < chunks.length - 1) await waitForGoogleTranslation(GOOGLE_TRANSLATE_CHUNK_DELAY, signal);
-    }
-    return unmaskMacros(translated, macros);
+        // Stagger starts instead of sleeping after every completed response.
+        const start = Math.max(Date.now(), nextStart);
+        nextStart = start + GOOGLE_TRANSLATE_CHUNK_DELAY;
+        if (start > Date.now()) await waitForGoogleTranslation(start - Date.now(), signal);
+        throwIfTranslationCancelled(signal);
+        onRequest?.();
+        translated[index] = await translateGoogleChunkWithFallback(chunk.text, lang, 0, signal) + chunk.separator;
+        onProgress?.(++completed, chunks.length);
+    });
+    return unmaskMacros(translated.join(''), macros);
 }
 
-function googleTranslate(text, targetLanguage, onProgress = null, signal = null) {
+function googleTranslate(text, targetLanguage, onProgress = null, signal = null, onRequest = null) {
     const lang = loreGoogleLanguageCode(targetLanguage);
     if (!lang) throw new Error(uiText("이 언어는 구글 번역에서 지원되지 않습니다. AI 연결 프로필을 사용하세요."));
-    return googleTranslateToLanguage(text, lang, onProgress, signal);
+    return googleTranslateToLanguage(text, lang, onProgress, signal, onRequest);
 }
 
-function googleTranslateToLanguage(text, lang, onProgress = null, signal = null) {
+function googleTranslateToLanguage(text, lang, onProgress = null, signal = null, onRequest = null) {
     const job = state.googleTranslationQueue
         .catch(() => undefined)
-        .then(() => runQueuedGoogleTranslation(String(text ?? ''), lang, onProgress, signal));
+        .then(() => runQueuedGoogleTranslation(String(text ?? ''), lang, onProgress, signal, onRequest));
     state.googleTranslationQueue = job.catch(() => undefined);
     return job;
 }
@@ -2198,7 +2286,7 @@ async function translateText(source, targetLanguage, onProgress = null, options 
     const language = normalizeEntryLanguage(targetLanguage) || ENTRY_LANGUAGE_KOREAN;
     // Google Translate keeps its independent queue, macro masking and fallback.
     if (settings.translationProvider === 'google') {
-        return googleTranslate(source, language, options.onRequest ?? onProgress, options.signal);
+        return googleTranslate(source, language, onProgress, options.signal, options.onRequest);
     }
     return translateLoreWithValidation({
         source,
@@ -2213,6 +2301,7 @@ async function translateText(source, targetLanguage, onProgress = null, options 
         // boundaries; normal short entries remain one literary request.
         maxChars: Math.max(256, Math.min(12500, Math.floor((settings.aiOutputTokens || 8192) * (language === 'ko' ? 1.125 : 1.2)))),
         request: prompt => { options.onRequest?.(); return requestWithProfile(prompt, null, options.signal); },
+        runChunks: options.signal || options.automatic || options.grouped ? null : translationPool,
         resumeScope: settings.profileId,
         requireVerified: options.requireVerified === true,
         requireStructure: options.automatic === true,
@@ -2236,7 +2325,7 @@ async function translateLoreFieldsForEntry(sources, fields, targetLanguage, opti
     const fallback = async (field, original) => {
         throwIfTranslationCancelled(signal);
         return translateText(
-            original, targetLanguage, null,
+            original, targetLanguage, options.onProgress,
             { field, reference: field === 'content' ? '' : sources.content, signal, onReview: options.onReview, automatic: options.automatic, onRequest: options.onRequest },
         );
     };
@@ -3198,6 +3287,7 @@ async function flushExtensionSettings() {
 }
 
 function blockTranslationWork() {
+    for (const close of loreProgressViews) close();
     state.translationBlocked = true;
     state.translationEpoch = (state.translationEpoch || 0) + 1;
     cancelBulkTranslation({ silent: true });
@@ -4767,6 +4857,7 @@ function cancelBulkTranslation({ silent = false } = {}) {
     const job = state.bulkTranslation;
     if (!job) return false;
     job.cancelled = true;
+    job.view?.close();
     state.bulkTranslation = null;
     job.abortController?.abort();
     const status = document.getElementById('sloth-lm-bulk-status');
@@ -4962,6 +5053,7 @@ async function translateMultipleLorebooks(books, mode = 'missing') {
         notify(summary, sum.failed || sum.partial || review ? 'warning' : 'success', true);
         return sum;
     } finally {
+        job.view?.close();
         if (state.bulkTranslation === job) {
             state.bulkTranslation = null;
             updateBulkTranslationStatus();
@@ -5350,6 +5442,10 @@ async function translateCurrentLorebook(mode = 'all', selection = null, selected
         console.debug('🦥 Lorebook Manager', 'Bulk translation review', book, field, issues);
         typeof slothDebug !== "undefined" && slothDebug.record('bulk.translation.review', { field, issues, independent });
     };
+    job.view ??= loreProgress(() => state.bulkTranslation === job && !job.cancelled);
+    const location = { book, position: job.multiIndex, count: job.multiTotal };
+    job.view.update(location);
+    const running = new Set();
     updateBulkTranslationStatus(uiText("로어북 항목을 불러오는 중…"));
     let succeeded = 0;
     let partial = 0;
@@ -5375,6 +5471,7 @@ async function translateCurrentLorebook(mode = 'all', selection = null, selected
         const concurrency = mode === 'selected' && getSettings().translationProvider !== 'google' ? 3 : 1;
         const showProgress = () => {
             if (job.cancelled || state.bulkTranslation !== job) return;
+            job.view.update({ ...location, entries: [...running], total: entries.length, done: succeeded + partial + failed + skipped });
             updateBulkTranslationStatus(
                 uiText("{0}{1} · {2} {3}/{4} (완료 {5}, 부분 성공 {6}, 실패 {7}, 건너뜀 {8})", sharedJob ? '[' + job.multiIndex + '/' + job.multiTotal + '] ' : '', book, jobLabel, succeeded + partial + failed + skipped, entries.length, succeeded, partial, failed, skipped)
                     + (job.reviewWarnings ? '\n' + uiText("형식 또는 숫자 검토 필요: {0}개 구간", job.reviewWarnings) : ''),
@@ -5388,6 +5485,8 @@ async function translateCurrentLorebook(mode = 'all', selection = null, selected
             }
             if (job.cancelled || state.bulkTranslation !== job) return;
             const uid = String(entry.uid);
+            running.add(entry);
+            showProgress();
             try {
                 if (data.entries[uid] !== entry) { skipped += 1; return; }
                 // The selector may already show B while native rows still belong to A.
@@ -5503,6 +5602,7 @@ async function translateCurrentLorebook(mode = 'all', selection = null, selected
                 typeof slothDebug !== "undefined" && slothDebug.record('bulk.translation.entry.failed', null, 'warning');
                 console.warn('🦥 Lorebook Manager', '[로어북 매니저] 전체 번역 항목 실패', uid, error);
             } finally {
+                running.delete(entry);
                 showProgress();
             }
         };
@@ -5536,9 +5636,8 @@ async function translateCurrentLorebook(mode = 'all', selection = null, selected
                     sourceLanguage: pair.sourceLanguage, targetLanguage: pair.translationLanguage };
             });
             const groups = planLoreEntryGroups(planned, { maxItems: 3, maxCombinedChars });
-            // A bounded sequential queue avoids flooding rate-limited models.
-            // Responses are applied and saved group by group, not all at once.
-            for (const group of groups) {
+            // Groups own disjoint UIDs. Preserve per-entry validation and the serialized checkpoint chain.
+            await translationPool(groups, 2, async group => {
                 if (job.cancelled || state.bulkTranslation !== job) return;
                 if (!independent && currentBookName() !== book) {
                     cancelBulkTranslation({ silent: true });
@@ -5546,8 +5645,10 @@ async function translateCurrentLorebook(mode = 'all', selection = null, selected
                 }
                 if (group.length === 1) {
                     await processEntry(group[0].entry);
-                    continue;
+                    return;
                 }
+                for (const item of group) running.add(item.entry);
+                showProgress();
                 let grouped;
                 try {
                     grouped = await awaitCancelableTranslation(
@@ -5578,11 +5679,12 @@ async function translateCurrentLorebook(mode = 'all', selection = null, selected
                     if (job.cancelled || state.bulkTranslation !== job) return;
                     await processEntry(item.entry, { ...grouped[item.id], snapshot: item });
                 }
-            }
+            }, () => !job.cancelled && state.bulkTranslation === job);
         } else {
             await mapLimit(entries, concurrency, entry => processEntry(entry));
         }
         if (job.cancelled || state.bulkTranslation !== job) return;
+        job.view.update({ ...location, saving: true });
         await translationFiles.flushBook(book);
         if (job.cancelled || state.bulkTranslation !== job) return;
         const review = (job.reviewWarnings || 0) - reviewBefore;
@@ -5602,6 +5704,7 @@ async function translateCurrentLorebook(mode = 'all', selection = null, selected
     } finally {
         // The multi-book coordinator owns the shared cancellation scope.
         // A completed old job must never reset a newer translation job.
+        if (!sharedJob) job.view?.close();
         if (!sharedJob && state.bulkTranslation === job) {
             state.bulkTranslation = null;
             updateBulkTranslationStatus();
@@ -7558,13 +7661,14 @@ async function translateChangedSourceLines(previousSource, source, translation, 
     if (!hunks.length) return { text: translation, changedRegions: 0 };
 
     const replacements = [];
-    for (let index = 0; index < hunks.length; index += 1) {
-        const hunk = hunks[index];
+    let processed = 0;
+    await translationPool(hunks, getSettings().translationProvider === 'profile' ? 2 : 1, async (hunk, index) => {
+        // Keep positions in source order even if a later region arrives first.
         const sourceSegments = currentDocument.segments.slice(hunk.newStart, hunk.newEnd);
         let translatedSegments = [];
         if (sourceSegments.length) {
             const sourcePart = sourceSegments.join('\n');
-            const translatedPart = await translateText(sourcePart, targetLanguage);
+            const translatedPart = await translateText(sourcePart, targetLanguage, null, { grouped:true });
             if (sourcePart.trim() && !translatedPart?.trim()) {
                 throw new Error('수정 구간의 번역 결과가 비어 있어 기존 번역본을 유지했습니다.');
             }
@@ -7581,7 +7685,7 @@ async function translateChangedSourceLines(previousSource, source, translation, 
                         translatedSegments.push(segment);
                         continue;
                     }
-                    const translatedLine = await translateText(segment, targetLanguage);
+                    const translatedLine = await translateText(segment, targetLanguage, null, { grouped:true });
                     if (!translatedLine?.trim() || splitReflectionDocument(translatedLine).segments.length !== 1) {
                         throw new Error('수정된 줄의 번역 결과에 새 줄이 생겨 적용하지 않았습니다.');
                     }
@@ -7590,9 +7694,9 @@ async function translateChangedSourceLines(previousSource, source, translation, 
             }
             assertProtectedStructurePreserved(sourcePart, translatedSegments.join('\n'));
         }
-        replacements.push({ ...hunk, revisedSegments: translatedSegments });
-        onProgress?.(index + 1, hunks.length);
-    }
+        replacements[index] = { ...hunk, revisedSegments: translatedSegments };
+        onProgress?.(++processed, hunks.length);
+    });
 
     const revisedSegments = [...translationDocument.segments];
     for (const replacement of [...replacements].reverse()) {
@@ -7628,8 +7732,9 @@ async function translateEntryCombinedFields(ui, pair, sources, metadataFields, b
     } else {
         setEntryBusy(ui, true, uiText("본문과 제목·키워드를 함께 번역 중…"));
     }
+    const progressView = entryProgress(ui.book, {uid:ui.uid,comment:entryData(ui.uid)?.comment});
     try {
-        const returnedResults = await translateLoreFieldsForEntry(sources, fields, pair.translationLanguage);
+        const returnedResults = await translateLoreFieldsForEntry(sources, fields, pair.translationLanguage, { onProgress:progressView.update });
         const completedFields = fields.filter(field => typeof returnedResults?.[field] === 'string'
             && returnedResults[field].trim());
         if (!completedFields.length) throw new Error('번역 결과가 없어 기존 번역본을 유지했습니다.');
@@ -7658,6 +7763,7 @@ async function translateEntryCombinedFields(ui, pair, sources, metadataFields, b
         ui.status.textContent = error.message ? uiText("오류 상세: {0}", uiText(error.message)) : uiText("로어북 번역에 실패했습니다.");
         notify(ui.status.textContent,'error');
     } finally {
+        progressView.close();
         ui.flags.translating = false;
         ui.translationPane.classList.remove('sloth-lm-pane-busy');
         if (!background) setEntryBusy(ui,false);
@@ -7706,8 +7812,9 @@ async function translateEntrySource(ui, force = false, background = false) {
     const metadataBefore = getSettings().translations[translationKey(ui.book, ui.uid)];
     ui.flags.translating = true;
     setEntryBusy(ui, true, uiText("제목·호출 키워드를 번역하는 중…"));
+    const progressView = entryProgress(ui.book, {uid:ui.uid,comment:entryData(ui.uid)?.comment});
     try {
-        const returnedResults = await translateLoreFieldsForEntry(sources, fields, pair.translationLanguage);
+        const returnedResults = await translateLoreFieldsForEntry(sources, fields, pair.translationLanguage, { onProgress:progressView.update });
         const completedFields = fields.filter(field => typeof returnedResults?.[field] === 'string'
             && returnedResults[field].trim());
         if (!completedFields.length) throw new Error('번역 결과가 비어 있습니다.');
@@ -7732,6 +7839,7 @@ async function translateEntrySource(ui, force = false, background = false) {
         ui.status.textContent = error.message ? uiText("오류 상세: {0}", uiText(error.message)) : uiText("제목·키워드 번역에 실패했습니다.");
         notify(ui.status.textContent, 'error');
     } finally {
+        progressView.close();
         ui.flags.translating = false;
         setEntryBusy(ui, false);
         if (!(state.translationBlocked || state.translationEpoch !== translationEpoch) && fields.some(field => getEntryTranslationSources(entryData(ui.uid), ui)[field] !== sources[field])
@@ -7797,12 +7905,15 @@ async function translateEntryBodySource(ui, force = false, background = false) {
             ? uiText("변경된 {0} 원문 줄만 {1}로 번역하는 중…", sourceBadge, translationBadge)
             : uiText("{0} 원문을 {1}로 번역하는 중…", sourceBadge, translationBadge));
     }
+    const progressView = entryProgress(ui.book, {uid:ui.uid,comment:entryData(ui.uid)?.comment});
     try {
         const result = partial
             ? await translateChangedSourceLines(previousSource, source, translationBefore, translationLanguage, (current, total) => {
+                progressView.update(current, total);
                 if (total > 1) ui.status.textContent = uiText("변경된 {0} 원문 번역 중… {1}/{2}", sourceBadge, current, total);
             })
             : { text: await translateText(source, translationLanguage, (current, total) => {
+                progressView.update(current, total);
                 if (total > 1) ui.status.textContent = uiText("긴 {0} 원문 분할 번역 중… {1}/{2}", sourceBadge, current, total);
             }), changedRegions: 0 };
         const translated = result.text;
@@ -7829,6 +7940,7 @@ async function translateEntryBodySource(ui, force = false, background = false) {
         ui.status.textContent = error.message ? uiText("오류 상세: {0}", uiText(error.message)) : uiText("번역에 실패했습니다.");
         notify(ui.status.textContent, 'error');
     } finally {
+        progressView.close();
         ui.flags.translating = false;
         ui.translationPane.classList.remove('sloth-lm-pane-busy');
         if (!background) setEntryBusy(ui, false);
@@ -7878,9 +7990,11 @@ async function reflectEntryTranslation(ui, { manual = false } = {}) {
             ? uiText("줄 구성이 달라 {0} 번역 전체를 {1} 원문으로 번역하는 중…", translationBadge, sourceBadge)
             : uiText("{0} 번역 전체를 {1} 원문으로 번역하는 중…", translationBadge, sourceBadge)
         : uiText("수정된 {0} 번역 구간만 {1} 원문에 반영하고 검증하는 중…", translationBadge, sourceBadge));
+    const progressView = entryProgress(ui.book, {uid:ui.uid,comment:entryData(ui.uid)?.comment});
     try {
         if (needsFullTranslation) {
             const revisedSource = await translateText(translation, sourceLanguage, (current, total) => {
+                progressView.update(current, total);
                 if (total > 1) ui.status.textContent = uiText("긴 {0} 번역 분할 처리 중… {1}/{2}", translationBadge, current, total);
             }, { requireVerified: true });
             if (
@@ -7965,6 +8079,7 @@ async function reflectEntryTranslation(ui, { manual = false } = {}) {
         ui.status.textContent = error.message ? uiText("오류 상세: {0}", uiText(error.message)) : uiText("원문 반영에 실패했습니다.");
         notify(ui.status.textContent, 'error');
     } finally {
+        progressView.close();
         ui.flags.translating = false;
         setEntryBusy(ui, false);
         if (!(state.translationBlocked || state.translationEpoch !== translationEpoch) && ui.translation.value !== translation && getSettings().autoSyncToSource && ui.root.isConnected) {
@@ -8247,8 +8362,9 @@ async function translateEntryWithConfiguredLanguages(ui) {
     clearTimeout(state.translationTimers.get(timerKey)); state.translationTimers.delete(timerKey);
     ui.flags.translating = true;
     setEntryBusy(ui,true,uiText("선택한 언어로 번역하는 중…"));
+    const progressView = entryProgress(ui.book, {uid:ui.uid,comment:entryData(ui.uid)?.comment});
     try {
-        const results = await translateLoreFieldsForEntry(sources, fields, pair.translationLanguage);
+        const results = await translateLoreFieldsForEntry(sources, fields, pair.translationLanguage, { onProgress:progressView.update });
         if (fields.some(field=>typeof results?.[field]!=='string'||!results[field].trim()))
             throw new Error(uiText("일부 번역에 실패해 기존 번역을 유지했습니다."));
         if (state.translationBlocked || state.translationEpoch !== translationEpoch || ui.flags.deleted || !ui.root.isConnected || currentBookName() !== ui.book
@@ -8278,6 +8394,7 @@ async function translateEntryWithConfiguredLanguages(ui) {
         ui.status.textContent=error.message ? uiText("오류 상세: {0}", uiText(error.message)) : uiText("번역에 실패했습니다.");
         notify(ui.status.textContent,'error');
     } finally {
+        progressView.close();
         ui.flags.translating=false;
         setEntryBusy(ui,false);
     }
@@ -11300,18 +11417,16 @@ async function translateCollectedMemories(books) {
     // Resolve missing fields across both books before counting work. A changed
     // body may have an unchanged title or keys that were never translated.
     const jobs=[],claimed=[];
-    let total=0,remaining=0,succeeded=0,partial=0,reviews=0,requests=0,toast;
+    let total=0,remaining=0,succeeded=0,partial=0,reviews=0,requests=0;
     const onReview=()=>{reviews++;};
-    const clearProgress=()=>{if(toast)toastr.clear?.(toast);toast=null;};
-    const progress=(left=remaining)=>{
-        clearProgress();
-        toast=toastr.info(uiText("기억 번역 중 · {0}개 남음",left),slothToastTitle(),
-            {timeOut:2200,extendedTimeOut:500,preventDuplicates:false});
-        slothDebug.record('memory.translation.request',{count:++requests,total,processed:total-left});
+    const view=loreProgress(active);
+    const progress=()=>{
+        slothDebug.record('memory.translation.request',{count:++requests,total,processed:total-remaining});
     };
     try{
         for(const {name:book,changes} of books){
             if(!active())return;
+            view.update({book,memory:true});
             const owned=[];
             claimed.push(owned);
             try {
@@ -11384,19 +11499,24 @@ async function translateCollectedMemories(books) {
             slothDebug.record('memory.translation.configuration.failed',null,'warning');
             notify(uiText("확장 탭에서 번역 방식과 연결 프로필을 먼저 설정해주세요."),'warning');
         }
-        for(const {book,groups,ready,maxCombinedChars,planned,pending} of jobs){
+        for(const [bookIndex,{book,groups,ready,maxCombinedChars,planned,pending}] of jobs.entries()){
             if(!active())return;
             const after=remaining-pending;
             try{
                 const completed=[];
-                for(const batch of groups){
-                    if(!available)break;
+                const running=new Set();
+                const report=(saving=false)=>view.update({book,memory:true,saving,position:bookIndex+1,count:jobs.length,
+                    entries:[...running],total:pending,done:pending-(remaining-after)});
+                report();
+                if(available)await translationPool(groups,provider==='profile'?2:1,async batch=>{
                     const group=batch.filter(ready);
                     remaining-=batch.length-group.length;
-                    if(!group.length)continue;
-                    const requestFor=(item,left=remaining)=>()=>{
+                    if(!group.length){report();return;}
+                    group.forEach(item=>running.add(item));
+                    report();
+                    const requestFor=item=>()=>{
                         if(!ready(item))throw new Error('Stale memory translation');
-                        progress(left);
+                        progress();
                     };
                     try {
                         if(group.length===1){
@@ -11409,11 +11529,11 @@ async function translateCollectedMemories(books) {
                                 request:prompt=>{progress();return requestWithProfile(prompt,null,null,true);},
                                 // Keep accepted fields. Only retry missing fields in
                                 // this entry, never a rejected transport or full group.
-                                fallback:async(item,fields,pending)=>{
+                                fallback:async(item,fields)=>{
                                     if(!ready(item))return {};
                                     for(const field of fields)slothDebug.record('memory.translation.retry',{idx:Number(item.id),field});
                                     return translateLoreFieldsForEntry(item.sources,fields,item.targetLanguage,
-                                        {onReview,automatic:true,recovery:true,onRequest:requestFor(item,remaining-group.length+pending)});
+                                        {onReview,automatic:true,recovery:true,onRequest:requestFor(item)});
                                 },onReview,
                                 onInvalid:warning=>{
                                     if(warning.field)slothDebug.record('memory.translation.'+warning.reason,
@@ -11423,8 +11543,8 @@ async function translateCollectedMemories(books) {
                             for(const item of group)Object.assign(item.results,output[item.id]?.results);
                         }
                     }catch(error){slothDebug.error('memory.translation.request.failed',error);}
-                    finally{remaining-=group.length;}
-                }
+                    finally{remaining-=group.length;group.forEach(item=>running.delete(item));report();}
+                },active);
                 // A failed keyword request must never discard the preview.
                 for(const item of planned){
                     const missing=item.requested.filter(k=>!item.results[k]?.trim());
@@ -11435,6 +11555,7 @@ async function translateCollectedMemories(books) {
                     }
                 }
                 if(!completed.some(ready))continue;
+                report(true);
                 // One fresh read per changed book, never one per entry. Compare the
                 // live source, disk source, language, local draft and record identity.
                 const disk=await readServerLorebookForSave(book);
@@ -11490,7 +11611,7 @@ async function translateCollectedMemories(books) {
             finally{remaining=after;}
         }
     }finally{
-        clearProgress();
+        view.close();
         for(const owned of claimed)for(const item of owned)if(collectingTranslations.get(item.key)===item){
             collectingTranslations.delete(item.key);
             libraryEditSyncs.delete(item.key);
@@ -11735,6 +11856,7 @@ async function saveLibraryTitle(book, entry, kind, nextTitle, originalTitle) {
             }
             const fresh = await writeLibraryTitle(book, uid, originalTitle, nextTitle);
             if (auto && getSettings().autoTranslateSource) {
+                const progressView = entryProgress(book, entry);
                 try {
                     if (preparationError) throw preparationError;
                     assertLibraryTranslationCurrent(book, uid, context, 'autoTranslateSource');
@@ -11750,7 +11872,7 @@ async function saveLibraryTitle(book, entry, kind, nextTitle, originalTitle) {
                     assertLibraryTranslationCurrent(book, uid, context, 'autoTranslateSource');
                     saveMetadataTranslations(book, uid, context.pair, { comment: nextTitle }, { comment: translated });
                     await translationFiles.flushBook(book);
-                } catch (error) { warnLibrarySync(error); }
+                } catch (error) { warnLibrarySync(error); } finally { progressView.close(); }
             }
             return fresh;
         }
@@ -11768,6 +11890,7 @@ async function saveLibraryTitle(book, entry, kind, nextTitle, originalTitle) {
         context.record = getSettings().translations[translationKey(book, uid)];
         await translationFiles.flushBook(book);
         if (!getSettings().autoSyncToSource) return;
+        const progressView = entryProgress(book, entry);
         try {
             assertLibraryTranslationCurrent(book, uid, context, 'autoSyncToSource');
             const revised = nextTitle.trim()
@@ -11781,7 +11904,7 @@ async function saveLibraryTitle(book, entry, kind, nextTitle, originalTitle) {
             saveMetadataTranslations(book, uid, context.pair, { comment: revised }, { comment: nextTitle });
             await translationFiles.flushBook(book);
             return revised !== source ? updated : undefined;
-        } catch (error) { warnLibrarySync(error); }
+        } catch (error) { warnLibrarySync(error); } finally { progressView.close(); }
     });
 }
 
@@ -11885,6 +12008,7 @@ async function saveLibraryTranslation(book, entry, nextText, originalText) {
         context.record = getSettings().translations[translationKey(book, uid)];
         await translationFiles.flushBook(book);
         if (nextText === originalText || !nextText.trim() || !getSettings().autoSyncToSource) return;
+        const progressView = entryProgress(book, entry);
         try {
             assertLibraryTranslationCurrent(book, uid, context, 'autoSyncToSource');
             if (!canTranslate()) throw new Error('확장 설정에서 AI 연결 프로필 또는 구글 번역을 먼저 설정하세요.');
@@ -11925,7 +12049,7 @@ async function saveLibraryTranslation(book, entry, nextText, originalText) {
             return revisedSource !== source ? updated : undefined;
         } catch (error) {
             warnLibrarySync(error);
-        }
+        } finally { progressView.close(); }
     });
 }
 
@@ -11977,70 +12101,76 @@ async function translateLibraryEntry(book, entry, { context = null, previousSour
                 : !currentMetadataTranslation(previous, field, sources[field])));
         if (!fields.length) return false;
         if (onOpen && (!stillCurrent() || state.bulkTranslation)) return false;
-        const results = await translateLoreFieldsForEntry(sources, fields, pair.translationLanguage);
-        if (fields.some(field => typeof results?.[field] !== 'string' || !results[field].trim())) {
-            throw new Error(uiText("일부 번역에 실패해 기존 번역을 유지했습니다."));
+        const progressView = entryProgress(book, entry);
+        try {
+            const results = await translateLoreFieldsForEntry(sources, fields, pair.translationLanguage, { onProgress:progressView.update });
+            if (fields.some(field => typeof results?.[field] !== 'string' || !results[field].trim())) {
+                throw new Error(uiText("일부 번역에 실패해 기존 번역을 유지했습니다."));
+            }
+            const fresh = await loadWorldInfo(book);
+            const disk = await readServerLorebookForSave(book);
+            const live = findLibraryEntry(fresh, uid);
+            const persisted = findLibraryEntry(disk, uid);
+            const liveSources = live && getEntryTranslationSources(live);
+            const persistedSources = persisted && getEntryTranslationSources(persisted);
+            if (!liveSources || !persistedSources || ['content', 'comment', 'key', 'keysecondary'].some(field =>
+                liveSources[field] !== sources[field] || persistedSources[field] !== sources[field])) {
+                throw new Error('번역 중 원문이 변경되어 새 결과를 저장하지 않았습니다.');
+            }
+            // A completed paid request may be saved after navigation, provided
+            // the original/record/setting guards still hold and no active draft
+            // for this entry is being edited. Never render another book's result.
+            if (onOpen && (!allowSave() || state.bulkTranslation || !getSettings().translateMissingOnOpen
+                || fields.some(field => !selectedTranslationFields().includes(field)))) return false;
+            assertLibraryTranslationCurrent(book, uid, context, setting);
+            const metadataFields = {
+                ...(sameLanguage ? previous.fields : {}),
+                ...Object.fromEntries(fields.filter(field => field !== 'content').map(field => [
+                    field, { source: sources[field], text: results[field] },
+                ])),
+            };
+            if (fields.includes('content')) {
+                saveTranslationRecord(book, uid, source, results.content, {
+                    ...pair, markSynced: true, metadataFields,
+                });
+            } else {
+                saveMetadataTranslations(book, uid, pair, sources, results);
+            }
+            await translationFiles.flushBook(book);
+            return true;
+        } finally { progressView.close(); }
+    }
+    const progressView = entryProgress(book, entry);
+    try {
+        let translated;
+        if (automatic && previous?.language === pair.translationLanguage && previous.text?.trim()) {
+            const baseline = getTranslationReflectionBaseline(previous, previousSource, pair.translationLanguage);
+            if (!baseline.sourceText) {
+                throw new Error('이전 원문 기록이 없어 부분 자동번역을 할 수 없습니다. 번역 버튼으로 다시 번역해주세요.');
+            }
+            // Keep the hand-edited translation outside the modified source lines.
+            const result = await translateChangedSourceLines(baseline.sourceText, source, previous.text, pair.translationLanguage, progressView.update);
+            translated = result.text;
+        } else {
+            translated = await translateText(source, pair.translationLanguage, progressView.update);
         }
+        if (!translated?.trim()) throw new Error('번역 결과가 비어 있어 기존 번역을 유지했습니다.');
         const fresh = await loadWorldInfo(book);
         const disk = await readServerLorebookForSave(book);
         const live = findLibraryEntry(fresh, uid);
         const persisted = findLibraryEntry(disk, uid);
-        const liveSources = live && getEntryTranslationSources(live);
-        const persistedSources = persisted && getEntryTranslationSources(persisted);
-        if (!liveSources || !persistedSources || ['content', 'comment', 'key', 'keysecondary'].some(field =>
-            liveSources[field] !== sources[field] || persistedSources[field] !== sources[field])) {
+        if (!live || !persisted || String(live.content || '') !== source || String(persisted.content || '') !== source) {
             throw new Error('번역 중 원문이 변경되어 새 결과를 저장하지 않았습니다.');
         }
-        // A completed paid request may be saved after navigation, provided
-        // the original/record/setting guards still hold and no active draft
-        // for this entry is being edited. Never render another book's result.
-        if (onOpen && (!allowSave() || state.bulkTranslation || !getSettings().translateMissingOnOpen
-            || fields.some(field => !selectedTranslationFields().includes(field)))) return false;
         assertLibraryTranslationCurrent(book, uid, context, setting);
-        const metadataFields = {
-            ...(sameLanguage ? previous.fields : {}),
-            ...Object.fromEntries(fields.filter(field => field !== 'content').map(field => [
-                field, { source: sources[field], text: results[field] },
-            ])),
-        };
-        if (fields.includes('content')) {
-            saveTranslationRecord(book, uid, source, results.content, {
-                ...pair, markSynced: true, metadataFields,
-            });
-        } else {
-            saveMetadataTranslations(book, uid, pair, sources, results);
-        }
+        if (automatic && !getSettings().translateContent) return;
+        saveTranslationRecord(book, uid, source, translated, {
+            sourceLanguage: pair.sourceLanguage,
+            translationLanguage: pair.translationLanguage,
+            markSynced: true,
+        });
         await translationFiles.flushBook(book);
-        return true;
-    }
-    let translated;
-    if (automatic && previous?.language === pair.translationLanguage && previous.text?.trim()) {
-        const baseline = getTranslationReflectionBaseline(previous, previousSource, pair.translationLanguage);
-        if (!baseline.sourceText) {
-            throw new Error('이전 원문 기록이 없어 부분 자동번역을 할 수 없습니다. 번역 버튼으로 다시 번역해주세요.');
-        }
-        // Keep the hand-edited translation outside the modified source lines.
-        const result = await translateChangedSourceLines(baseline.sourceText, source, previous.text, pair.translationLanguage);
-        translated = result.text;
-    } else {
-        translated = await translateText(source, pair.translationLanguage);
-    }
-    if (!translated?.trim()) throw new Error('번역 결과가 비어 있어 기존 번역을 유지했습니다.');
-    const fresh = await loadWorldInfo(book);
-    const disk = await readServerLorebookForSave(book);
-    const live = findLibraryEntry(fresh, uid);
-    const persisted = findLibraryEntry(disk, uid);
-    if (!live || !persisted || String(live.content || '') !== source || String(persisted.content || '') !== source) {
-        throw new Error('번역 중 원문이 변경되어 새 결과를 저장하지 않았습니다.');
-    }
-    assertLibraryTranslationCurrent(book, uid, context, setting);
-    if (automatic && !getSettings().translateContent) return;
-    saveTranslationRecord(book, uid, source, translated, {
-        sourceLanguage: pair.sourceLanguage,
-        translationLanguage: pair.translationLanguage,
-        markSynced: true,
-    });
-    await translationFiles.flushBook(book);
+    } finally { progressView.close(); }
 }
 
 // One-shot navigation back to the native ST WorldInfo list. Never scan or

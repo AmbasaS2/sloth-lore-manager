@@ -644,7 +644,7 @@ function rememberInterruptedTranslation(key, output) {
 export async function translateLoreWithValidation({
     source,targetLanguage='ko',field='content',reference='',
     additionalInstructions='',protectedRules='',maxChars=10000,
-    request,onProgress=null,onWarning=null,resumeScope=null,requireVerified=false,requireStructure=false,
+    request,onProgress=null,onWarning=null,resumeScope=null,requireVerified=false,requireStructure=false,runChunks=null,
 }={}){
     if(typeof request!=='function')throw new TypeError('Translation request callback missing');
     const original=String(source??'');
@@ -658,9 +658,9 @@ export async function translateLoreWithValidation({
     if (resumeKey) interruptedTranslations.delete(resumeKey);
     if (output.length) onProgress?.(output.length,chunks.length);
     try {
-    for(let i=output.length;i<chunks.length;i++){
-        const chunk=chunks[i];
-        if(!chunk.trim()){output.push(chunk);onProgress?.(i+1,chunks.length);continue;}
+    async function translateChunk(chunk,i){
+        // Parallel readers return text only. The resume cache stores a contiguous prefix.
+        if(!chunk.trim())return chunk;
         const plan=prepareLoreTranslation(chunk,kind);
         let {text:candidate,verification}=finalizeLoreTranslation(chunk,await request(buildLoreTranslationPrompt({
             source:plan.promptSource,targetLanguage,field:kind,reference,additionalInstructions,
@@ -693,9 +693,25 @@ export async function translateLoreWithValidation({
             }
             if(issues.length)onWarning?.({field:kind,issues,index:i,source:chunk,candidate});
         }
-        output.push(candidate);
-        onProgress?.(i+1,chunks.length);
-    }
+        return candidate;
+        }
+        const start=output.length;
+        const pending=new Map();
+        async function process(chunk,index){
+            const i=start+index;
+            pending.set(i,await translateChunk(chunk,i));
+            while(pending.has(output.length)){
+                const next=output.length;
+                output.push(pending.get(next));
+                pending.delete(next);
+                onProgress?.(output.length,chunks.length);
+            }
+        }
+        if(runChunks && chunks.length-start>1 && !requireVerified){
+            await runChunks(chunks.slice(start),2,process);
+        }else{
+            for(let i=start;i<chunks.length;i++)await process(chunks[i],i-start);
+        }
     } catch (error) {
         rememberInterruptedTranslation(resumeKey, output);
         if (resumeKey && output.length) {
