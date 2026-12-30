@@ -37,7 +37,7 @@ import { createVerifiedWorldSaver, sameLorebook } from './verified-world-save.js
 import { selectedNativeWorld, rebindNativeWorldAfterWrite } from './native-editor-sync.js';
 import { createTranslationFallbackLookup } from './translation-lookup.js';
 import { createLoreTranslationStorage } from './translation-storage.js';
-import { translateLoreWithValidation, finalizeLoreTranslation, needsLoreBatchRecovery, loreReadingIssues } from './lore-translation.js';
+import { translateLoreWithValidation, hasLoreMarkerFailure, finalizeLoreTranslation, needsLoreBatchRecovery, loreReadingIssues } from './lore-translation.js';
 import { translateLoreFieldsBatch } from './lore-translation-batch.js';
 import { planLoreEntryGroups, translateLoreEntryGroup } from './lore-entry-batch.js';
 import { compactNativeSort, enableNativeEntryDrag } from './native-controls.js';
@@ -1787,6 +1787,7 @@ async function requestWithProfile(prompt, maxTokens = null, signal = null, allow
     const requestedMaxTokens = maxTokens ?? settings.aiOutputTokens;
     throwIfTranslationCancelled(signal);
 
+    const started = Date.now();
     let response;
     try {
         response = await ConnectionManagerRequestService.sendRequest(
@@ -1804,10 +1805,11 @@ async function requestWithProfile(prompt, maxTokens = null, signal = null, allow
         );
     } catch (error) {
         throwIfTranslationCancelled(signal);
-        typeof slothDebug !== "undefined" && slothDebug.record('translation.api.failed', { ...requestFailure(error), promptLength:prompt.length, requestedMaxTokens }, 'error');
+        typeof slothDebug !== "undefined" && slothDebug.record('translation.api.failed', { ...requestFailure(error), requestMs:Date.now()-started, promptLength:prompt.length, requestedMaxTokens }, 'error');
         throw new Error(getAIRequestErrorMessage(error), { cause: error });
     }
 
+    typeof slothDebug !== "undefined" && slothDebug.record('translation.api.completed', {requestMs: Date.now()-started, promptLength:prompt.length, requestedMaxTokens});
     throwIfTranslationCancelled(signal);
     // Some profile adapters expose a finish reason; others return text only.
     // Do not save a known token-limited response as a completed translation.
@@ -2078,7 +2080,14 @@ function maskMacros(text) {
 }
 
 function unmaskMacros(text, macros) {
-    return String(text ?? '').replace(/\u27e6(\d+)\u27e7/g, (match, index) => macros[Number(index)] ?? match);
+    if(!macros.length)return text;
+    let next=0;
+    const restored=String(text??'').replace(/⟦[ \t]*([0-9０-９]+)[ \t]*⟧/gu,(raw,index)=>{
+        if(Number(index.normalize('NFKC'))!==next||next>=macros.length)throw new Error('매크로 순서를 확인할 수 없습니다.');
+        return macros[next++];
+    });
+    if(next!==macros.length)throw new Error('매크로가 누락되어 번역을 저장하지 않았습니다.');
+    return restored;
 }
 
 function waitForGoogleTranslation(milliseconds, signal = null) {
@@ -2326,7 +2335,7 @@ async function translateLoreFieldsForEntry(sources, fields, targetLanguage, opti
         throwIfTranslationCancelled(signal);
         return translateText(
             original, targetLanguage, options.onProgress,
-            { field, reference: field === 'content' ? '' : sources.content, signal, onReview: options.onReview, automatic: options.automatic, onRequest: options.onRequest },
+            { field, grouped:active.length>1, reference: field === 'content' ? '' : sources.content, signal, onReview: options.onReview, automatic: options.automatic, onRequest: options.onRequest },
         );
     };
     if (getSettings().translationProvider !== 'profile' || active.length <= 1) {
@@ -2358,6 +2367,7 @@ async function translateLoreFieldsForEntry(sources, fields, targetLanguage, opti
         maxCombinedChars: Math.max(200, Math.min(9500, Math.floor((settings.aiOutputTokens || 8192) * 1.125))),
         request: prompt => { options.onRequest?.(); return requestWithProfile(prompt, null, signal, true); },
         fallback,
+        runFields: signal || options.automatic ? null : translationPool,
         recoverInvalid: !options.recovery,
         onReview: ({field,issues}) => {
             if(signal?.aborted)return;
@@ -11398,6 +11408,11 @@ function reuseMemoryPreview(item,onReview) {
         const value=preview.fields[field],source=item.sources[field];
         if(!value||value.source!==source||typeof value.text!=='string'||!value.text.trim())continue;
         const {text,verification}=finalizeLoreTranslation(source,value.text,field);
+        if(hasLoreMarkerFailure(verification)){
+            (item.blockedPreviewFields??=new Set()).add(field);
+            onReview();
+            continue;
+        }
         if(!text.trim()||needsLoreBatchRecovery(verification))continue;
         if(!verification.ok&&loreReadingIssues(source,text,verification).length)onReview();
         results[field]=text;
@@ -11474,7 +11489,7 @@ async function translateCollectedMemories(books) {
                     if(!item.fields.length)continue;
                     item.requested=item.fields;
                     item.results=reuseMemoryPreview(item,onReview);
-                    item.fields=item.requested.filter(field=>!item.results[field]);
+                    item.fields=item.requested.filter(field=>!item.results[field]&&!item.blockedPreviewFields?.has(field));
                     planned.push(item);
                 }
                 const maxCombinedChars=Math.max(200,Math.min(6000,Math.floor((settings.aiOutputTokens||8192)*0.70)));
